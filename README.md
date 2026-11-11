@@ -8,7 +8,7 @@ where is competition thin?* This project answers them from EU procurement data (
 register (PRH), and adds a go/no-go assessment for every open tender.
 
 > Status: the full pipeline runs on Databricks (Bronze → Silver → LLM → Gold → evaluation and go/no-go).
-> The demo site reads exported Gold data.
+> The [demo site](https://infra-intelligence.valtanenmikko.workers.dev/) reads exported Gold data.
 
 ## What it shows
 
