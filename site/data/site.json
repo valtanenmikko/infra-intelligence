@@ -1,7 +1,7 @@
 {
   "meta": {
     "sample": false,
-    "generated_at": "2026-11-05",
+    "generated_at": "2026-11-11",
     "period": "1/2024–11/2026",
     "sources": [
       "EU TED Search API v3",
@@ -9,13 +9,13 @@
     ]
   },
   "kpis": {
-    "notices": 817,
-    "awards": 285,
-    "competitions": 461,
-    "open_tenders": 22,
-    "single_winner_value_eur": 1563819148.03,
+    "notices": 824,
+    "awards": 289,
+    "competitions": 464,
+    "open_tenders": 23,
+    "single_winner_value_eur": 1569073148.03,
     "avg_bids": 4.2,
-    "share_low_competition": 0.28699551569506726
+    "share_low_competition": 0.28888888888888886
   },
   "market_share": [
     {
@@ -23,96 +23,96 @@
       "company": "Destia Oy",
       "wins": 42,
       "won_value_eur": 289188598.5,
-      "share_of_awards": 0.14736842105263157,
-      "slice_awards": 285
+      "share_of_awards": 0.1453287197231834,
+      "slice_awards": 289
     },
     {
       "category": "Kaikki",
       "company": "Muut toimijat",
-      "wins": 41,
+      "wins": 42,
       "won_value_eur": 46676131.33,
-      "share_of_awards": 0.14385964912280702,
-      "slice_awards": 285
+      "share_of_awards": 0.1453287197231834,
+      "slice_awards": 289
     },
     {
       "category": "Kaikki",
       "company": "Eltel Networks Oy",
       "wins": 14,
       "won_value_eur": 33396226.9,
-      "share_of_awards": 0.04912280701754386,
-      "slice_awards": 285
+      "share_of_awards": 0.04844290657439446,
+      "slice_awards": 289
     },
     {
       "category": "Kaikki",
       "company": "YIT Road Oy",
       "wins": 11,
       "won_value_eur": 147930088.41000003,
-      "share_of_awards": 0.03859649122807018,
-      "slice_awards": 285
+      "share_of_awards": 0.03806228373702422,
+      "slice_awards": 289
     },
     {
       "category": "Kaikki",
       "company": "Asfalttikallio Oy",
       "wins": 9,
       "won_value_eur": 41604800.0,
-      "share_of_awards": 0.031578947368421054,
-      "slice_awards": 285
+      "share_of_awards": 0.031141868512110725,
+      "slice_awards": 289
     },
     {
       "category": "Kaikki",
       "company": "GRK Suomi Oy",
       "wins": 8,
       "won_value_eur": 21933760.0,
-      "share_of_awards": 0.028070175438596492,
-      "slice_awards": 285
+      "share_of_awards": 0.02768166089965398,
+      "slice_awards": 289
     },
     {
       "category": "Kaikki",
       "company": "Peab Industri Oy",
       "wins": 8,
       "won_value_eur": 12700000.0,
-      "share_of_awards": 0.028070175438596492,
-      "slice_awards": 285
+      "share_of_awards": 0.02768166089965398,
+      "slice_awards": 289
     },
     {
       "category": "Kaikki",
       "company": "NRC Group Finland Oy",
       "wins": 7,
       "won_value_eur": 300585074.34,
-      "share_of_awards": 0.02456140350877193,
-      "slice_awards": 285
+      "share_of_awards": 0.02422145328719723,
+      "slice_awards": 289
     },
     {
       "category": "Kaikki",
       "company": "Pimara Väyläpalvelut Oy",
       "wins": 6,
       "won_value_eur": 82050581.55,
-      "share_of_awards": 0.021052631578947368,
-      "slice_awards": 285
+      "share_of_awards": 0.020761245674740483,
+      "slice_awards": 289
     },
     {
       "category": "Kaikki",
       "company": "VRJ Suomi Oy",
       "wins": 6,
       "won_value_eur": null,
-      "share_of_awards": 0.021052631578947368,
-      "slice_awards": 285
+      "share_of_awards": 0.020761245674740483,
+      "slice_awards": 289
     },
     {
       "category": "Kaikki",
       "company": "Terranor Oy",
       "wins": 5,
       "won_value_eur": 52035658.0,
-      "share_of_awards": 0.017543859649122806,
-      "slice_awards": 285
+      "share_of_awards": 0.01730103806228374,
+      "slice_awards": 289
     },
     {
       "category": "Kaikki",
       "company": "Oteran Oy",
       "wins": 4,
       "won_value_eur": 81390000.0,
-      "share_of_awards": 0.014035087719298246,
-      "slice_awards": 285
+      "share_of_awards": 0.01384083044982699,
+      "slice_awards": 289
     },
     {
       "category": "Liikunta- ja virkistysalueet",
@@ -231,96 +231,96 @@
       "company": "Eltel Networks Oy",
       "wins": 7,
       "won_value_eur": 27445974.0,
-      "share_of_awards": 0.2916666666666667,
-      "slice_awards": 24
+      "share_of_awards": 0.28,
+      "slice_awards": 25
     },
     {
       "category": "Putki- ja kaapelilinjat",
       "company": "Caverion Suomi Oy",
       "wins": 2,
       "won_value_eur": 42196800.0,
-      "share_of_awards": 0.08333333333333333,
-      "slice_awards": 24
+      "share_of_awards": 0.08,
+      "slice_awards": 25
     },
     {
       "category": "Putki- ja kaapelilinjat",
       "company": "TLT-Connection Oy",
       "wins": 2,
       "won_value_eur": 12000000.0,
-      "share_of_awards": 0.08333333333333333,
-      "slice_awards": 24
+      "share_of_awards": 0.08,
+      "slice_awards": 25
     },
     {
       "category": "Putki- ja kaapelilinjat",
       "company": "Exsane Oy",
       "wins": 2,
       "won_value_eur": 3530000.0,
-      "share_of_awards": 0.08333333333333333,
-      "slice_awards": 24
+      "share_of_awards": 0.08,
+      "slice_awards": 25
     },
     {
       "category": "Putki- ja kaapelilinjat",
       "company": "Suomen Energia-Urakointi Oy",
       "wins": 2,
       "won_value_eur": null,
-      "share_of_awards": 0.08333333333333333,
-      "slice_awards": 24
+      "share_of_awards": 0.08,
+      "slice_awards": 25
     },
     {
       "category": "Putki- ja kaapelilinjat",
       "company": "Infratek Finland Oy",
       "wins": 2,
       "won_value_eur": null,
-      "share_of_awards": 0.08333333333333333,
-      "slice_awards": 24
+      "share_of_awards": 0.08,
+      "slice_awards": 25
     },
     {
       "category": "Putki- ja kaapelilinjat",
       "company": "Muut toimijat",
       "wins": 1,
       "won_value_eur": 43400000.0,
-      "share_of_awards": 0.041666666666666664,
-      "slice_awards": 24
+      "share_of_awards": 0.04,
+      "slice_awards": 25
     },
     {
       "category": "Putki- ja kaapelilinjat",
       "company": "Equinor ASA",
       "wins": 1,
       "won_value_eur": 28640000.0,
-      "share_of_awards": 0.041666666666666664,
-      "slice_awards": 24
+      "share_of_awards": 0.04,
+      "slice_awards": 25
     },
     {
       "category": "Putki- ja kaapelilinjat",
       "company": "LEONHARD WEISS OÜ",
       "wins": 1,
       "won_value_eur": 26000000.0,
-      "share_of_awards": 0.041666666666666664,
-      "slice_awards": 24
+      "share_of_awards": 0.04,
+      "slice_awards": 25
     },
     {
       "category": "Putki- ja kaapelilinjat",
       "company": "Enersense PN Oy",
       "wins": 1,
       "won_value_eur": 8394000.0,
-      "share_of_awards": 0.041666666666666664,
-      "slice_awards": 24
+      "share_of_awards": 0.04,
+      "slice_awards": 25
     },
     {
       "category": "Putki- ja kaapelilinjat",
       "company": "Oulun Lämpöputkitus Oy",
       "wins": 1,
       "won_value_eur": 4501710.0,
-      "share_of_awards": 0.041666666666666664,
-      "slice_awards": 24
+      "share_of_awards": 0.04,
+      "slice_awards": 25
     },
     {
       "category": "Putki- ja kaapelilinjat",
-      "company": "Porin Teollisuusputki Oy",
+      "company": "Varpaisjärven Maansiirto ja Vesitekniikka Oy",
       "wins": 1,
-      "won_value_eur": 1031000.0,
-      "share_of_awards": 0.041666666666666664,
-      "slice_awards": 24
+      "won_value_eur": 2754000.0,
+      "share_of_awards": 0.04,
+      "slice_awards": 25
     },
     {
       "category": "Rautatiet",
@@ -429,258 +429,258 @@
     {
       "category": "Talvihoito",
       "company": "Muut toimijat",
-      "wins": 31,
+      "wins": 32,
       "won_value_eur": 264950.0,
-      "share_of_awards": 0.5344827586206896,
-      "slice_awards": 58
+      "share_of_awards": 0.5423728813559322,
+      "slice_awards": 59
     },
     {
       "category": "Talvihoito",
       "company": "HiekkaHeikki Oy",
       "wins": 3,
       "won_value_eur": null,
-      "share_of_awards": 0.05172413793103448,
-      "slice_awards": 58
+      "share_of_awards": 0.05084745762711865,
+      "slice_awards": 59
     },
     {
       "category": "Talvihoito",
       "company": "Helsingin KTK Oy",
       "wins": 2,
       "won_value_eur": 12000000.0,
-      "share_of_awards": 0.034482758620689655,
-      "slice_awards": 58
+      "share_of_awards": 0.03389830508474576,
+      "slice_awards": 59
     },
     {
       "category": "Talvihoito",
       "company": "Kaskenoja Oy",
       "wins": 2,
       "won_value_eur": 485000.0,
-      "share_of_awards": 0.034482758620689655,
-      "slice_awards": 58
+      "share_of_awards": 0.03389830508474576,
+      "slice_awards": 59
     },
     {
       "category": "Talvihoito",
       "company": "Pirkan Ympäristöpalvelut Oy",
       "wins": 2,
       "won_value_eur": null,
-      "share_of_awards": 0.034482758620689655,
-      "slice_awards": 58
+      "share_of_awards": 0.03389830508474576,
+      "slice_awards": 59
     },
     {
       "category": "Talvihoito",
       "company": "Koneurakointi Kuhmonen Oy",
       "wins": 2,
       "won_value_eur": null,
-      "share_of_awards": 0.034482758620689655,
-      "slice_awards": 58
+      "share_of_awards": 0.03389830508474576,
+      "slice_awards": 59
     },
     {
       "category": "Talvihoito",
       "company": "Koneurakointi Jarkko Kosunen Oy",
       "wins": 2,
       "won_value_eur": null,
-      "share_of_awards": 0.034482758620689655,
-      "slice_awards": 58
+      "share_of_awards": 0.03389830508474576,
+      "slice_awards": 59
     },
     {
       "category": "Talvihoito",
       "company": "EP-Urakointi Oy",
       "wins": 2,
       "won_value_eur": null,
-      "share_of_awards": 0.034482758620689655,
-      "slice_awards": 58
+      "share_of_awards": 0.03389830508474576,
+      "slice_awards": 59
     },
     {
       "category": "Talvihoito",
       "company": "Huhdanoja Oy",
       "wins": 2,
       "won_value_eur": null,
-      "share_of_awards": 0.034482758620689655,
-      "slice_awards": 58
+      "share_of_awards": 0.03389830508474576,
+      "slice_awards": 59
     },
     {
       "category": "Talvihoito",
       "company": null,
       "wins": 2,
       "won_value_eur": null,
-      "share_of_awards": 0.034482758620689655,
-      "slice_awards": 58
+      "share_of_awards": 0.03389830508474576,
+      "slice_awards": 59
     },
     {
       "category": "Talvihoito",
       "company": "Koneurakointi Ihalainen Oy",
       "wins": 2,
       "won_value_eur": null,
-      "share_of_awards": 0.034482758620689655,
-      "slice_awards": 58
+      "share_of_awards": 0.03389830508474576,
+      "slice_awards": 59
     },
     {
       "category": "Talvihoito",
       "company": "Kotkan Merityö Oy",
       "wins": 2,
       "won_value_eur": null,
-      "share_of_awards": 0.034482758620689655,
-      "slice_awards": 58
+      "share_of_awards": 0.03389830508474576,
+      "slice_awards": 59
     },
     {
       "category": "Talvihoito",
       "company": "Luotea Kiinteistöhuolto Oy",
       "wins": 2,
       "won_value_eur": null,
-      "share_of_awards": 0.034482758620689655,
-      "slice_awards": 58
+      "share_of_awards": 0.03389830508474576,
+      "slice_awards": 59
     },
     {
       "category": "Talvihoito",
       "company": "TOS kiinteistöpalvelut Oy",
       "wins": 2,
       "won_value_eur": null,
-      "share_of_awards": 0.034482758620689655,
-      "slice_awards": 58
+      "share_of_awards": 0.03389830508474576,
+      "slice_awards": 59
     },
     {
       "category": "Talvihoito",
       "company": "Latva-Hoppala Oy",
       "wins": 2,
       "won_value_eur": null,
-      "share_of_awards": 0.034482758620689655,
-      "slice_awards": 58
+      "share_of_awards": 0.03389830508474576,
+      "slice_awards": 59
     },
     {
       "category": "Talvihoito",
       "company": "Kone ja Kuljetus Pukkila Oy",
       "wins": 2,
       "won_value_eur": null,
-      "share_of_awards": 0.034482758620689655,
-      "slice_awards": 58
+      "share_of_awards": 0.03389830508474576,
+      "slice_awards": 59
     },
     {
       "category": "Talvihoito",
       "company": "Puu ja Kaato Ylä-Kotola Ky",
       "wins": 2,
       "won_value_eur": null,
-      "share_of_awards": 0.034482758620689655,
-      "slice_awards": 58
+      "share_of_awards": 0.03389830508474576,
+      "slice_awards": 59
     },
     {
       "category": "Talvihoito",
       "company": "Koneurakointi Laitinen & Väänänen Oy",
       "wins": 2,
       "won_value_eur": null,
-      "share_of_awards": 0.034482758620689655,
-      "slice_awards": 58
+      "share_of_awards": 0.03389830508474576,
+      "slice_awards": 59
     },
     {
       "category": "Talvihoito",
       "company": "Maatalousyhtymä Lievonen Jari ja Mika",
       "wins": 2,
       "won_value_eur": null,
-      "share_of_awards": 0.034482758620689655,
-      "slice_awards": 58
+      "share_of_awards": 0.03389830508474576,
+      "slice_awards": 59
     },
     {
       "category": "Talvihoito",
       "company": "SP Konetyö Oy",
       "wins": 2,
       "won_value_eur": null,
-      "share_of_awards": 0.034482758620689655,
-      "slice_awards": 58
+      "share_of_awards": 0.03389830508474576,
+      "slice_awards": 59
     },
     {
       "category": "Teiden kunnossapito",
       "company": "Destia Oy",
       "wins": 40,
       "won_value_eur": 289188598.5,
-      "share_of_awards": 0.3448275862068966,
-      "slice_awards": 116
+      "share_of_awards": 0.3389830508474576,
+      "slice_awards": 118
     },
     {
       "category": "Teiden kunnossapito",
       "company": "YIT Road Oy",
       "wins": 11,
       "won_value_eur": 147930088.41000003,
-      "share_of_awards": 0.09482758620689655,
-      "slice_awards": 116
+      "share_of_awards": 0.09322033898305085,
+      "slice_awards": 118
     },
     {
       "category": "Teiden kunnossapito",
       "company": "Eltel Networks Oy",
       "wins": 7,
       "won_value_eur": 5950252.9,
-      "share_of_awards": 0.0603448275862069,
-      "slice_awards": 116
+      "share_of_awards": 0.059322033898305086,
+      "slice_awards": 118
     },
     {
       "category": "Teiden kunnossapito",
       "company": "Pimara Väyläpalvelut Oy",
       "wins": 6,
       "won_value_eur": 82050581.55,
-      "share_of_awards": 0.05172413793103448,
-      "slice_awards": 116
+      "share_of_awards": 0.05084745762711865,
+      "slice_awards": 118
     },
     {
       "category": "Teiden kunnossapito",
       "company": "Muut toimijat",
       "wins": 6,
       "won_value_eur": 656181.33,
-      "share_of_awards": 0.05172413793103448,
-      "slice_awards": 116
+      "share_of_awards": 0.05084745762711865,
+      "slice_awards": 118
     },
     {
       "category": "Teiden kunnossapito",
       "company": "Terranor Oy",
       "wins": 4,
       "won_value_eur": 52035658.0,
-      "share_of_awards": 0.034482758620689655,
-      "slice_awards": 116
+      "share_of_awards": 0.03389830508474576,
+      "slice_awards": 118
     },
     {
       "category": "Teiden kunnossapito",
       "company": "Alltime Suomi Oy",
       "wins": 3,
       "won_value_eur": 25556820.0,
-      "share_of_awards": 0.02586206896551724,
-      "slice_awards": 116
+      "share_of_awards": 0.025423728813559324,
+      "slice_awards": 118
     },
     {
       "category": "Teiden kunnossapito",
       "company": "Savon Kuljetus Oy",
       "wins": 3,
       "won_value_eur": 12566080.120000001,
-      "share_of_awards": 0.02586206896551724,
-      "slice_awards": 116
+      "share_of_awards": 0.025423728813559324,
+      "slice_awards": 118
     },
     {
       "category": "Teiden kunnossapito",
       "company": "Tekniikka-Tuominen Oy",
       "wins": 3,
       "won_value_eur": 3334640.0,
-      "share_of_awards": 0.02586206896551724,
-      "slice_awards": 116
+      "share_of_awards": 0.025423728813559324,
+      "slice_awards": 118
     },
     {
       "category": "Teiden kunnossapito",
       "company": "Aventi Oy",
       "wins": 3,
       "won_value_eur": 2075080.0,
-      "share_of_awards": 0.02586206896551724,
-      "slice_awards": 116
+      "share_of_awards": 0.025423728813559324,
+      "slice_awards": 118
     },
     {
       "category": "Teiden kunnossapito",
       "company": "Flowplus Oy",
       "wins": 3,
       "won_value_eur": 850348.0,
-      "share_of_awards": 0.02586206896551724,
-      "slice_awards": 116
+      "share_of_awards": 0.025423728813559324,
+      "slice_awards": 118
     },
     {
       "category": "Teiden kunnossapito",
       "company": "PAV Oy Ab",
       "wins": 2,
       "won_value_eur": 5361065.0,
-      "share_of_awards": 0.017241379310344827,
-      "slice_awards": 116
+      "share_of_awards": 0.01694915254237288,
+      "slice_awards": 118
     },
     {
       "category": "Tie- ja ratarakentaminen, muu",
@@ -902,14 +902,14 @@
   "competition": [
     {
       "category": "Teiden kunnossapito",
-      "awards": 116,
+      "awards": 118,
       "avg_bids": 3.9,
-      "share_single_bid": 0.07291666666666667,
-      "share_low_competition": 0.15625
+      "share_single_bid": 0.08247422680412371,
+      "share_low_competition": 0.16494845360824742
     },
     {
       "category": "Talvihoito",
-      "awards": 58,
+      "awards": 59,
       "avg_bids": 4.6,
       "share_single_bid": 0.17391304347826086,
       "share_low_competition": 0.32608695652173914
@@ -923,10 +923,10 @@
     },
     {
       "category": "Putki- ja kaapelilinjat",
-      "awards": 24,
-      "avg_bids": 4.3,
-      "share_single_bid": 0.16666666666666666,
-      "share_low_competition": 0.16666666666666666
+      "awards": 25,
+      "avg_bids": 4.4,
+      "share_single_bid": 0.15789473684210525,
+      "share_low_competition": 0.15789473684210525
     },
     {
       "category": "Rautatiet",
@@ -985,9 +985,9 @@
     },
     {
       "region": "Pohjois-Pohjanmaa",
-      "awards": 20,
-      "avg_bids": 7.5,
-      "share_low_competition": 0.09090909090909091
+      "awards": 22,
+      "avg_bids": 6.7,
+      "share_low_competition": 0.15384615384615385
     },
     {
       "region": "Pohjois-Savo",
@@ -1003,9 +1003,15 @@
     },
     {
       "region": "Päijät-Häme",
-      "awards": 15,
+      "awards": 16,
       "avg_bids": 4.9,
       "share_low_competition": 0.5
+    },
+    {
+      "region": "Lappi",
+      "awards": 14,
+      "avg_bids": 6.2,
+      "share_low_competition": 0.09090909090909091
     },
     {
       "region": "Kymenlaakso",
@@ -1018,12 +1024,6 @@
       "awards": 14,
       "avg_bids": 5.3,
       "share_low_competition": 0.16666666666666666
-    },
-    {
-      "region": "Lappi",
-      "awards": 13,
-      "avg_bids": 6.2,
-      "share_low_competition": 0.09090909090909091
     },
     {
       "region": "Keski-Suomi",
@@ -1071,13 +1071,13 @@
   "buyers": [
     {
       "buyer": "ELY-keskukset / elinvoimakeskukset",
-      "notices": 180,
-      "awards": 75,
+      "notices": 182,
+      "awards": 76,
       "awarded_value_eur": 637575193.36,
       "main_category": "Teiden kunnossapito",
       "avg_bids": 3.4,
       "top_winner": "Destia Oy",
-      "top_winner_share": 0.4
+      "top_winner_share": 0.39
     },
     {
       "buyer": "Helsingin kaupunki",
@@ -1179,7 +1179,7 @@
       "region": "Pohjois-Karjala",
       "region_from_llm": true,
       "deadline": "2026-12-01",
-      "days_left": 26,
+      "days_left": 20,
       "period": "2027–2032",
       "option_years": 0.0,
       "estimated_value_eur": null,
@@ -1254,7 +1254,7 @@
       "region": "Pirkanmaa",
       "region_from_llm": true,
       "deadline": "2026-12-01",
-      "days_left": 26,
+      "days_left": 20,
       "period": "2027–2032",
       "option_years": null,
       "estimated_value_eur": null,
@@ -1326,140 +1326,6 @@
       "url": "https://ted.europa.eu/fi/notice/-/detail/698430-2026"
     },
     {
-      "id": "698057-2026",
-      "title": "Maanteiden hoitourakka Kristiinankaupunki 2027-2032",
-      "buyer": "ELY-keskukset / elinvoimakeskukset",
-      "category": "Teiden kunnossapito",
-      "region": "Pohjanmaa",
-      "region_from_llm": true,
-      "deadline": "2026-12-01",
-      "days_left": 26,
-      "period": "2027–2032",
-      "option_years": 0.0,
-      "estimated_value_eur": null,
-      "recommendation": "Tarjoa",
-      "score": 70,
-      "fit": 5,
-      "competition": 3,
-      "risk": 3,
-      "expected_bids": 3.5,
-      "summary": "Kristiinankaupungin maanteiden hoitourakka 2027-2032, yhteensä noin 900 km tiestöä.",
-      "fit_reason": "Perustason maanteiden hoitourakka sopii erinomaisesti profiiliin. Laatupainoarvo antaa mahdollisuuden hyödyntää omaa osaamista.",
-      "risk_reason": "Pitkä sopimuskausi ja tavoitehintainen palvelusopimus ilman ilmoitettua indeksiehtoa.",
-      "questions": [
-        "Miten tavoitehintamalli toimii käytännössä tässä kohteessa?"
-      ],
-      "road_km": 900.0,
-      "gravel_road_km": 245.0,
-      "high_class_winter_km": 130.0,
-      "cycleway_km": 45.0,
-      "difficulty": "perusurakka",
-      "resource_notes": [
-        "Hoidonjohtotehtävät"
-      ],
-      "price_share": 0.65,
-      "award_criteria": [
-        {
-          "name": "Vertailuhinta",
-          "kind": "price",
-          "share": 0.65
-        },
-        {
-          "name": "Laatulupaukset",
-          "kind": "quality",
-          "share": 0.18
-        },
-        {
-          "name": "Vastuuhenkilöiden asiantuntijatentti",
-          "kind": "quality",
-          "share": 0.1
-        },
-        {
-          "name": "Talvihoidon kalustoresurssi",
-          "kind": "quality",
-          "share": 0.07
-        }
-      ],
-      "win_chance": 0.312,
-      "scope_clarity": 4,
-      "contract_terms": 2,
-      "operational_demands": 4,
-      "past_winners": [
-        {
-          "company": "Destia Oy",
-          "wins": 1
-        }
-      ],
-      "url": "https://ted.europa.eu/fi/notice/-/detail/698057-2026"
-    },
-    {
-      "id": "698225-2026",
-      "title": "Maanteiden hoitourakka Savonlinna 2027-2032",
-      "buyer": "ELY-keskukset / elinvoimakeskukset",
-      "category": "Teiden kunnossapito",
-      "region": "Etelä-Savo",
-      "region_from_llm": true,
-      "deadline": "2027-01-26",
-      "days_left": 82,
-      "period": "2027–2032",
-      "option_years": 0.0,
-      "estimated_value_eur": null,
-      "recommendation": "Tarjoa",
-      "score": 70,
-      "fit": 5,
-      "competition": 3,
-      "risk": 3,
-      "expected_bids": 3.5,
-      "summary": "Savonlinnan maanteiden hoitourakka 2027-2032, yhteensä noin 1 110 km tiestöä.",
-      "fit_reason": "Savonlinnan perusurakka vastaa täysin yhtiön ydinosaamista talvi- ja kesähoidossa.",
-      "risk_reason": "Pitkä sopimuskausi ilman indeksiehdon tietoja tuo hintariskiä.",
-      "questions": [
-        "Onko alueella riittävästi omaa kalustoa tai hyviä alihankkijoita sorateiden hoitoon?"
-      ],
-      "road_km": 1110.0,
-      "gravel_road_km": 460.0,
-      "high_class_winter_km": 75.0,
-      "cycleway_km": 45.0,
-      "difficulty": "perusurakka",
-      "resource_notes": [
-        "Hoidonjohtotehtävät ja hoitotöiden hankinnat"
-      ],
-      "price_share": 0.65,
-      "award_criteria": [
-        {
-          "name": "Vertailuhinta",
-          "kind": "price",
-          "share": 0.65
-        },
-        {
-          "name": "Laatulupaukset",
-          "kind": "quality",
-          "share": 0.18
-        },
-        {
-          "name": "Vastuuhenkilöiden asiantuntijatentti",
-          "kind": "quality",
-          "share": 0.1
-        },
-        {
-          "name": "Talvihoidon kalustoresurssi",
-          "kind": "quality",
-          "share": 0.07
-        }
-      ],
-      "win_chance": 0.312,
-      "scope_clarity": 4,
-      "contract_terms": 2,
-      "operational_demands": 4,
-      "past_winners": [
-        {
-          "company": "Destia Oy",
-          "wins": 1
-        }
-      ],
-      "url": "https://ted.europa.eu/fi/notice/-/detail/698225-2026"
-    },
-    {
       "id": "697236-2026",
       "title": "Maanteiden hoitourakka Loimaa 2027-2030",
       "buyer": "ELY-keskukset / elinvoimakeskukset",
@@ -1467,7 +1333,7 @@
       "region": "Varsinais-Suomi",
       "region_from_llm": true,
       "deadline": "2027-03-16",
-      "days_left": 131,
+      "days_left": 125,
       "period": "2027–2030",
       "option_years": null,
       "estimated_value_eur": null,
@@ -1537,179 +1403,36 @@
       "url": "https://ted.europa.eu/fi/notice/-/detail/697236-2026"
     },
     {
-      "id": "734981-2026",
-      "title": "Katuvalaistuksen palvelusopimus 2027-2028, Raisio",
-      "buyer": "Raision kaupunki",
-      "category": "Teiden kunnossapito",
-      "region": "Varsinais-Suomi",
-      "region_from_llm": false,
-      "deadline": "2026-11-27",
-      "days_left": 22,
-      "period": "2027–2028",
-      "option_years": null,
-      "estimated_value_eur": null,
-      "recommendation": "Harkitse",
-      "score": 60,
-      "fit": 4,
-      "competition": 2,
-      "risk": 4,
-      "expected_bids": 3.9,
-      "summary": "Raision kaupungin ulkovalaistuksen kunnossapito ja hoito vuosina 2027–2028.",
-      "fit_reason": "Katuvalaistuksen kunnossapito kuuluu ydinosaamiseen. Hintavertailu edellyttää tarkkaa hinnoittelua. Usein voittanut Destia.",
-      "risk_reason": "Perussopimus, ei merkittäviä erityisriskejä annetun tiedon perusteella.",
-      "questions": [
-        "Onko meillä resursseja Varsinais-Suomen alueella?",
-        "Miten optimoimme valaisinhuollon kustannukset?"
-      ],
-      "road_km": null,
-      "gravel_road_km": null,
-      "high_class_winter_km": null,
-      "cycleway_km": null,
-      "difficulty": null,
-      "resource_notes": [
-        "Ulkovalaistuksen hoito",
-        "Katualueet ja kiinteistöt"
-      ],
-      "price_share": 1.0,
-      "award_criteria": [
-        {
-          "name": "Kokonaishinta",
-          "kind": "price",
-          "share": 1.0
-        }
-      ],
-      "win_chance": 0.338,
-      "scope_clarity": 4,
-      "contract_terms": 4,
-      "operational_demands": 4,
-      "past_winners": [
-        {
-          "company": "Destia Oy",
-          "wins": 4
-        },
-        {
-          "company": "Betonilaatta Oy",
-          "wins": 1
-        },
-        {
-          "company": "ETH Group Oy",
-          "wins": 1
-        }
-      ],
-      "url": "https://ted.europa.eu/fi/notice/-/detail/734981-2026"
-    },
-    {
-      "id": "698926-2026",
-      "title": "Maanteiden hoitourakka Pyhäjärvi 2027-2032",
+      "id": "698057-2026",
+      "title": "Maanteiden hoitourakka Kristiinankaupunki 2027-2032",
       "buyer": "ELY-keskukset / elinvoimakeskukset",
       "category": "Teiden kunnossapito",
-      "region": "Pohjois-Pohjanmaa",
+      "region": "Pohjanmaa",
       "region_from_llm": true,
-      "deadline": "2027-04-06",
-      "days_left": 152,
+      "deadline": "2026-12-01",
+      "days_left": 20,
       "period": "2027–2032",
-      "option_years": null,
+      "option_years": 0.0,
       "estimated_value_eur": null,
-      "recommendation": "Harkitse",
-      "score": 60,
-      "fit": 4,
+      "recommendation": "Tarjoa",
+      "score": 70,
+      "fit": 5,
       "competition": 3,
       "risk": 3,
       "expected_bids": 3.5,
-      "summary": "Pyhäjärven maanteiden hoitourakka vuosille 2027-2032, noin 970 km tiestöä.",
-      "fit_reason": "Kuuluu ydinosaamiseen, mutta pitkä sopimuskausi ja suuri soratiemäärä vaativat tarkkaa kalistosuunnittelua.",
-      "risk_reason": "5 vuoden sopimuskausi ja tavoitehintamalli ilman indeksisuojaa.",
+      "summary": "Kristiinankaupungin maanteiden hoitourakka 2027-2032, yhteensä noin 900 km tiestöä.",
+      "fit_reason": "Perustason maanteiden hoitourakka sopii erinomaisesti profiiliin. Laatupainoarvo antaa mahdollisuuden hyödyntää omaa osaamista.",
+      "risk_reason": "Pitkä sopimuskausi ja tavoitehintainen palvelusopimus ilman ilmoitettua indeksiehtoa.",
       "questions": [
-        "Onko sorateiden hoitoon (n. 415 km) riittävästi kalustoa alueella?"
+        "Miten tavoitehintamalli toimii käytännössä tässä kohteessa?"
       ],
-      "road_km": 970.0,
-      "gravel_road_km": 415.0,
-      "high_class_winter_km": null,
-      "cycleway_km": 40.0,
+      "road_km": 900.0,
+      "gravel_road_km": 245.0,
+      "high_class_winter_km": 130.0,
+      "cycleway_km": 45.0,
       "difficulty": "perusurakka",
       "resource_notes": [
-        "Sisältää vesitalousosaston tehtäviä",
-        "Pitkä 5 vuoden kesto",
-        "Destia Oy ja YIT Road Oy hallitsevat aluetta"
-      ],
-      "price_share": 0.65,
-      "award_criteria": [
-        {
-          "name": "Vertailuhinta",
-          "kind": "price",
-          "share": 0.65
-        },
-        {
-          "name": "Laatulupaukset",
-          "kind": "quality",
-          "share": 0.18
-        },
-        {
-          "name": "Vastuuhenkilöiden asiantuntijatentti",
-          "kind": "quality",
-          "share": 0.1
-        },
-        {
-          "name": "Talvihoidon kalustoresurssi",
-          "kind": "quality",
-          "share": 0.07
-        }
-      ],
-      "win_chance": 0.312,
-      "scope_clarity": 4,
-      "contract_terms": 2,
-      "operational_demands": 3,
-      "past_winners": [
-        {
-          "company": "Destia Oy",
-          "wins": 3
-        },
-        {
-          "company": "Oulun Konetyö Oy",
-          "wins": 2
-        },
-        {
-          "company": "YIT Road Oy",
-          "wins": 2
-        }
-      ],
-      "url": "https://ted.europa.eu/fi/notice/-/detail/698926-2026"
-    },
-    {
-      "id": "698166-2026",
-      "title": "Maanteiden hoitourakka Alavus 2027-2032",
-      "buyer": "ELY-keskukset / elinvoimakeskukset",
-      "category": "Teiden kunnossapito",
-      "region": "Etelä-Pohjanmaa",
-      "region_from_llm": true,
-      "deadline": "2027-02-16",
-      "days_left": 103,
-      "period": "2027–2032",
-      "option_years": null,
-      "estimated_value_eur": null,
-      "recommendation": "Harkitse",
-      "score": 60,
-      "fit": 4,
-      "competition": 3,
-      "risk": 3,
-      "expected_bids": 3.5,
-      "summary": "Alavuden maanteiden hoitourakka 2027–2032, n. 1050 km.",
-      "fit_reason": "Perusurakka sopii hyvin profiiliin. Laaja soratieverkosto vaatii murskaus- ja sorastuskalustoa.",
-      "risk_reason": "Pitkä 5 vuoden sopimuskausi ja tavoitehintamalli ilman indeksiehtoa.",
-      "questions": [
-        "Miten vesitalousosaston tehtävät on hinnoiteltu?",
-        "Onko alueella riittävästi sorateiden hoitokalustoa?"
-      ],
-      "road_km": 1050.0,
-      "gravel_road_km": 400.0,
-      "high_class_winter_km": 100.0,
-      "cycleway_km": 60.0,
-      "difficulty": "perusurakka",
-      "resource_notes": [
-        "Is 2-ajorataista n. 5 km",
-        "Is 1-ajorataista n. 95 km",
-        "Ib 1-ajorataista n. 190 km",
-        "Sisältää vesitalousosaston tehtäviä"
+        "Hoidonjohtotehtävät"
       ],
       "price_share": 0.65,
       "award_criteria": [
@@ -1741,53 +1464,114 @@
       "past_winners": [
         {
           "company": "Destia Oy",
-          "wins": 2
-        },
-        {
-          "company": "PAV Oy Ab",
-          "wins": 1
-        },
-        {
-          "company": "YIT Road Oy",
           "wins": 1
         }
       ],
-      "url": "https://ted.europa.eu/fi/notice/-/detail/698166-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/698057-2026"
     },
     {
-      "id": "749002-2026",
+      "id": "698225-2026",
+      "title": "Maanteiden hoitourakka Savonlinna 2027-2032",
+      "buyer": "ELY-keskukset / elinvoimakeskukset",
+      "category": "Teiden kunnossapito",
+      "region": "Etelä-Savo",
+      "region_from_llm": true,
+      "deadline": "2027-01-26",
+      "days_left": 76,
+      "period": "2027–2032",
+      "option_years": 0.0,
+      "estimated_value_eur": null,
+      "recommendation": "Tarjoa",
+      "score": 70,
+      "fit": 5,
+      "competition": 3,
+      "risk": 3,
+      "expected_bids": 3.5,
+      "summary": "Savonlinnan maanteiden hoitourakka 2027-2032, yhteensä noin 1 110 km tiestöä.",
+      "fit_reason": "Savonlinnan perusurakka vastaa täysin yhtiön ydinosaamista talvi- ja kesähoidossa.",
+      "risk_reason": "Pitkä sopimuskausi ilman indeksiehdon tietoja tuo hintariskiä.",
+      "questions": [
+        "Onko alueella riittävästi omaa kalustoa tai hyviä alihankkijoita sorateiden hoitoon?"
+      ],
+      "road_km": 1110.0,
+      "gravel_road_km": 460.0,
+      "high_class_winter_km": 75.0,
+      "cycleway_km": 45.0,
+      "difficulty": "perusurakka",
+      "resource_notes": [
+        "Hoidonjohtotehtävät ja hoitotöiden hankinnat"
+      ],
+      "price_share": 0.65,
+      "award_criteria": [
+        {
+          "name": "Vertailuhinta",
+          "kind": "price",
+          "share": 0.65
+        },
+        {
+          "name": "Laatulupaukset",
+          "kind": "quality",
+          "share": 0.18
+        },
+        {
+          "name": "Vastuuhenkilöiden asiantuntijatentti",
+          "kind": "quality",
+          "share": 0.1
+        },
+        {
+          "name": "Talvihoidon kalustoresurssi",
+          "kind": "quality",
+          "share": 0.07
+        }
+      ],
+      "win_chance": 0.312,
+      "scope_clarity": 4,
+      "contract_terms": 2,
+      "operational_demands": 4,
+      "past_winners": [
+        {
+          "company": "Destia Oy",
+          "wins": 1
+        }
+      ],
+      "url": "https://ted.europa.eu/fi/notice/-/detail/698225-2026"
+    },
+    {
+      "id": "781451-2026",
       "title": "Maanteiden hoitourakka Oulu 2027-2032",
       "buyer": "ELY-keskukset / elinvoimakeskukset",
       "category": "Teiden kunnossapito",
       "region": "Pohjois-Pohjanmaa",
       "region_from_llm": true,
-      "deadline": "2026-12-01",
-      "days_left": 26,
-      "period": "2027–2032",
+      "deadline": "2026-12-14",
+      "days_left": 33,
+      "period": "2027",
       "option_years": null,
       "estimated_value_eur": null,
-      "recommendation": "Harkitse",
-      "score": 60,
-      "fit": 4,
+      "recommendation": "Tarjoa",
+      "score": 70,
+      "fit": 5,
       "competition": 3,
       "risk": 3,
-      "expected_bids": 3.5,
-      "summary": "Oulun maanteiden hoitourakka 2027-2032, laajuus noin 1 285 km tiestöä ja 170 km kevyen liikenteen väyliä.",
-      "fit_reason": "Kohde sopii hyvin keskisuuren infranrakentajan profiiliin ja core-liiketoimintaan. Merkittävä laatupaino (35 %) suosii osaavaa organisaatiota.",
-      "risk_reason": "Pitkä viisivuotinen sopimuskausi ilman selkeää mainintaa indeksiehdoista ja erittäin vaativa vaativuustaso.",
+      "expected_bids": 3.4,
+      "summary": "ELY-keskuksen Oulun maanteiden hoitourakka 2027–2032 (5 vuotta). Tavoitehintainen sopimus sisältää n. 1285 km tiestön talvi- ja kesähoidon, MDSS-järjestelmän hyödyntämisen sekä vesitaloustehtäviä.",
+      "fit_reason": "Maanteiden hoitourakka kuuluu täydellisesti ydinliiketoimintaan. Laadulliset kriteerit (35 %: laatulupaukset, asiantuntijatentti, kalustoresurssi) palkitsevat kokeneen urakoitsijan kyvykkyydestä.",
+      "risk_reason": "Urakka on luokiteltu erittäin vaativaksi urakaksi; korkean talvihoitoluokan (Ise ja Is yhteensä 250 km) tiestö sekä tavoitehintamalli asettavat tiukat operatiiviset ja resurssivaatimukset.",
       "questions": [
-        "Miten hintojen nousu on huomioitu sopimuksessa ilman indeksiehtoa?",
-        "Onko kalustoresurssi riittävä näin laajaan erittäin vaativaan urakkaan?"
+        "Ketkä vastuuhenkilöt nimetään asiantuntijatenttiin varmistamaan täydet laatupisteet?",
+        "Miten Ise- ja Is-luokkien kalustoresurssit mitoitetaan kilpailuedun saamiseksi kalustovertailussa?",
+        "Mitä erityisosaamista tai aliurakointia sisältyvät vesitalousosaston tehtävät edellyttävät?"
       ],
       "road_km": 1285.0,
       "gravel_road_km": 285.0,
-      "high_class_winter_km": 270.0,
+      "high_class_winter_km": 250.0,
       "cycleway_km": 170.0,
       "difficulty": "erittäin vaativa urakka",
       "resource_notes": [
-        "MDSS-järjestelmän hyödyntäminen",
-        "Vesitalousosaston tehtävät",
-        "Laajuus yli 1200 km"
+        "Ise-luokkaa 80 km ja Is-luokkaa 170 km",
+        "MDSS-päätöksenteontukijärjestelmän käyttö ja laadunhallinnan kehittäminen",
+        "Sisältää vesitalousosaston tehtäviä",
+        "Vastuuhenkilöiden asiantuntijatentti osana vertailua"
       ],
       "price_share": 0.65,
       "award_criteria": [
@@ -1814,7 +1598,7 @@
       ],
       "win_chance": 0.312,
       "scope_clarity": 4,
-      "contract_terms": 2,
+      "contract_terms": 4,
       "operational_demands": 2,
       "past_winners": [
         {
@@ -1830,96 +1614,17 @@
           "wins": 2
         }
       ],
-      "url": "https://ted.europa.eu/fi/notice/-/detail/749002-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/781451-2026"
     },
     {
-      "id": "700025-2026",
-      "title": "Maanteiden hoitourakka Jyväskylä 2027-2031",
+      "id": "696691-2026",
+      "title": "Maanteiden hoitourakka Siikalatva 2027-2032",
       "buyer": "ELY-keskukset / elinvoimakeskukset",
       "category": "Teiden kunnossapito",
-      "region": "Keski-Suomi",
+      "region": "Pohjois-Pohjanmaa",
       "region_from_llm": true,
       "deadline": "2027-03-16",
-      "days_left": 131,
-      "period": "2027–2031",
-      "option_years": null,
-      "estimated_value_eur": null,
-      "recommendation": "Harkitse",
-      "score": 60,
-      "fit": 4,
-      "competition": 3,
-      "risk": 3,
-      "expected_bids": 3.5,
-      "summary": "Jyväskylän maanteiden hoitourakka vuosille 2027-2031, tiestöä noin 1180 km. Tilaajana ELY-keskus.",
-      "fit_reason": "Sopii hyvin ydinliiketoimintaan (maanteiden hoito), mutta vaativuustaso on erittäin vaativa ja hinnan painoarvo 65 % edellyttää tarkkaa kustannuslaskentaa.",
-      "risk_reason": "Pitkä tavoitehintainen sopimus ilman mainittua indeksiehtoa ja erittäin vaativa luokitus vilkkailla teillä kasvattavat operatiivista riskiä.",
-      "questions": [
-        "Miten tavoitehintaisen sopimusmallin riskit on huomioitu hinnoittelussa?",
-        "Onko kalustoresursseja riittävästi Ise-luokan teille?"
-      ],
-      "road_km": 1180.0,
-      "gravel_road_km": 390.0,
-      "high_class_winter_km": 115.0,
-      "cycleway_km": 205.0,
-      "difficulty": "erittäin vaativa urakka",
-      "resource_notes": [
-        "Ise 2-ajorataista noin 65 km",
-        "Ise 1-ajorataista noin 50 km",
-        "Hoidonjohtotehtävät kuuluvat urakoitsijalle",
-        "Destia Oy on usein voittanut näitä urakoita"
-      ],
-      "price_share": 0.65,
-      "award_criteria": [
-        {
-          "name": "Vertailuhinta",
-          "kind": "price",
-          "share": 0.65
-        },
-        {
-          "name": "Laatulupaukset",
-          "kind": "quality",
-          "share": 0.18
-        },
-        {
-          "name": "Vastuuhenkilöiden asiantuntijatentti",
-          "kind": "quality",
-          "share": 0.1
-        },
-        {
-          "name": "Talvihoidon kalustoresurssi",
-          "kind": "quality",
-          "share": 0.07
-        }
-      ],
-      "win_chance": 0.312,
-      "scope_clarity": 4,
-      "contract_terms": 2,
-      "operational_demands": 2,
-      "past_winners": [
-        {
-          "company": "Destia Oy",
-          "wins": 2
-        },
-        {
-          "company": "Flowplus Oy",
-          "wins": 1
-        },
-        {
-          "company": "Sähkö Via Oy",
-          "wins": 1
-        }
-      ],
-      "url": "https://ted.europa.eu/fi/notice/-/detail/700025-2026"
-    },
-    {
-      "id": "699348-2026",
-      "title": "Maanteiden hoitourakka Tampere 2027-2032",
-      "buyer": "ELY-keskukset / elinvoimakeskukset",
-      "category": "Teiden kunnossapito",
-      "region": "Pirkanmaa",
-      "region_from_llm": true,
-      "deadline": "2027-01-26",
-      "days_left": 82,
+      "days_left": 125,
       "period": "2027–2032",
       "option_years": null,
       "estimated_value_eur": null,
@@ -1929,96 +1634,21 @@
       "competition": 3,
       "risk": 3,
       "expected_bids": 3.5,
-      "summary": "Tampereen maanteiden hoitourakka 2027-2032, noin 900 km tiestöä.",
-      "fit_reason": "Tampereen vilkas alue sopii yrityksen profiiliin, mutta erittäin vaativa luokka ja suuret väylämäärät vaativat vahvaa resurssointia.",
-      "risk_reason": "Erittäin vaativa urakka vilkkaassa ympäristössä ja pitkä sopimuskausi ilman indeksiehtotietoja.",
+      "summary": "Siikalatvan maanteiden hoitourakka vuosille 2027-2032, noin 785 km tiestöä.",
+      "fit_reason": "Sopii hyvin maantiehoitojen portfolioon, mutta 5 vuoden sopimuskausi ja vesitalousosaston tehtävät vaativat erityishuomiota.",
+      "risk_reason": "Pitkä 5 vuoden sopimuskausi ilman indeksiehtoa ja vesitaloustehtävien erityisvastuut.",
       "questions": [
-        "Miten hallitaan vilkkaan alueen laatupaineet ja MDSS-optimointi?"
+        "Mitä erityisosaamista vesitalousosaston tehtävät vaativat organisaatioltamme?"
       ],
-      "road_km": 900.0,
-      "gravel_road_km": 115.0,
-      "high_class_winter_km": 420.0,
-      "cycleway_km": 150.0,
-      "difficulty": "erittäin vaativa urakka",
+      "road_km": 785.0,
+      "gravel_road_km": 305.0,
+      "high_class_winter_km": null,
+      "cycleway_km": 15.0,
+      "difficulty": "perusurakka",
       "resource_notes": [
-        "Vilkas liikenneympäristö",
-        "MDSS-järjestelmän hyödyntäminen"
-      ],
-      "price_share": 0.65,
-      "award_criteria": [
-        {
-          "name": "Vertailuhinta",
-          "kind": "price",
-          "share": 0.65
-        },
-        {
-          "name": "Laatulupaukset",
-          "kind": "quality",
-          "share": 0.18
-        },
-        {
-          "name": "Vastuuhenkilöiden asiantuntijatentti",
-          "kind": "quality",
-          "share": 0.1
-        },
-        {
-          "name": "Talvihoidon kalustoresurssi",
-          "kind": "quality",
-          "share": 0.07
-        }
-      ],
-      "win_chance": 0.312,
-      "scope_clarity": 4,
-      "contract_terms": 2,
-      "operational_demands": 2,
-      "past_winners": [
-        {
-          "company": "Destia Oy",
-          "wins": 4
-        },
-        {
-          "company": "Pimara Väyläpalvelut Oy",
-          "wins": 2
-        },
-        {
-          "company": "Cramo Finland Oy",
-          "wins": 1
-        }
-      ],
-      "url": "https://ted.europa.eu/fi/notice/-/detail/699348-2026"
-    },
-    {
-      "id": "697571-2026",
-      "title": "Maanteiden hoitourakka Rovaniemi 2027-2032",
-      "buyer": "ELY-keskukset / elinvoimakeskukset",
-      "category": "Teiden kunnossapito",
-      "region": "Lappi",
-      "region_from_llm": true,
-      "deadline": "2027-01-26",
-      "days_left": 82,
-      "period": "2027–2032",
-      "option_years": null,
-      "estimated_value_eur": null,
-      "recommendation": "Harkitse",
-      "score": 60,
-      "fit": 4,
-      "competition": 3,
-      "risk": 3,
-      "expected_bids": 3.5,
-      "summary": "Rovaniemen maanteiden hoitourakka 2027-2032, noin 1 090 km tiestöä.",
-      "fit_reason": "Lapin alueen vaativa hoitourakka sopii talvihoidon osaajalle, mutta pitkät etäisyydet ja suuri soratiemäärä on huomioitava kalustossa.",
-      "risk_reason": "Pitkä sopimuskausi, vaativat talviolosuhteet ja laaja soratieverkko.",
-      "questions": [
-        "Onko pohjoisen alueen kaluston ja henkilöstön saatavuus varmistettu?"
-      ],
-      "road_km": 1090.0,
-      "gravel_road_km": 410.0,
-      "high_class_winter_km": 105.0,
-      "cycleway_km": 115.0,
-      "difficulty": "vaativa urakka",
-      "resource_notes": [
-        "Lapin vaativat talviolosuhteet",
-        "Laaja soratieverkko"
+        "Sisältää vesitalousosaston tehtäviä",
+        "5 vuoden sopimuskausi",
+        "Destia Oy on historian valossa suurin voittaja"
       ],
       "price_share": 0.65,
       "award_criteria": [
@@ -2049,98 +1679,19 @@
       "operational_demands": 3,
       "past_winners": [
         {
-          "company": "Alltime Suomi Oy",
-          "wins": 2
-        },
-        {
-          "company": "Pimara Väyläpalvelut Oy",
-          "wins": 2
-        },
-        {
-          "company": "Aventi Oy",
-          "wins": 1
-        }
-      ],
-      "url": "https://ted.europa.eu/fi/notice/-/detail/697571-2026"
-    },
-    {
-      "id": "697187-2026",
-      "title": "Maanteiden hoitourakka Imatra 2027-2032",
-      "buyer": "ELY-keskukset / elinvoimakeskukset",
-      "category": "Teiden kunnossapito",
-      "region": "Etelä-Karjala",
-      "region_from_llm": true,
-      "deadline": "2027-01-26",
-      "days_left": 82,
-      "period": "2027–2032",
-      "option_years": 0.0,
-      "estimated_value_eur": null,
-      "recommendation": "Harkitse",
-      "score": 60,
-      "fit": 4,
-      "competition": 3,
-      "risk": 3,
-      "expected_bids": 3.5,
-      "summary": "Imatran maanteiden hoitourakka 2027–2032, n. 1015 km.",
-      "fit_reason": "Sopii ydinliiketoimintaan (maanteiden hoito). Destia ja YIT hallitsevat markkinaa. Hinta painaa 65 %.",
-      "risk_reason": "Pitkä sopimuskausi ja tavoitehintamalli ilman selkeää indeksiehtoa nostavat riskiä.",
-      "questions": [
-        "Miten tavoitehinnan riskit on huomioitu hinnoittelussa?",
-        "Onko kalustoresurssit riittävät vaativaan luokkaan?"
-      ],
-      "road_km": 1015.0,
-      "gravel_road_km": 325.0,
-      "high_class_winter_km": 130.0,
-      "cycleway_km": 75.0,
-      "difficulty": "vaativa urakka",
-      "resource_notes": [
-        "Ise 2-ajorataista n. 30 km",
-        "Is 2-ajorataista n. 5 km",
-        "Is 1-ajorataista n. 95 km",
-        "Sorateitä n. 325 km"
-      ],
-      "price_share": 0.65,
-      "award_criteria": [
-        {
-          "name": "Vertailuhinta",
-          "kind": "price",
-          "share": 0.65
-        },
-        {
-          "name": "Laatulupaukset",
-          "kind": "quality",
-          "share": 0.18
-        },
-        {
-          "name": "Vastuuhenkilöiden asiantuntijatentti",
-          "kind": "quality",
-          "share": 0.1
-        },
-        {
-          "name": "Talvihoidon kalustoresurssi",
-          "kind": "quality",
-          "share": 0.07
-        }
-      ],
-      "win_chance": 0.312,
-      "scope_clarity": 4,
-      "contract_terms": 2,
-      "operational_demands": 3,
-      "past_winners": [
-        {
-          "company": "Aventi Oy",
-          "wins": 1
-        },
-        {
           "company": "Destia Oy",
-          "wins": 1
+          "wins": 3
         },
         {
-          "company": "Eltel Networks Oy",
-          "wins": 1
+          "company": "Oulun Konetyö Oy",
+          "wins": 2
+        },
+        {
+          "company": "YIT Road Oy",
+          "wins": 2
         }
       ],
-      "url": "https://ted.europa.eu/fi/notice/-/detail/697187-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/696691-2026"
     },
     {
       "id": "696737-2026",
@@ -2150,7 +1701,7 @@
       "region": "Keski-Suomi",
       "region_from_llm": true,
       "deadline": "2027-04-06",
-      "days_left": 152,
+      "days_left": 146,
       "period": "2027–2032",
       "option_years": null,
       "estimated_value_eur": null,
@@ -2229,7 +1780,7 @@
       "region": "Pohjois-Savo",
       "region_from_llm": true,
       "deadline": "2027-04-06",
-      "days_left": 152,
+      "days_left": 146,
       "period": "2027–2029",
       "option_years": null,
       "estimated_value_eur": null,
@@ -2300,6 +1851,619 @@
       "url": "https://ted.europa.eu/fi/notice/-/detail/697105-2026"
     },
     {
+      "id": "697187-2026",
+      "title": "Maanteiden hoitourakka Imatra 2027-2032",
+      "buyer": "ELY-keskukset / elinvoimakeskukset",
+      "category": "Teiden kunnossapito",
+      "region": "Etelä-Karjala",
+      "region_from_llm": true,
+      "deadline": "2027-01-26",
+      "days_left": 76,
+      "period": "2027–2032",
+      "option_years": 0.0,
+      "estimated_value_eur": null,
+      "recommendation": "Harkitse",
+      "score": 60,
+      "fit": 4,
+      "competition": 3,
+      "risk": 3,
+      "expected_bids": 3.5,
+      "summary": "Imatran maanteiden hoitourakka 2027–2032, n. 1015 km.",
+      "fit_reason": "Sopii ydinliiketoimintaan (maanteiden hoito). Destia ja YIT hallitsevat markkinaa. Hinta painaa 65 %.",
+      "risk_reason": "Pitkä sopimuskausi ja tavoitehintamalli ilman selkeää indeksiehtoa nostavat riskiä.",
+      "questions": [
+        "Miten tavoitehinnan riskit on huomioitu hinnoittelussa?",
+        "Onko kalustoresurssit riittävät vaativaan luokkaan?"
+      ],
+      "road_km": 1015.0,
+      "gravel_road_km": 325.0,
+      "high_class_winter_km": 130.0,
+      "cycleway_km": 75.0,
+      "difficulty": "vaativa urakka",
+      "resource_notes": [
+        "Ise 2-ajorataista n. 30 km",
+        "Is 2-ajorataista n. 5 km",
+        "Is 1-ajorataista n. 95 km",
+        "Sorateitä n. 325 km"
+      ],
+      "price_share": 0.65,
+      "award_criteria": [
+        {
+          "name": "Vertailuhinta",
+          "kind": "price",
+          "share": 0.65
+        },
+        {
+          "name": "Laatulupaukset",
+          "kind": "quality",
+          "share": 0.18
+        },
+        {
+          "name": "Vastuuhenkilöiden asiantuntijatentti",
+          "kind": "quality",
+          "share": 0.1
+        },
+        {
+          "name": "Talvihoidon kalustoresurssi",
+          "kind": "quality",
+          "share": 0.07
+        }
+      ],
+      "win_chance": 0.312,
+      "scope_clarity": 4,
+      "contract_terms": 2,
+      "operational_demands": 3,
+      "past_winners": [
+        {
+          "company": "Aventi Oy",
+          "wins": 1
+        },
+        {
+          "company": "Destia Oy",
+          "wins": 1
+        },
+        {
+          "company": "Eltel Networks Oy",
+          "wins": 1
+        }
+      ],
+      "url": "https://ted.europa.eu/fi/notice/-/detail/697187-2026"
+    },
+    {
+      "id": "697571-2026",
+      "title": "Maanteiden hoitourakka Rovaniemi 2027-2032",
+      "buyer": "ELY-keskukset / elinvoimakeskukset",
+      "category": "Teiden kunnossapito",
+      "region": "Lappi",
+      "region_from_llm": true,
+      "deadline": "2027-01-26",
+      "days_left": 76,
+      "period": "2027–2032",
+      "option_years": null,
+      "estimated_value_eur": null,
+      "recommendation": "Harkitse",
+      "score": 60,
+      "fit": 4,
+      "competition": 3,
+      "risk": 3,
+      "expected_bids": 3.5,
+      "summary": "Rovaniemen maanteiden hoitourakka 2027-2032, noin 1 090 km tiestöä.",
+      "fit_reason": "Lapin alueen vaativa hoitourakka sopii talvihoidon osaajalle, mutta pitkät etäisyydet ja suuri soratiemäärä on huomioitava kalustossa.",
+      "risk_reason": "Pitkä sopimuskausi, vaativat talviolosuhteet ja laaja soratieverkko.",
+      "questions": [
+        "Onko pohjoisen alueen kaluston ja henkilöstön saatavuus varmistettu?"
+      ],
+      "road_km": 1090.0,
+      "gravel_road_km": 410.0,
+      "high_class_winter_km": 105.0,
+      "cycleway_km": 115.0,
+      "difficulty": "vaativa urakka",
+      "resource_notes": [
+        "Lapin vaativat talviolosuhteet",
+        "Laaja soratieverkko"
+      ],
+      "price_share": 0.65,
+      "award_criteria": [
+        {
+          "name": "Vertailuhinta",
+          "kind": "price",
+          "share": 0.65
+        },
+        {
+          "name": "Laatulupaukset",
+          "kind": "quality",
+          "share": 0.18
+        },
+        {
+          "name": "Vastuuhenkilöiden asiantuntijatentti",
+          "kind": "quality",
+          "share": 0.1
+        },
+        {
+          "name": "Talvihoidon kalustoresurssi",
+          "kind": "quality",
+          "share": 0.07
+        }
+      ],
+      "win_chance": 0.312,
+      "scope_clarity": 4,
+      "contract_terms": 2,
+      "operational_demands": 3,
+      "past_winners": [
+        {
+          "company": "Alltime Suomi Oy",
+          "wins": 2
+        },
+        {
+          "company": "Pimara Väyläpalvelut Oy",
+          "wins": 2
+        },
+        {
+          "company": "Aventi Oy",
+          "wins": 1
+        }
+      ],
+      "url": "https://ted.europa.eu/fi/notice/-/detail/697571-2026"
+    },
+    {
+      "id": "697627-2026",
+      "title": "Maanteiden hoitourakka Heinola 2027-2030",
+      "buyer": "ELY-keskukset / elinvoimakeskukset",
+      "category": "Teiden kunnossapito",
+      "region": "Päijät-Häme",
+      "region_from_llm": true,
+      "deadline": "2027-03-16",
+      "days_left": 125,
+      "period": "2027–2030",
+      "option_years": 0.0,
+      "estimated_value_eur": null,
+      "recommendation": "Harkitse",
+      "score": 60,
+      "fit": 4,
+      "competition": 3,
+      "risk": 3,
+      "expected_bids": 3.5,
+      "summary": "Heinolan maanteiden hoitourakka vuosille 2027-2030, laajuus noin 1000 km.",
+      "fit_reason": "Vastaa hyvin kalustoa ja osaamista, vaativuustaso on vaativa. Laadun osuus vertailussa on yhteensä 35 %.",
+      "risk_reason": "Tavoitehintainen palvelusopimus ilman indeksiehtoa.",
+      "questions": [
+        "Miten varmistamme asiantuntijatentin ja laatulupausten pisteet?"
+      ],
+      "road_km": 1000.0,
+      "gravel_road_km": 435.0,
+      "high_class_winter_km": 75.0,
+      "cycleway_km": 90.0,
+      "difficulty": "vaativa urakka",
+      "resource_notes": [
+        "Ise-luokan teitä yhteensä 70 km",
+        "Paljon kevyen liikenteen väyliä",
+        "Destia Oy usein voittanut alueella"
+      ],
+      "price_share": 0.65,
+      "award_criteria": [
+        {
+          "name": "Vertailuhinta",
+          "kind": "price",
+          "share": 0.65
+        },
+        {
+          "name": "Laatulupaukset",
+          "kind": "quality",
+          "share": 0.18
+        },
+        {
+          "name": "Vastuuhenkilöiden asiantuntijatentti",
+          "kind": "quality",
+          "share": 0.1
+        },
+        {
+          "name": "Talvihoidon kalustoresurssi",
+          "kind": "quality",
+          "share": 0.07
+        }
+      ],
+      "win_chance": 0.312,
+      "scope_clarity": 4,
+      "contract_terms": 2,
+      "operational_demands": 3,
+      "past_winners": [
+        {
+          "company": "Destia Oy",
+          "wins": 2
+        },
+        {
+          "company": "Capelon Oy",
+          "wins": 1
+        },
+        {
+          "company": "Tekniikka-Tuominen Oy",
+          "wins": 1
+        }
+      ],
+      "url": "https://ted.europa.eu/fi/notice/-/detail/697627-2026"
+    },
+    {
+      "id": "698166-2026",
+      "title": "Maanteiden hoitourakka Alavus 2027-2032",
+      "buyer": "ELY-keskukset / elinvoimakeskukset",
+      "category": "Teiden kunnossapito",
+      "region": "Etelä-Pohjanmaa",
+      "region_from_llm": true,
+      "deadline": "2027-02-16",
+      "days_left": 97,
+      "period": "2027–2032",
+      "option_years": null,
+      "estimated_value_eur": null,
+      "recommendation": "Harkitse",
+      "score": 60,
+      "fit": 4,
+      "competition": 3,
+      "risk": 3,
+      "expected_bids": 3.5,
+      "summary": "Alavuden maanteiden hoitourakka 2027–2032, n. 1050 km.",
+      "fit_reason": "Perusurakka sopii hyvin profiiliin. Laaja soratieverkosto vaatii murskaus- ja sorastuskalustoa.",
+      "risk_reason": "Pitkä 5 vuoden sopimuskausi ja tavoitehintamalli ilman indeksiehtoa.",
+      "questions": [
+        "Miten vesitalousosaston tehtävät on hinnoiteltu?",
+        "Onko alueella riittävästi sorateiden hoitokalustoa?"
+      ],
+      "road_km": 1050.0,
+      "gravel_road_km": 400.0,
+      "high_class_winter_km": 100.0,
+      "cycleway_km": 60.0,
+      "difficulty": "perusurakka",
+      "resource_notes": [
+        "Is 2-ajorataista n. 5 km",
+        "Is 1-ajorataista n. 95 km",
+        "Ib 1-ajorataista n. 190 km",
+        "Sisältää vesitalousosaston tehtäviä"
+      ],
+      "price_share": 0.65,
+      "award_criteria": [
+        {
+          "name": "Vertailuhinta",
+          "kind": "price",
+          "share": 0.65
+        },
+        {
+          "name": "Laatulupaukset",
+          "kind": "quality",
+          "share": 0.18
+        },
+        {
+          "name": "Vastuuhenkilöiden asiantuntijatentti",
+          "kind": "quality",
+          "share": 0.1
+        },
+        {
+          "name": "Talvihoidon kalustoresurssi",
+          "kind": "quality",
+          "share": 0.07
+        }
+      ],
+      "win_chance": 0.312,
+      "scope_clarity": 4,
+      "contract_terms": 2,
+      "operational_demands": 4,
+      "past_winners": [
+        {
+          "company": "Destia Oy",
+          "wins": 2
+        },
+        {
+          "company": "PAV Oy Ab",
+          "wins": 1
+        },
+        {
+          "company": "YIT Road Oy",
+          "wins": 1
+        }
+      ],
+      "url": "https://ted.europa.eu/fi/notice/-/detail/698166-2026"
+    },
+    {
+      "id": "698926-2026",
+      "title": "Maanteiden hoitourakka Pyhäjärvi 2027-2032",
+      "buyer": "ELY-keskukset / elinvoimakeskukset",
+      "category": "Teiden kunnossapito",
+      "region": "Pohjois-Pohjanmaa",
+      "region_from_llm": true,
+      "deadline": "2027-04-06",
+      "days_left": 146,
+      "period": "2027–2032",
+      "option_years": null,
+      "estimated_value_eur": null,
+      "recommendation": "Harkitse",
+      "score": 60,
+      "fit": 4,
+      "competition": 3,
+      "risk": 3,
+      "expected_bids": 3.5,
+      "summary": "Pyhäjärven maanteiden hoitourakka vuosille 2027-2032, noin 970 km tiestöä.",
+      "fit_reason": "Kuuluu ydinosaamiseen, mutta pitkä sopimuskausi ja suuri soratiemäärä vaativat tarkkaa kalistosuunnittelua.",
+      "risk_reason": "5 vuoden sopimuskausi ja tavoitehintamalli ilman indeksisuojaa.",
+      "questions": [
+        "Onko sorateiden hoitoon (n. 415 km) riittävästi kalustoa alueella?"
+      ],
+      "road_km": 970.0,
+      "gravel_road_km": 415.0,
+      "high_class_winter_km": null,
+      "cycleway_km": 40.0,
+      "difficulty": "perusurakka",
+      "resource_notes": [
+        "Sisältää vesitalousosaston tehtäviä",
+        "Pitkä 5 vuoden kesto",
+        "Destia Oy ja YIT Road Oy hallitsevat aluetta"
+      ],
+      "price_share": 0.65,
+      "award_criteria": [
+        {
+          "name": "Vertailuhinta",
+          "kind": "price",
+          "share": 0.65
+        },
+        {
+          "name": "Laatulupaukset",
+          "kind": "quality",
+          "share": 0.18
+        },
+        {
+          "name": "Vastuuhenkilöiden asiantuntijatentti",
+          "kind": "quality",
+          "share": 0.1
+        },
+        {
+          "name": "Talvihoidon kalustoresurssi",
+          "kind": "quality",
+          "share": 0.07
+        }
+      ],
+      "win_chance": 0.312,
+      "scope_clarity": 4,
+      "contract_terms": 2,
+      "operational_demands": 3,
+      "past_winners": [
+        {
+          "company": "Destia Oy",
+          "wins": 3
+        },
+        {
+          "company": "Oulun Konetyö Oy",
+          "wins": 2
+        },
+        {
+          "company": "YIT Road Oy",
+          "wins": 2
+        }
+      ],
+      "url": "https://ted.europa.eu/fi/notice/-/detail/698926-2026"
+    },
+    {
+      "id": "699348-2026",
+      "title": "Maanteiden hoitourakka Tampere 2027-2032",
+      "buyer": "ELY-keskukset / elinvoimakeskukset",
+      "category": "Teiden kunnossapito",
+      "region": "Pirkanmaa",
+      "region_from_llm": true,
+      "deadline": "2027-01-26",
+      "days_left": 76,
+      "period": "2027–2032",
+      "option_years": null,
+      "estimated_value_eur": null,
+      "recommendation": "Harkitse",
+      "score": 60,
+      "fit": 4,
+      "competition": 3,
+      "risk": 3,
+      "expected_bids": 3.5,
+      "summary": "Tampereen maanteiden hoitourakka 2027-2032, noin 900 km tiestöä.",
+      "fit_reason": "Tampereen vilkas alue sopii yrityksen profiiliin, mutta erittäin vaativa luokka ja suuret väylämäärät vaativat vahvaa resurssointia.",
+      "risk_reason": "Erittäin vaativa urakka vilkkaassa ympäristössä ja pitkä sopimuskausi ilman indeksiehtotietoja.",
+      "questions": [
+        "Miten hallitaan vilkkaan alueen laatupaineet ja MDSS-optimointi?"
+      ],
+      "road_km": 900.0,
+      "gravel_road_km": 115.0,
+      "high_class_winter_km": 420.0,
+      "cycleway_km": 150.0,
+      "difficulty": "erittäin vaativa urakka",
+      "resource_notes": [
+        "Vilkas liikenneympäristö",
+        "MDSS-järjestelmän hyödyntäminen"
+      ],
+      "price_share": 0.65,
+      "award_criteria": [
+        {
+          "name": "Vertailuhinta",
+          "kind": "price",
+          "share": 0.65
+        },
+        {
+          "name": "Laatulupaukset",
+          "kind": "quality",
+          "share": 0.18
+        },
+        {
+          "name": "Vastuuhenkilöiden asiantuntijatentti",
+          "kind": "quality",
+          "share": 0.1
+        },
+        {
+          "name": "Talvihoidon kalustoresurssi",
+          "kind": "quality",
+          "share": 0.07
+        }
+      ],
+      "win_chance": 0.312,
+      "scope_clarity": 4,
+      "contract_terms": 2,
+      "operational_demands": 2,
+      "past_winners": [
+        {
+          "company": "Destia Oy",
+          "wins": 4
+        },
+        {
+          "company": "Pimara Väyläpalvelut Oy",
+          "wins": 2
+        },
+        {
+          "company": "Cramo Finland Oy",
+          "wins": 1
+        }
+      ],
+      "url": "https://ted.europa.eu/fi/notice/-/detail/699348-2026"
+    },
+    {
+      "id": "699504-2026",
+      "title": "Maanteiden hoitourakka Merikarvia 2027-2031",
+      "buyer": "ELY-keskukset / elinvoimakeskukset",
+      "category": "Teiden kunnossapito",
+      "region": "Satakunta",
+      "region_from_llm": true,
+      "deadline": "2027-04-06",
+      "days_left": 146,
+      "period": "2027–2031",
+      "option_years": null,
+      "estimated_value_eur": null,
+      "recommendation": "Harkitse",
+      "score": 60,
+      "fit": 4,
+      "competition": 3,
+      "risk": 3,
+      "expected_bids": 3.5,
+      "summary": "Merikarvian maanteiden hoitourakka vuosille 2027-2031.",
+      "fit_reason": "Kuuluu ydinosaamiseen. Tavoitehintamalli ja laatuvertailuperusteet sopivat kokeneelle urakoitsijalle.",
+      "risk_reason": "Pitkä sopimuskausi ilman indeksiehtotietoa ja tavoitehintamallin riskit.",
+      "questions": [
+        "Mitkä ovat tavoitehintamallin tarkemmat reunaehdot ja riskienjaot?"
+      ],
+      "road_km": 525.0,
+      "gravel_road_km": 180.0,
+      "high_class_winter_km": 80.0,
+      "cycleway_km": 40.0,
+      "difficulty": "perusurakka",
+      "resource_notes": [
+        "Tiestöä yhteensä noin 525 km",
+        "Is 1-ajorataista noin 80 km",
+        "Sorateitä noin 180 km",
+        "Kävely- ja pyöräilyväyliä noin 40 km"
+      ],
+      "price_share": 0.65,
+      "award_criteria": [
+        {
+          "name": "Vertailuhinta",
+          "kind": "price",
+          "share": 0.65
+        },
+        {
+          "name": "Laatulupaukset",
+          "kind": "quality",
+          "share": 0.18
+        },
+        {
+          "name": "Vastuuhenkilöiden asiantuntijatentti",
+          "kind": "quality",
+          "share": 0.1
+        },
+        {
+          "name": "Talvihoidon kalustoresurssi",
+          "kind": "quality",
+          "share": 0.07
+        }
+      ],
+      "win_chance": 0.312,
+      "scope_clarity": 4,
+      "contract_terms": 2,
+      "operational_demands": 4,
+      "past_winners": [
+        {
+          "company": "PAV Oy Ab",
+          "wins": 1
+        }
+      ],
+      "url": "https://ted.europa.eu/fi/notice/-/detail/699504-2026"
+    },
+    {
+      "id": "700025-2026",
+      "title": "Maanteiden hoitourakka Jyväskylä 2027-2031",
+      "buyer": "ELY-keskukset / elinvoimakeskukset",
+      "category": "Teiden kunnossapito",
+      "region": "Keski-Suomi",
+      "region_from_llm": true,
+      "deadline": "2027-03-16",
+      "days_left": 125,
+      "period": "2027–2031",
+      "option_years": null,
+      "estimated_value_eur": null,
+      "recommendation": "Harkitse",
+      "score": 60,
+      "fit": 4,
+      "competition": 3,
+      "risk": 3,
+      "expected_bids": 3.5,
+      "summary": "Jyväskylän maanteiden hoitourakka vuosille 2027-2031, tiestöä noin 1180 km. Tilaajana ELY-keskus.",
+      "fit_reason": "Sopii hyvin ydinliiketoimintaan (maanteiden hoito), mutta vaativuustaso on erittäin vaativa ja hinnan painoarvo 65 % edellyttää tarkkaa kustannuslaskentaa.",
+      "risk_reason": "Pitkä tavoitehintainen sopimus ilman mainittua indeksiehtoa ja erittäin vaativa luokitus vilkkailla teillä kasvattavat operatiivista riskiä.",
+      "questions": [
+        "Miten tavoitehintaisen sopimusmallin riskit on huomioitu hinnoittelussa?",
+        "Onko kalustoresursseja riittävästi Ise-luokan teille?"
+      ],
+      "road_km": 1180.0,
+      "gravel_road_km": 390.0,
+      "high_class_winter_km": 115.0,
+      "cycleway_km": 205.0,
+      "difficulty": "erittäin vaativa urakka",
+      "resource_notes": [
+        "Ise 2-ajorataista noin 65 km",
+        "Ise 1-ajorataista noin 50 km",
+        "Hoidonjohtotehtävät kuuluvat urakoitsijalle",
+        "Destia Oy on usein voittanut näitä urakoita"
+      ],
+      "price_share": 0.65,
+      "award_criteria": [
+        {
+          "name": "Vertailuhinta",
+          "kind": "price",
+          "share": 0.65
+        },
+        {
+          "name": "Laatulupaukset",
+          "kind": "quality",
+          "share": 0.18
+        },
+        {
+          "name": "Vastuuhenkilöiden asiantuntijatentti",
+          "kind": "quality",
+          "share": 0.1
+        },
+        {
+          "name": "Talvihoidon kalustoresurssi",
+          "kind": "quality",
+          "share": 0.07
+        }
+      ],
+      "win_chance": 0.312,
+      "scope_clarity": 4,
+      "contract_terms": 2,
+      "operational_demands": 2,
+      "past_winners": [
+        {
+          "company": "Destia Oy",
+          "wins": 2
+        },
+        {
+          "company": "Flowplus Oy",
+          "wins": 1
+        },
+        {
+          "company": "Sähkö Via Oy",
+          "wins": 1
+        }
+      ],
+      "url": "https://ted.europa.eu/fi/notice/-/detail/700025-2026"
+    },
+    {
       "id": "700077-2026",
       "title": "Maanteiden hoitourakka Pielavesi 2027-2032",
       "buyer": "ELY-keskukset / elinvoimakeskukset",
@@ -2307,7 +2471,7 @@
       "region": "Pohjois-Savo",
       "region_from_llm": true,
       "deadline": "2027-02-16",
-      "days_left": 103,
+      "days_left": 97,
       "period": "2027–2032",
       "option_years": 0.0,
       "estimated_value_eur": null,
@@ -2379,307 +2543,66 @@
       "url": "https://ted.europa.eu/fi/notice/-/detail/700077-2026"
     },
     {
-      "id": "696691-2026",
-      "title": "Maanteiden hoitourakka Siikalatva 2027-2032",
-      "buyer": "ELY-keskukset / elinvoimakeskukset",
+      "id": "734981-2026",
+      "title": "Katuvalaistuksen palvelusopimus 2027-2028, Raisio",
+      "buyer": "Raision kaupunki",
       "category": "Teiden kunnossapito",
-      "region": "Pohjois-Pohjanmaa",
-      "region_from_llm": true,
-      "deadline": "2027-03-16",
-      "days_left": 131,
-      "period": "2027–2032",
+      "region": "Varsinais-Suomi",
+      "region_from_llm": false,
+      "deadline": "2026-11-27",
+      "days_left": 16,
+      "period": "2027–2028",
       "option_years": null,
       "estimated_value_eur": null,
       "recommendation": "Harkitse",
       "score": 60,
       "fit": 4,
-      "competition": 3,
-      "risk": 3,
-      "expected_bids": 3.5,
-      "summary": "Siikalatvan maanteiden hoitourakka vuosille 2027-2032, noin 785 km tiestöä.",
-      "fit_reason": "Sopii hyvin maantiehoitojen portfolioon, mutta 5 vuoden sopimuskausi ja vesitalousosaston tehtävät vaativat erityishuomiota.",
-      "risk_reason": "Pitkä 5 vuoden sopimuskausi ilman indeksiehtoa ja vesitaloustehtävien erityisvastuut.",
+      "competition": 2,
+      "risk": 4,
+      "expected_bids": 3.9,
+      "summary": "Raision kaupungin ulkovalaistuksen kunnossapito ja hoito vuosina 2027–2028.",
+      "fit_reason": "Katuvalaistuksen kunnossapito kuuluu ydinosaamiseen. Hintavertailu edellyttää tarkkaa hinnoittelua. Usein voittanut Destia.",
+      "risk_reason": "Perussopimus, ei merkittäviä erityisriskejä annetun tiedon perusteella.",
       "questions": [
-        "Mitä erityisosaamista vesitalousosaston tehtävät vaativat organisaatioltamme?"
+        "Onko meillä resursseja Varsinais-Suomen alueella?",
+        "Miten optimoimme valaisinhuollon kustannukset?"
       ],
-      "road_km": 785.0,
-      "gravel_road_km": 305.0,
+      "road_km": null,
+      "gravel_road_km": null,
       "high_class_winter_km": null,
-      "cycleway_km": 15.0,
-      "difficulty": "perusurakka",
+      "cycleway_km": null,
+      "difficulty": null,
       "resource_notes": [
-        "Sisältää vesitalousosaston tehtäviä",
-        "5 vuoden sopimuskausi",
-        "Destia Oy on historian valossa suurin voittaja"
+        "Ulkovalaistuksen hoito",
+        "Katualueet ja kiinteistöt"
       ],
-      "price_share": 0.65,
+      "price_share": 1.0,
       "award_criteria": [
         {
-          "name": "Vertailuhinta",
+          "name": "Kokonaishinta",
           "kind": "price",
-          "share": 0.65
-        },
-        {
-          "name": "Laatulupaukset",
-          "kind": "quality",
-          "share": 0.18
-        },
-        {
-          "name": "Vastuuhenkilöiden asiantuntijatentti",
-          "kind": "quality",
-          "share": 0.1
-        },
-        {
-          "name": "Talvihoidon kalustoresurssi",
-          "kind": "quality",
-          "share": 0.07
+          "share": 1.0
         }
       ],
-      "win_chance": 0.312,
+      "win_chance": 0.338,
       "scope_clarity": 4,
-      "contract_terms": 2,
-      "operational_demands": 3,
-      "past_winners": [
-        {
-          "company": "Destia Oy",
-          "wins": 3
-        },
-        {
-          "company": "Oulun Konetyö Oy",
-          "wins": 2
-        },
-        {
-          "company": "YIT Road Oy",
-          "wins": 2
-        }
-      ],
-      "url": "https://ted.europa.eu/fi/notice/-/detail/696691-2026"
-    },
-    {
-      "id": "699504-2026",
-      "title": "Maanteiden hoitourakka Merikarvia 2027-2031",
-      "buyer": "ELY-keskukset / elinvoimakeskukset",
-      "category": "Teiden kunnossapito",
-      "region": "Satakunta",
-      "region_from_llm": true,
-      "deadline": "2027-04-06",
-      "days_left": 152,
-      "period": "2027–2031",
-      "option_years": null,
-      "estimated_value_eur": null,
-      "recommendation": "Harkitse",
-      "score": 60,
-      "fit": 4,
-      "competition": 3,
-      "risk": 3,
-      "expected_bids": 3.5,
-      "summary": "Merikarvian maanteiden hoitourakka vuosille 2027-2031.",
-      "fit_reason": "Kuuluu ydinosaamiseen. Tavoitehintamalli ja laatuvertailuperusteet sopivat kokeneelle urakoitsijalle.",
-      "risk_reason": "Pitkä sopimuskausi ilman indeksiehtotietoa ja tavoitehintamallin riskit.",
-      "questions": [
-        "Mitkä ovat tavoitehintamallin tarkemmat reunaehdot ja riskienjaot?"
-      ],
-      "road_km": 525.0,
-      "gravel_road_km": 180.0,
-      "high_class_winter_km": 80.0,
-      "cycleway_km": 40.0,
-      "difficulty": "perusurakka",
-      "resource_notes": [
-        "Tiestöä yhteensä noin 525 km",
-        "Is 1-ajorataista noin 80 km",
-        "Sorateitä noin 180 km",
-        "Kävely- ja pyöräilyväyliä noin 40 km"
-      ],
-      "price_share": 0.65,
-      "award_criteria": [
-        {
-          "name": "Vertailuhinta",
-          "kind": "price",
-          "share": 0.65
-        },
-        {
-          "name": "Laatulupaukset",
-          "kind": "quality",
-          "share": 0.18
-        },
-        {
-          "name": "Vastuuhenkilöiden asiantuntijatentti",
-          "kind": "quality",
-          "share": 0.1
-        },
-        {
-          "name": "Talvihoidon kalustoresurssi",
-          "kind": "quality",
-          "share": 0.07
-        }
-      ],
-      "win_chance": 0.312,
-      "scope_clarity": 4,
-      "contract_terms": 2,
+      "contract_terms": 4,
       "operational_demands": 4,
       "past_winners": [
         {
-          "company": "PAV Oy Ab",
-          "wins": 1
-        }
-      ],
-      "url": "https://ted.europa.eu/fi/notice/-/detail/699504-2026"
-    },
-    {
-      "id": "697627-2026",
-      "title": "Maanteiden hoitourakka Heinola 2027-2030",
-      "buyer": "ELY-keskukset / elinvoimakeskukset",
-      "category": "Teiden kunnossapito",
-      "region": "Päijät-Häme",
-      "region_from_llm": true,
-      "deadline": "2027-03-16",
-      "days_left": 131,
-      "period": "2027–2030",
-      "option_years": 0.0,
-      "estimated_value_eur": null,
-      "recommendation": "Harkitse",
-      "score": 60,
-      "fit": 4,
-      "competition": 3,
-      "risk": 3,
-      "expected_bids": 3.5,
-      "summary": "Heinolan maanteiden hoitourakka vuosille 2027-2030, laajuus noin 1000 km.",
-      "fit_reason": "Vastaa hyvin kalustoa ja osaamista, vaativuustaso on vaativa. Laadun osuus vertailussa on yhteensä 35 %.",
-      "risk_reason": "Tavoitehintainen palvelusopimus ilman indeksiehtoa.",
-      "questions": [
-        "Miten varmistamme asiantuntijatentin ja laatulupausten pisteet?"
-      ],
-      "road_km": 1000.0,
-      "gravel_road_km": 435.0,
-      "high_class_winter_km": 75.0,
-      "cycleway_km": 90.0,
-      "difficulty": "vaativa urakka",
-      "resource_notes": [
-        "Ise-luokan teitä yhteensä 70 km",
-        "Paljon kevyen liikenteen väyliä",
-        "Destia Oy usein voittanut alueella"
-      ],
-      "price_share": 0.65,
-      "award_criteria": [
-        {
-          "name": "Vertailuhinta",
-          "kind": "price",
-          "share": 0.65
-        },
-        {
-          "name": "Laatulupaukset",
-          "kind": "quality",
-          "share": 0.18
-        },
-        {
-          "name": "Vastuuhenkilöiden asiantuntijatentti",
-          "kind": "quality",
-          "share": 0.1
-        },
-        {
-          "name": "Talvihoidon kalustoresurssi",
-          "kind": "quality",
-          "share": 0.07
-        }
-      ],
-      "win_chance": 0.312,
-      "scope_clarity": 4,
-      "contract_terms": 2,
-      "operational_demands": 3,
-      "past_winners": [
-        {
           "company": "Destia Oy",
-          "wins": 2
+          "wins": 4
         },
         {
-          "company": "Capelon Oy",
+          "company": "Betonilaatta Oy",
           "wins": 1
         },
         {
-          "company": "Tekniikka-Tuominen Oy",
-          "wins": 1
-        }
-      ],
-      "url": "https://ted.europa.eu/fi/notice/-/detail/697627-2026"
-    },
-    {
-      "id": "700109-2026",
-      "title": "Maanteiden hoitourakka Lahti 2027-2030",
-      "buyer": "ELY-keskukset / elinvoimakeskukset",
-      "category": "Teiden kunnossapito",
-      "region": "Päijät-Häme",
-      "region_from_llm": true,
-      "deadline": "2027-02-16",
-      "days_left": 103,
-      "period": "2027–2030",
-      "option_years": null,
-      "estimated_value_eur": null,
-      "recommendation": "Harkitse",
-      "score": 50,
-      "fit": 3,
-      "competition": 3,
-      "risk": 3,
-      "expected_bids": 3.5,
-      "summary": "Lahden maanteiden hoitourakka 2027–2030, n. 1140 km.",
-      "fit_reason": "Ydinliiketoimintaa, mutta erittäin vaativa kohde vilkkailla teillä vaatii erityistä kalustoa ja johtamista.",
-      "risk_reason": "Erittäin vaativa urakka vilkasliikenteisellä alueella ja tavoitehintamalli ilman indeksiehtoa.",
-      "questions": [
-        "Riittääkö oma kalusto erittäin vaativiin luokkiin?",
-        "Millainen on alueen kilpailutilanne?"
-      ],
-      "road_km": 1140.0,
-      "gravel_road_km": 300.0,
-      "high_class_winter_km": 120.0,
-      "cycleway_km": 125.0,
-      "difficulty": "erittäin vaativa urakka",
-      "resource_notes": [
-        "Ise 2-ajorataista n. 65 km",
-        "Ise 1-ajorataista n. 50 km",
-        "Is 2-ajorataista n. 5 km",
-        "Is 1-ajorataista n. 215 km"
-      ],
-      "price_share": 0.65,
-      "award_criteria": [
-        {
-          "name": "Vertailuhinta",
-          "kind": "price",
-          "share": 0.65
-        },
-        {
-          "name": "Laatulupaukset",
-          "kind": "quality",
-          "share": 0.18
-        },
-        {
-          "name": "Vastuuhenkilöiden asiantuntijatentti",
-          "kind": "quality",
-          "share": 0.1
-        },
-        {
-          "name": "Talvihoidon kalustoresurssi",
-          "kind": "quality",
-          "share": 0.07
-        }
-      ],
-      "win_chance": 0.312,
-      "scope_clarity": 4,
-      "contract_terms": 2,
-      "operational_demands": 2,
-      "past_winners": [
-        {
-          "company": "Destia Oy",
-          "wins": 2
-        },
-        {
-          "company": "Capelon Oy",
-          "wins": 1
-        },
-        {
-          "company": "Tekniikka-Tuominen Oy",
+          "company": "ETH Group Oy",
           "wins": 1
         }
       ],
-      "url": "https://ted.europa.eu/fi/notice/-/detail/700109-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/734981-2026"
     },
     {
       "id": "698165-2026",
@@ -2689,7 +2612,7 @@
       "region": "Lappi",
       "region_from_llm": true,
       "deadline": "2027-02-16",
-      "days_left": 103,
+      "days_left": 97,
       "period": "2027–2032",
       "option_years": 0.0,
       "estimated_value_eur": null,
@@ -2761,6 +2684,85 @@
       "url": "https://ted.europa.eu/fi/notice/-/detail/698165-2026"
     },
     {
+      "id": "700109-2026",
+      "title": "Maanteiden hoitourakka Lahti 2027-2030",
+      "buyer": "ELY-keskukset / elinvoimakeskukset",
+      "category": "Teiden kunnossapito",
+      "region": "Päijät-Häme",
+      "region_from_llm": true,
+      "deadline": "2027-02-16",
+      "days_left": 97,
+      "period": "2027–2030",
+      "option_years": null,
+      "estimated_value_eur": null,
+      "recommendation": "Harkitse",
+      "score": 50,
+      "fit": 3,
+      "competition": 3,
+      "risk": 3,
+      "expected_bids": 3.5,
+      "summary": "Lahden maanteiden hoitourakka 2027–2030, n. 1140 km.",
+      "fit_reason": "Ydinliiketoimintaa, mutta erittäin vaativa kohde vilkkailla teillä vaatii erityistä kalustoa ja johtamista.",
+      "risk_reason": "Erittäin vaativa urakka vilkasliikenteisellä alueella ja tavoitehintamalli ilman indeksiehtoa.",
+      "questions": [
+        "Riittääkö oma kalusto erittäin vaativiin luokkiin?",
+        "Millainen on alueen kilpailutilanne?"
+      ],
+      "road_km": 1140.0,
+      "gravel_road_km": 300.0,
+      "high_class_winter_km": 120.0,
+      "cycleway_km": 125.0,
+      "difficulty": "erittäin vaativa urakka",
+      "resource_notes": [
+        "Ise 2-ajorataista n. 65 km",
+        "Ise 1-ajorataista n. 50 km",
+        "Is 2-ajorataista n. 5 km",
+        "Is 1-ajorataista n. 215 km"
+      ],
+      "price_share": 0.65,
+      "award_criteria": [
+        {
+          "name": "Vertailuhinta",
+          "kind": "price",
+          "share": 0.65
+        },
+        {
+          "name": "Laatulupaukset",
+          "kind": "quality",
+          "share": 0.18
+        },
+        {
+          "name": "Vastuuhenkilöiden asiantuntijatentti",
+          "kind": "quality",
+          "share": 0.1
+        },
+        {
+          "name": "Talvihoidon kalustoresurssi",
+          "kind": "quality",
+          "share": 0.07
+        }
+      ],
+      "win_chance": 0.312,
+      "scope_clarity": 4,
+      "contract_terms": 2,
+      "operational_demands": 2,
+      "past_winners": [
+        {
+          "company": "Destia Oy",
+          "wins": 2
+        },
+        {
+          "company": "Capelon Oy",
+          "wins": 1
+        },
+        {
+          "company": "Tekniikka-Tuominen Oy",
+          "wins": 1
+        }
+      ],
+      "url": "https://ted.europa.eu/fi/notice/-/detail/700109-2026"
+    },
+    {
       "id": "714255-2026",
       "title": "Kuiturakentaminen ja verkon ylläpitotyöt 2027 - 2030",
       "buyer": "Puolustusvoimien logistiikkalaitos",
@@ -2768,7 +2770,7 @@
       "region": null,
       "region_from_llm": false,
       "deadline": "2026-11-18",
-      "days_left": 13,
+      "days_left": 7,
       "period": "2027–2030",
       "option_years": 0.0,
       "estimated_value_eur": null,
@@ -2798,7 +2800,7 @@
       ],
       "price_share": 1.0,
       "award_criteria": [],
-      "win_chance": 0.367,
+      "win_chance": 0.358,
       "scope_clarity": 3,
       "contract_terms": 3,
       "operational_demands": 3,
@@ -2809,6 +2811,65 @@
         }
       ],
       "url": "https://ted.europa.eu/fi/notice/-/detail/714255-2026"
+    },
+    {
+      "id": "772305-2026",
+      "title": "Valaistusverkon huolto- ja kunnossapitotyöt 2027-2028 (2030)",
+      "buyer": "Hollolan kunta",
+      "category": "Teiden kunnossapito",
+      "region": "Päijät-Häme",
+      "region_from_llm": true,
+      "deadline": "2026-12-07",
+      "days_left": 26,
+      "period": "2027",
+      "option_years": 2.0,
+      "estimated_value_eur": 400000.0,
+      "recommendation": "Ei tarjota",
+      "score": 32,
+      "fit": 2,
+      "competition": 2,
+      "risk": 3,
+      "expected_bids": 3.9,
+      "summary": "Hollolan kunnan valaistusverkon huolto-, kunnossapito- ja pienten saneeraustöiden puitesopimus kaudelle 2027–2028 (optiot 2 v). Sisältää 24/7 päivystyksen 2h vasteajalla ja käytönjohtajan tehtävät.",
+      "fit_reason": "Kyseessä on erikoistunut valaistusverkon huolto ja sähkön käytönjohtajuus, jotka vaativat sähköalan pätevyyksiä ja todennäköisesti aliurakoitsijan. Arvo (400 k€) on profiilin alarajan alapuolella ja vertailu perustuu pelkkään hintaan.",
+      "risk_reason": "Tiukka 2 tunnin vasteaika ympärivuorokautisessa vikapäivystyksessä ja käytönjohtajan vastuut aiheuttavat korkean operatiivisen vaatimustason.",
+      "questions": [
+        "Löytyykö omasta organisaatiosta vaadittava sähkökäytönjohtaja vai tarvitaanko kumppani?",
+        "Miten 2 tunnin ympärivuorokautinen vasteaika pystytään varmistamaan Hollolan alueella kustannustehokkaasti?",
+        "Kannattaako pieneen (400 k€) puitesopimukseen lähteä pelkän hinnan kilpailussa?"
+      ],
+      "road_km": null,
+      "gravel_road_km": null,
+      "high_class_winter_km": null,
+      "cycleway_km": null,
+      "difficulty": null,
+      "resource_notes": [
+        "24/7 vikapäivystys 2h vasteajalla",
+        "Valaistusverkon käytönjohtajan tehtävä",
+        "Vuosittaiset huoltokierrokset ja pienet saneeraukset",
+        "Valaistusverkon dokumentointi"
+      ],
+      "price_share": 1.0,
+      "award_criteria": [],
+      "win_chance": 0.338,
+      "scope_clarity": 3,
+      "contract_terms": 3,
+      "operational_demands": 2,
+      "past_winners": [
+        {
+          "company": "Destia Oy",
+          "wins": 2
+        },
+        {
+          "company": "Capelon Oy",
+          "wins": 1
+        },
+        {
+          "company": "Tekniikka-Tuominen Oy",
+          "wins": 1
+        }
+      ],
+      "url": "https://ted.europa.eu/fi/notice/-/detail/772305-2026"
     }
   ],
   "price_spread": {
@@ -2818,20 +2879,20 @@
   "llm_eval": [
     {
       "metric": "region_coverage",
-      "value": 0.9802867383512545,
-      "n": 558,
+      "value": 0.9804270462633452,
+      "n": 562,
       "label": "Maakunta pääteltiin"
     },
     {
       "metric": "region_precision",
-      "value": 0.9579524680073126,
-      "n": 547,
+      "value": 0.9582577132486388,
+      "n": 551,
       "label": "Annetuista maakunnista oikein"
     },
     {
       "metric": "region_accuracy",
-      "value": 0.9390681003584229,
-      "n": 558,
+      "value": 0.9395017793594306,
+      "n": 562,
       "label": "Maakunta oikein"
     },
     {
@@ -2856,9 +2917,9 @@
     },
     {
       "band": "Hinta 50–69 %",
-      "awards": 35,
-      "avg_bids": 4.2,
-      "share_low_competition": 0.05714285714285714
+      "awards": 36,
+      "avg_bids": 4.1,
+      "share_low_competition": 0.08333333333333333
     },
     {
       "band": "Hinta alle 50 %",
@@ -2868,43 +2929,43 @@
     }
   ],
   "eu_indicators": {
-    "n_bids": 223,
-    "single_bid_share": 0.11210762331838565,
-    "n_price": 243,
-    "price_only_share": 0.68313
+    "n_bids": 225,
+    "single_bid_share": 0.11555555555555555,
+    "n_price": 246,
+    "price_only_share": 0.67886
   },
   "bid_backtest": {
     "bids_mae_region_buyer_category": {
-      "value": 2.27,
-      "n": 213
+      "value": 2.28,
+      "n": 215
     },
     "win_chance_mae_inverse_bids": {
-      "value": 0.24,
-      "n": 198
+      "value": 0.239,
+      "n": 199
     },
     "random_bidder_win_rate": {
       "value": 0.33,
       "n": 71
     },
     "win_chance_actual_mean": {
-      "value": 0.465,
-      "n": 198
+      "value": 0.463,
+      "n": 199
     },
     "win_chance_mae_direct": {
       "value": 0.2,
-      "n": 198
+      "n": 199
     },
     "incumbent_rewin_rate": {
-      "value": 0.23,
-      "n": 75
+      "value": 0.22,
+      "n": 76
     },
     "bids_mae_category": {
       "value": 2.17,
-      "n": 213
+      "n": 215
     },
     "bids_mae_shrunk": {
       "value": 2.09,
-      "n": 213
+      "n": 215
     }
   }
 }
