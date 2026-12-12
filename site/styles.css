@@ -16,6 +16,7 @@
   --status-good: #0ca30c;
   --status-warning: #fab219;
   --status-critical: #d03b3b;
+  --text-critical: #e86464; /* status-critical lightened to 4.5:1 for text on cards */
   --radius: 10px;
   --font: "Schibsted Grotesk", "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
@@ -131,7 +132,7 @@ select, .segmented button {
 .factor { font-size: 0.85rem; color: var(--text-secondary); display: flex; flex-direction: column; }
 .factor-name { color: var(--text-primary); font-weight: 500; }
 .factor-note { color: var(--text-muted); font-size: 0.8rem; margin-top: 4px; }
-.tender-meta .urgent { color: var(--status-critical); font-weight: 600; }
+.tender-meta .urgent { color: var(--text-critical); font-weight: 600; }
 .meter { height: 8px; border-radius: 4px; background: var(--series-1-wash); margin-top: 6px; overflow: hidden; }
 .meter span { display: block; height: 100%; background: var(--series-1); border-radius: 0 4px 4px 0; }
 .tender details { grid-column: 1 / -1; border-top: 1px solid var(--grid); padding-top: 10px; margin-top: 6px; }
