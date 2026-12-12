@@ -62,6 +62,7 @@ TED_FIELDS: list[str] = [
 CATALOG = "workspace"
 BRONZE_TED_TABLE = f"{CATALOG}.bronze.ted_notices"
 BRONZE_PRH_TABLE = f"{CATALOG}.bronze.prh_companies"
+BRONZE_MAINTENANCE_AREAS_TABLE = f"{CATALOG}.bronze.maintenance_areas"
 SILVER_COMPANIES_TABLE = f"{CATALOG}.silver.companies"
 SILVER_NOTICES_TABLE = f"{CATALOG}.silver.notices"
 SILVER_WINNERS_TABLE = f"{CATALOG}.silver.notice_winners"
