@@ -505,6 +505,7 @@ async function main() {
   renderPlanner(renderCapacity(openTenders));
   renderDeadlines(openTenders);
   renderTenders(openTenders);
+  renderRetenders(data);
   renderMarket(data);
   renderCompetition(data);
   renderBuyers(data);

@@ -113,6 +113,20 @@ class SiteTest(unittest.TestCase):
             self.assertLessEqual(over, limit, unit)
             self.assertEqual(page.locator("#plan-list li").count(), int(tiles[0]), unit)
 
+    def test_retender_region_filter(self):
+        page, _ = self.open()
+        if page.locator("#retenders").is_hidden():
+            self.skipTest("no maintenance areas in the data")
+        rows = page.locator("#retender-table tbody tr")
+        total = rows.count()
+        self.assertGreater(total, 0)
+        regions = page.eval_on_selector_all("#retender-region option", "os => os.map(o => o.value).filter(Boolean)")
+        self.assertTrue(regions)
+        page.select_option("#retender-region", regions[0])
+        self.assertTrue(0 < rows.count() <= total)
+        page.select_option("#retender-region", "")
+        self.assertEqual(rows.count(), total)
+
     def test_table_views_open(self):
         page, _ = self.open()
         for details in page.locator("details.table-view").all():
