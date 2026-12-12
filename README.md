@@ -4,8 +4,9 @@
 pipeline and an LLM layer that is measured, not just demoed.**
 
 A bid team has three recurring questions: *which open tenders are worth our effort, who are we up against, and
-where is competition thin?* This project answers them from EU procurement data (TED) and the Finnish company
-register (PRH), and adds a go/no-go assessment for every open tender.
+where is competition thin?* This project answers them from EU procurement data (TED), the Finnish company
+register (PRH) and the Finnish Transport Infrastructure Agency's open road data (Väylävirasto), and adds a go/no-go
+assessment for every open tender.
 
 > Status: the full pipeline runs on Databricks (Bronze → Silver → LLM → Gold → evaluation and go/no-go).
 > The [demo site](https://valtanenmikko.github.io/infra-intelligence/) reads exported Gold data.
@@ -19,6 +20,7 @@ register (PRH), and adds a go/no-go assessment for every open tender.
 | Who buys, and is there an incumbent? | Buyer profiles with the most frequent winners and their share |
 | Which open tenders fit us? | Each open competition with history (same buyer, same region) and a go/no-go score |
 | How far apart are bids? | Lowest vs highest bid where both are reported |
+| Which road maintenance contracts come to competition next? | Every state maintenance area with its current contractor, period and the status of the next competition, or its expected notice month |
 | Which tenders should we bid, given limited equipment and staff? | A bid portfolio that maximises expected value while keeping the chance of winning more contracts than capacity below a set limit |
 
 First findings from 814 notices (1/2024–10/2026):
@@ -36,6 +38,7 @@ First findings from 814 notices (1/2024–10/2026):
 flowchart LR
   TED[EU TED Search API] --> B1[(bronze.ted_notices)]
   B1 -- winner Y-tunnus --> PRH[PRH YTJ API] --> B2[(bronze.prh_companies)]
+  VAYLA[Väylävirasto WFS] --> B3[(bronze.maintenance_areas)] --> G
   B1 --> S[(silver.notices<br/>notice_winners<br/>companies · buyers)]
   B2 --> S
   S -- title + description --> LLM[Gemini<br/>JSON schema] --> E[(silver.llm_extractions)]
@@ -55,9 +58,9 @@ package from `src/`, so business logic is unit tested locally and the notebooks 
 
 | Layer | Tables | Notes |
 |---|---|---|
-| Bronze (raw) | `ted_notices`, `prh_companies` | Raw JSON, incremental and idempotent `MERGE`; PRH lookups cached and refreshed every 90 days |
+| Bronze (raw) | `ted_notices`, `prh_companies`, `maintenance_areas` | Raw JSON, incremental and idempotent `MERGE`; PRH lookups cached and refreshed every 90 days; maintenance areas replaced on every run |
 | Silver (cleaned, conformed) | `notices`, `notice_winners`, `companies`, `buyers`, `llm_extractions` | Typed records, infra scope by main CPV, entity resolution by business ID |
-| Gold (business-ready) | `market_share`, `competition`, `competition_by_region`, `competition_by_criteria`, `buyer_profiles`, `open_tenders`, `price_spread`, `bid_assessments`, `bid_factor_backtest`, `llm_eval_metrics` | SQL with `GROUPING SETS` rollups and in-notebook quality assertions |
+| Gold (business-ready) | `market_share`, `competition`, `competition_by_region`, `competition_by_criteria`, `buyer_profiles`, `open_tenders`, `maintenance_retenders`, `price_spread`, `bid_assessments`, `bid_factor_backtest`, `llm_eval_metrics` | SQL with `GROUPING SETS` rollups and in-notebook quality assertions |
 
 ## Design decisions
 
@@ -120,6 +123,14 @@ order fails: by value it reached 69.9 of an optimal 83.3 at 2 000 km. The planne
 order and value-per-km order and improves it by dropping and refilling one tender at a time; on the published data
 this matched brute-force optima at 1 000–2 000 km and was within 1 % at 3 000 km.
 
+**The next competitions are predicted from the contract calendar.**
+TED only goes back to 2024, but every state road maintenance area has a known contractor and a fixed period
+(1 October to 30 September) in Väylävirasto's open data. `gold.maintenance_retenders` joins each area to its TED
+notices by the standard title (*Maanteiden hoitourakka &lt;area&gt; &lt;start&gt;–&lt;end&gt;*) and shows, for contracts ending
+within two years, whether the next competition is open, awaiting a decision, cancelled or decided. Where no notice
+exists yet, the expected month is the period start minus the median lead time measured from past competitions
+(about 12 months), so contractors can plan for a tender before it is published.
+
 **Privacy by default.** Sole traders often trade under a personal name. A winner's name is published only if PRH
 open data knows the ID as a company that is not a sole trader; others are grouped as *Muut toimijat*. A Gold
 assertion fails the run if a hidden name leaks, and tender descriptions are not exported to the site.
@@ -161,6 +172,8 @@ The single-bid share counts an award only when no lot got more than one bid, so 
 ## Limitations
 
 - Only tenders above EU thresholds (works ≈ €5.5M) are in TED; smaller national tenders are out of scope.
+- The expected notice month for a maintenance area is an estimate from the median lead time; a buyer can
+  publish earlier or later, merge areas or change the period.
 - Framework agreement values cannot be attributed to individual winners.
 - History starts in 2024. The winner ID and bid-count fields come from eForms (mandatory since late 2023); older
   notices use a different format and are not parsed.
@@ -174,11 +187,11 @@ The single-bid share counts an award only when no lot got more than one bid, so 
 
 ```
 src/infra_intelligence/
-  ingest/      TED and PRH API clients
+  ingest/      TED, PRH and Väylävirasto API clients
   transform/   Silver parsing, name cleaning, company records
   llm/         Gemini client, extraction, evaluation, go/no-go
   export/      Databricks SQL client, site.json builder
-notebooks/     01 Bronze · 01b PRH · 02 Silver · 03 Gold (SQL) · 04 extraction · 05 evaluation · 06 go/no-go
+notebooks/     01 Bronze · 01b PRH · 01c maintenance areas · 02 Silver · 03 Gold (SQL) · 04 extraction · 05 evaluation · 06 go/no-go
 scripts/       export_site_data.py
 site/          static demo (HTML/CSS/JS, no build step)
 tests/         unit tests (stdlib unittest, mocks for all external APIs)
@@ -187,8 +200,8 @@ tests/         unit tests (stdlib unittest, mocks for all external APIs)
 ## Running
 
 ```bash
-python -m unittest discover -s tests -t .      # 118 unit tests, no network
-python -m unittest tests.test_site             # 10 browser tests (Playwright + Chromium; skipped without them)
+python -m unittest discover -s tests -t .      # 129 unit tests, no network
+python -m unittest tests.test_site             # 11 browser tests (Playwright + Chromium; skipped without them)
 ```
 
 The browser tests serve `site/` locally and check that the page loads without errors, filters and the portfolio
@@ -201,8 +214,8 @@ On Databricks the pipeline runs as the job `infra-intelligence-daily`, started b
 paused). It checks the notebooks out from this repo on every run:
 
 ```
-bronze_ted → bronze_prh → silver → llm_extract → gold → llm_eval ───────┐
-                                                      └→ bid_assessment ─┴→ site_export
+bronze_ted → bronze_prh → silver → llm_extract ─┬→ gold → llm_eval ───────┐
+bronze_vayla ───────────────────────────────────┘       └→ bid_assessment ┴→ site_export
 ```
 
 Gold runs even if the LLM step fails (e.g. quota), so market tables stay fresh. The Gemini key is read from a
@@ -231,4 +244,7 @@ cd site && python -m http.server 8000
 ## Stack
 
 Python 3 · Databricks (Delta Lake, Unity Catalog, serverless jobs, SQL warehouse) · Spark SQL · Gemini API ·
-EU TED API · PRH YTJ API · HTML/CSS/JavaScript
+EU TED API · PRH YTJ API · Väylävirasto open WFS · HTML/CSS/JavaScript
+
+Road maintenance areas: [Väylävirasto open data](https://vayla.fi/en/transport-network/data/open-data), licensed
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
