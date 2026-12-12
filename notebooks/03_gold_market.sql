@@ -13,6 +13,7 @@
 -- MAGIC | `open_tenders` | Which tenders are open now, and what does history say about them? |
 -- MAGIC | `price_spread` | How far apart are the lowest and highest bids? |
 -- MAGIC | `monthly_activity` | Market activity over time |
+-- MAGIC | `maintenance_retenders` | Which road maintenance contracts come up for tender next, and who holds them now? |
 -- MAGIC
 -- MAGIC **Rules**
 -- MAGIC - Contract values are attributed to a company only for single-winner awards; framework values cannot be split.
@@ -405,6 +406,67 @@ GROUP BY ALL;
 
 -- COMMAND ----------
 
+-- Road maintenance areas whose contract ends within two years, with the next competition found in TED.
+-- Contracts run 1.10.–30.9., so the follow-on contract starts on 1.10. of the end year, and TED titles name it
+-- "Maanteiden hoitourakka <area> <start>-<end>". Matching on area + start year keeps "Ii" apart from "Iisalmi".
+-- lead_months = median months from the first competition notice to contract start, measured on the current
+-- contracts tendered within the TED window; it dates the notices not yet published.
+CREATE OR REPLACE TABLE workspace.gold.maintenance_retenders
+COMMENT 'Road maintenance areas up for re-tender: current contractor and status of the next competition'
+AS WITH areas AS (
+  SELECT *, lower(regexp_replace(name, ' *[-–] *', '-')) AS name_key
+  FROM workspace.bronze.maintenance_areas
+),
+ted AS (
+  SELECT publication_number, publication_date, notice_category, title, tender_deadline,
+         tenders_received_max AS bids, lower(regexp_replace(title, ' *[-–] *', '-')) AS title_key
+  FROM workspace.gold.notices_enriched
+  WHERE title ILIKE '%hoitourakka%'
+),
+lead AS (
+  SELECT median(months_between(make_date(a.start_year, 10, 1), first_notice)) AS lead_months
+  FROM (
+    SELECT a.name, a.start_year, min(t.publication_date) AS first_notice
+    FROM areas a JOIN ted t ON t.title_key LIKE concat('%hoitourakka ', a.name_key, ' ', a.start_year, '%')
+    WHERE t.notice_category = 'competition'
+    GROUP BY ALL
+  ) a
+),
+latest AS (
+  SELECT a.name, t.*
+  FROM areas a JOIN ted t ON t.title_key LIKE concat('%hoitourakka ', a.name_key, ' ', a.end_year, '%')
+  -- An award notice on the same day as a competition notice is the newer event
+  QUALIFY row_number() OVER (PARTITION BY a.name ORDER BY t.publication_date DESC, t.notice_category = 'award' DESC) = 1
+),
+winners AS (
+  SELECT publication_number, array_join(array_sort(collect_set(company)), ', ') AS winners
+  FROM workspace.gold.award_winners GROUP BY publication_number
+)
+SELECT
+  a.name                                   AS area,
+  a.region,
+  a.contractor,
+  a.start_year,
+  a.end_year,
+  CASE WHEN l.notice_category = 'award' AND l.title ILIKE '%keskeyt%' THEN 'cancelled'
+       ELSE l.notice_category END           AS notice_kind,
+  l.publication_date                       AS notice_date,
+  l.tender_deadline                        AS deadline,
+  l.bids,
+  CASE WHEN l.notice_category = 'award' THEN w.winners END AS winners,
+  -- End year of the new contract, e.g. "Oulu 2027-2032" -> 2032
+  CAST(nullif(regexp_extract(l.title_key, concat(a.end_year, '-(20[0-9]{2})'), 1), '') AS INT) AS next_end_year,
+  add_months(make_date(a.end_year, 10, 1), -CAST(round(ld.lead_months) AS INT)) AS expected_notice,
+  ld.lead_months,
+  concat('https://ted.europa.eu/fi/notice/-/detail/', l.publication_number) AS ted_url
+FROM areas a
+CROSS JOIN lead ld
+LEFT JOIN latest l USING (name)
+LEFT JOIN winners w USING (publication_number)
+WHERE a.end_year <= year(current_date()) + 2;
+
+-- COMMAND ----------
+
 -- MAGIC %md ## Quality checks
 
 -- COMMAND ----------
@@ -423,6 +485,12 @@ FROM (SELECT sum(share_of_wins) AS total FROM workspace.gold.market_share GROUP 
 
 SELECT assert_true(count(*) = count(DISTINCT publication_number), 'duplicate awards') AS unique_awards
 FROM workspace.gold.award_facts;
+
+-- COMMAND ----------
+
+SELECT assert_true(count(*) = count(DISTINCT area), 'duplicate maintenance areas') AS unique_areas,
+       assert_true(count(*) = 0 OR max(lead_months) IS NOT NULL, 'no lead time measured from TED') AS lead_measured
+FROM workspace.gold.maintenance_retenders;
 
 -- COMMAND ----------
 

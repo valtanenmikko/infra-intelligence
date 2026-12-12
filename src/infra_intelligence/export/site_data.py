@@ -82,15 +82,21 @@ QUERIES: dict[str, str] = {
         SELECT criteria_band AS band, awards, avg_bids, share_low_competition
         FROM workspace.gold.competition_by_criteria ORDER BY band_order
     """,
+    "retenders": """
+        SELECT area, region, contractor, start_year, end_year, notice_kind, notice_date, deadline, bids, winners,
+               next_end_year, expected_notice, lead_months, ted_url AS url
+        FROM workspace.gold.maintenance_retenders
+        ORDER BY end_year, area
+    """,
 }
 
 INT_FIELDS = {"notices", "awards", "competitions", "open_tenders", "wins", "n", "days_left", "score", "fit",
               "competition", "risk", "slice_awards", "scope_clarity", "contract_terms",
-              "operational_demands", "n_bids", "n_price"}
+              "operational_demands", "n_bids", "n_price", "start_year", "end_year", "next_end_year", "bids"}
 FLOAT_FIELDS = {"single_winner_value_eur", "avg_bids", "share_low_competition", "share_single_bid", "won_value_eur",
                 "share_of_awards", "awarded_value_eur", "top_winner_share", "option_years", "estimated_value_eur",
                 "expected_bids", "median_spread", "value", "road_km", "gravel_road_km", "high_class_winter_km",
-                "cycleway_km", "price_share", "win_chance", "single_bid_share", "price_only_share"}
+                "cycleway_km", "price_share", "win_chance", "single_bid_share", "price_only_share", "lead_months"}
 BOOL_FIELDS = {"region_from_llm"}
 JSON_FIELDS = {"questions", "past_winners", "resource_notes", "award_criteria"}
 EVAL_LABELS = {
@@ -140,7 +146,7 @@ def build_site_data(sql: SqlRunner, today: date) -> dict[str, Any]:
             "sample": False,
             "generated_at": today.isoformat(),
             "period": kpis.pop("period"),
-            "sources": ["EU TED Search API v3", "PRH YTJ avoin data"],
+            "sources": ["EU TED Search API v3", "PRH YTJ avoin data", "Väylävirasto avoin data"],
         },
         "kpis": kpis,
         "market_share": data["market_share"],
@@ -155,4 +161,5 @@ def build_site_data(sql: SqlRunner, today: date) -> dict[str, Any]:
         "criteria": data["criteria"],
         "eu_indicators": data["eu_indicators"][0],
         "bid_backtest": {m["metric"]: {"value": m["value"], "n": m["n"]} for m in data["bid_backtest"]},
+        "retenders": data["retenders"],
     }

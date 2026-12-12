@@ -88,6 +88,15 @@ class FakeSql:
         "bid_backtest": [{"metric": "bids_mae_shrunk", "value": "2.0", "n": "212"}],
         "eu_indicators": [{"n_bids": "222", "single_bid_share": "0.113", "n_price": "243", "price_only_share": "0.683"}],
         "criteria": [{"band": "Pelkkä hinta", "awards": "40", "avg_bids": "5.1", "share_low_competition": "0.2"}],
+        "retenders": [
+            {"area": "Pello", "region": "Lappi", "contractor": "A Oy", "start_year": "2022", "end_year": "2027",
+             "notice_kind": "competition", "notice_date": "2026-10-09", "deadline": "2027-02-16", "bids": None,
+             "winners": None, "next_end_year": "2032", "expected_notice": "2026-10-01", "lead_months": "11.7",
+             "url": "https://ted.europa.eu/fi/notice/-/detail/1"},
+            {"area": "Kittilä", "region": "Lappi", "contractor": "B Oy", "start_year": "2023", "end_year": "2028",
+             "notice_kind": None, "notice_date": None, "deadline": None, "bids": None, "winners": None,
+             "next_end_year": None, "expected_notice": "2027-10-01", "lead_months": "11.7", "url": None},
+        ],
     }
 
     def query(self, statement):
@@ -101,7 +110,8 @@ class BuildSiteDataTest(unittest.TestCase):
 
     def test_meta_and_kpis(self):
         self.assertEqual(self.data["meta"], {"sample": False, "generated_at": "2026-10-26", "period": "1/2024–10/2026",
-                                             "sources": ["EU TED Search API v3", "PRH YTJ avoin data"]})
+                                             "sources": ["EU TED Search API v3", "PRH YTJ avoin data",
+                                                         "Väylävirasto avoin data"]})
         self.assertEqual(self.data["kpis"]["notices"], 811)
         self.assertEqual(self.data["kpis"]["single_winner_value_eur"], 1.55e9)
         self.assertNotIn("period", self.data["kpis"])
@@ -128,6 +138,13 @@ class BuildSiteDataTest(unittest.TestCase):
 
     def test_open_tender_title_is_cleaned(self):
         self.assertEqual(self.data["open_tenders"][0]["title"], "Maanteiden hoitourakka Oulu 2027-2032")
+
+    def test_retenders_are_cast(self):
+        pello, kittila = self.data["retenders"]
+        self.assertEqual((pello["end_year"], pello["next_end_year"], pello["lead_months"]), (2027, 2032, 11.7))
+        self.assertEqual((pello["deadline"], pello["notice_kind"]), ("2027-02-16", "competition"))
+        self.assertEqual((kittila["notice_kind"], kittila["next_end_year"], kittila["expected_notice"]),
+                         (None, None, "2027-10-01"))
 
     def test_descriptions_are_not_exported(self):
         self.assertNotIn("description", QUERIES["open_tenders"].split("FROM")[0])
