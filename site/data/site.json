@@ -1,7 +1,7 @@
 {
   "meta": {
     "sample": false,
-    "generated_at": "2026-12-12",
+    "generated_at": "2026-12-20",
     "period": "1/2024–12/2026",
     "sources": [
       "EU TED Search API v3",
@@ -10,13 +10,13 @@
     ]
   },
   "kpis": {
-    "notices": 842,
-    "awards": 298,
-    "competitions": 471,
-    "open_tenders": 20,
-    "single_winner_value_eur": 1584257321.24,
+    "notices": 851,
+    "awards": 299,
+    "competitions": 473,
+    "open_tenders": 18,
+    "single_winner_value_eur": 1596945621.24,
     "avg_bids": 4.2,
-    "share_low_competition": 0.28448275862068967
+    "share_low_competition": 0.2832618025751073
   },
   "market_share": [
     {
@@ -24,96 +24,96 @@
       "company": "Muut toimijat",
       "wins": 44,
       "won_value_eur": 46676131.33,
-      "share_of_awards": 0.1476510067114094,
-      "slice_awards": 298
+      "share_of_awards": 0.14715719063545152,
+      "slice_awards": 299
     },
     {
       "category": "Kaikki",
       "company": "Destia Oy",
       "wins": 42,
       "won_value_eur": 289188598.5,
-      "share_of_awards": 0.14093959731543623,
-      "slice_awards": 298
+      "share_of_awards": 0.14046822742474915,
+      "slice_awards": 299
     },
     {
       "category": "Kaikki",
       "company": "Eltel Networks Oy",
       "wins": 15,
       "won_value_eur": 35796226.9,
-      "share_of_awards": 0.050335570469798654,
-      "slice_awards": 298
+      "share_of_awards": 0.05016722408026756,
+      "slice_awards": 299
     },
     {
       "category": "Kaikki",
       "company": "YIT Road Oy",
       "wins": 11,
       "won_value_eur": 147930088.41000003,
-      "share_of_awards": 0.03691275167785235,
-      "slice_awards": 298
+      "share_of_awards": 0.03678929765886288,
+      "slice_awards": 299
     },
     {
       "category": "Kaikki",
       "company": "Asfalttikallio Oy",
       "wins": 9,
       "won_value_eur": 41604800.0,
-      "share_of_awards": 0.030201342281879196,
-      "slice_awards": 298
+      "share_of_awards": 0.030100334448160536,
+      "slice_awards": 299
     },
     {
       "category": "Kaikki",
       "company": "GRK Suomi Oy",
       "wins": 8,
       "won_value_eur": 21933760.0,
-      "share_of_awards": 0.026845637583892617,
-      "slice_awards": 298
+      "share_of_awards": 0.026755852842809364,
+      "slice_awards": 299
     },
     {
       "category": "Kaikki",
       "company": "Peab Industri Oy",
       "wins": 8,
       "won_value_eur": 12700000.0,
-      "share_of_awards": 0.026845637583892617,
-      "slice_awards": 298
+      "share_of_awards": 0.026755852842809364,
+      "slice_awards": 299
     },
     {
       "category": "Kaikki",
       "company": "NRC Group Finland Oy",
       "wins": 7,
       "won_value_eur": 300585074.34,
-      "share_of_awards": 0.02348993288590604,
-      "slice_awards": 298
+      "share_of_awards": 0.023411371237458192,
+      "slice_awards": 299
     },
     {
       "category": "Kaikki",
       "company": "Pimara Väyläpalvelut Oy",
       "wins": 6,
       "won_value_eur": 82050581.55,
-      "share_of_awards": 0.020134228187919462,
-      "slice_awards": 298
+      "share_of_awards": 0.020066889632107024,
+      "slice_awards": 299
     },
     {
       "category": "Kaikki",
       "company": "VRJ Suomi Oy",
       "wins": 6,
       "won_value_eur": null,
-      "share_of_awards": 0.020134228187919462,
-      "slice_awards": 298
+      "share_of_awards": 0.020066889632107024,
+      "slice_awards": 299
     },
     {
       "category": "Kaikki",
       "company": "Terranor Oy",
       "wins": 5,
       "won_value_eur": 52035658.0,
-      "share_of_awards": 0.016778523489932886,
-      "slice_awards": 298
+      "share_of_awards": 0.016722408026755852,
+      "slice_awards": 299
     },
     {
       "category": "Kaikki",
       "company": "Oteran Oy",
       "wins": 4,
       "won_value_eur": 81390000.0,
-      "share_of_awards": 0.013422818791946308,
-      "slice_awards": 298
+      "share_of_awards": 0.013377926421404682,
+      "slice_awards": 299
     },
     {
       "category": "Liikunta- ja virkistysalueet",
@@ -232,96 +232,96 @@
       "company": "Eltel Networks Oy",
       "wins": 7,
       "won_value_eur": 27445974.0,
-      "share_of_awards": 0.2692307692307692,
-      "slice_awards": 26
+      "share_of_awards": 0.25925925925925924,
+      "slice_awards": 27
     },
     {
       "category": "Putki- ja kaapelilinjat",
       "company": "Caverion Suomi Oy",
-      "wins": 2,
-      "won_value_eur": 42196800.0,
-      "share_of_awards": 0.07692307692307693,
-      "slice_awards": 26
+      "wins": 3,
+      "won_value_eur": 54885100.0,
+      "share_of_awards": 0.1111111111111111,
+      "slice_awards": 27
     },
     {
       "category": "Putki- ja kaapelilinjat",
       "company": "TLT-Connection Oy",
       "wins": 2,
       "won_value_eur": 12000000.0,
-      "share_of_awards": 0.07692307692307693,
-      "slice_awards": 26
+      "share_of_awards": 0.07407407407407407,
+      "slice_awards": 27
     },
     {
       "category": "Putki- ja kaapelilinjat",
       "company": "Exsane Oy",
       "wins": 2,
       "won_value_eur": 3530000.0,
-      "share_of_awards": 0.07692307692307693,
-      "slice_awards": 26
+      "share_of_awards": 0.07407407407407407,
+      "slice_awards": 27
     },
     {
       "category": "Putki- ja kaapelilinjat",
       "company": "Suomen Energia-Urakointi Oy",
       "wins": 2,
       "won_value_eur": null,
-      "share_of_awards": 0.07692307692307693,
-      "slice_awards": 26
+      "share_of_awards": 0.07407407407407407,
+      "slice_awards": 27
     },
     {
       "category": "Putki- ja kaapelilinjat",
       "company": "Infratek Finland Oy",
       "wins": 2,
       "won_value_eur": null,
-      "share_of_awards": 0.07692307692307693,
-      "slice_awards": 26
+      "share_of_awards": 0.07407407407407407,
+      "slice_awards": 27
     },
     {
       "category": "Putki- ja kaapelilinjat",
       "company": "Muut toimijat",
       "wins": 1,
       "won_value_eur": 43400000.0,
-      "share_of_awards": 0.038461538461538464,
-      "slice_awards": 26
+      "share_of_awards": 0.037037037037037035,
+      "slice_awards": 27
     },
     {
       "category": "Putki- ja kaapelilinjat",
       "company": "Equinor ASA",
       "wins": 1,
       "won_value_eur": 28640000.0,
-      "share_of_awards": 0.038461538461538464,
-      "slice_awards": 26
+      "share_of_awards": 0.037037037037037035,
+      "slice_awards": 27
     },
     {
       "category": "Putki- ja kaapelilinjat",
       "company": "LEONHARD WEISS OÜ",
       "wins": 1,
       "won_value_eur": 26000000.0,
-      "share_of_awards": 0.038461538461538464,
-      "slice_awards": 26
+      "share_of_awards": 0.037037037037037035,
+      "slice_awards": 27
     },
     {
       "category": "Putki- ja kaapelilinjat",
       "company": "Enersense PN Oy",
       "wins": 1,
       "won_value_eur": 8394000.0,
-      "share_of_awards": 0.038461538461538464,
-      "slice_awards": 26
+      "share_of_awards": 0.037037037037037035,
+      "slice_awards": 27
     },
     {
       "category": "Putki- ja kaapelilinjat",
       "company": "Oulun Lämpöputkitus Oy",
       "wins": 1,
       "won_value_eur": 4501710.0,
-      "share_of_awards": 0.038461538461538464,
-      "slice_awards": 26
+      "share_of_awards": 0.037037037037037035,
+      "slice_awards": 27
     },
     {
       "category": "Putki- ja kaapelilinjat",
       "company": "Varpaisjärven Maansiirto ja Vesitekniikka Oy",
       "wins": 1,
       "won_value_eur": 2754000.0,
-      "share_of_awards": 0.038461538461538464,
-      "slice_awards": 26
+      "share_of_awards": 0.037037037037037035,
+      "slice_awards": 27
     },
     {
       "category": "Rautatiet",
@@ -477,7 +477,7 @@
     },
     {
       "category": "Talvihoito",
-      "company": "Koneurakointi Jarkko Kosunen Oy",
+      "company": "EP-Urakointi Oy",
       "wins": 2,
       "won_value_eur": null,
       "share_of_awards": 0.031746031746031744,
@@ -485,7 +485,7 @@
     },
     {
       "category": "Talvihoito",
-      "company": "EP-Urakointi Oy",
+      "company": "Koneurakointi Jarkko Kosunen Oy",
       "wins": 2,
       "won_value_eur": null,
       "share_of_awards": 0.031746031746031744,
@@ -948,10 +948,10 @@
     },
     {
       "category": "Putki- ja kaapelilinjat",
-      "awards": 26,
-      "avg_bids": 4.2,
-      "share_single_bid": 0.2,
-      "share_low_competition": 0.2
+      "awards": 27,
+      "avg_bids": 4.3,
+      "share_single_bid": 0.19047619047619047,
+      "share_low_competition": 0.19047619047619047
     },
     {
       "category": "Rautatiet",
@@ -1096,7 +1096,7 @@
   "buyers": [
     {
       "buyer": "ELY-keskukset / elinvoimakeskukset",
-      "notices": 183,
+      "notices": 184,
       "awards": 76,
       "awarded_value_eur": 637575193.36,
       "main_category": "Teiden kunnossapito",
@@ -1106,7 +1106,7 @@
     },
     {
       "buyer": "Helsingin kaupunki",
-      "notices": 67,
+      "notices": 73,
       "awards": 23,
       "awarded_value_eur": 311135160.9,
       "main_category": "Tiet ja kadut",
@@ -1145,16 +1145,6 @@
       "top_winner_share": 0.13
     },
     {
-      "buyer": "Sansia Oy",
-      "notices": 16,
-      "awards": 7,
-      "awarded_value_eur": 21562016.0,
-      "main_category": "Talvihoito",
-      "avg_bids": 5.5,
-      "top_winner": "EP-Urakointi Oy",
-      "top_winner_share": 0.29
-    },
-    {
       "buyer": "Tampereen Infra Oy",
       "notices": 16,
       "awards": 6,
@@ -1163,6 +1153,16 @@
       "avg_bids": 4.2,
       "top_winner": "Asfalttikallio Oy",
       "top_winner_share": 0.33
+    },
+    {
+      "buyer": "Sansia Oy",
+      "notices": 16,
+      "awards": 7,
+      "awarded_value_eur": 21562016.0,
+      "main_category": "Talvihoito",
+      "avg_bids": 5.5,
+      "top_winner": "EP-Urakointi Oy",
+      "top_winner_share": 0.29
     },
     {
       "buyer": "Kotkan kaupunki",
@@ -1185,14 +1185,14 @@
       "top_winner_share": 0.5
     },
     {
-      "buyer": "Turun kaupunki",
-      "notices": 10,
+      "buyer": "Oulun kaupunki",
+      "notices": 11,
       "awards": 3,
-      "awarded_value_eur": 15214950.0,
+      "awarded_value_eur": 7546693.35,
       "main_category": "Teiden kunnossapito",
-      "avg_bids": 3.0,
-      "top_winner": "Betonilaatta Oy",
-      "top_winner_share": 0.33
+      "avg_bids": 5.0,
+      "top_winner": "Oulun Konetyö Oy",
+      "top_winner_share": 0.67
     }
   ],
   "open_tenders": [
@@ -1204,7 +1204,7 @@
       "region": "Kymenlaakso",
       "region_from_llm": false,
       "deadline": "2026-12-22",
-      "days_left": 10,
+      "days_left": 2,
       "period": "2026",
       "option_years": null,
       "estimated_value_eur": 100000.0,
@@ -1260,7 +1260,7 @@
       "region": "Varsinais-Suomi",
       "region_from_llm": true,
       "deadline": "2027-03-16",
-      "days_left": 94,
+      "days_left": 86,
       "period": "2027–2030",
       "option_years": null,
       "estimated_value_eur": null,
@@ -1337,7 +1337,7 @@
       "region": "Etelä-Savo",
       "region_from_llm": true,
       "deadline": "2027-01-26",
-      "days_left": 45,
+      "days_left": 37,
       "period": "2027–2032",
       "option_years": 0.0,
       "estimated_value_eur": null,
@@ -1397,86 +1397,6 @@
       "url": "https://ted.europa.eu/fi/notice/-/detail/698225-2026"
     },
     {
-      "id": "781451-2026",
-      "title": "Maanteiden hoitourakka Oulu 2027-2032",
-      "buyer": "ELY-keskukset / elinvoimakeskukset",
-      "category": "Teiden kunnossapito",
-      "region": "Pohjois-Pohjanmaa",
-      "region_from_llm": true,
-      "deadline": "2026-12-14",
-      "days_left": 2,
-      "period": "2027",
-      "option_years": null,
-      "estimated_value_eur": null,
-      "recommendation": "Tarjoa",
-      "score": 70,
-      "fit": 5,
-      "competition": 3,
-      "risk": 3,
-      "expected_bids": 3.4,
-      "summary": "ELY-keskuksen Oulun maanteiden hoitourakka 2027–2032 (5 vuotta). Tavoitehintainen sopimus sisältää n. 1285 km tiestön talvi- ja kesähoidon, MDSS-järjestelmän hyödyntämisen sekä vesitaloustehtäviä.",
-      "fit_reason": "Maanteiden hoitourakka kuuluu täydellisesti ydinliiketoimintaan. Laadulliset kriteerit (35 %: laatulupaukset, asiantuntijatentti, kalustoresurssi) palkitsevat kokeneen urakoitsijan kyvykkyydestä.",
-      "risk_reason": "Urakka on luokiteltu erittäin vaativaksi urakaksi; korkean talvihoitoluokan (Ise ja Is yhteensä 250 km) tiestö sekä tavoitehintamalli asettavat tiukat operatiiviset ja resurssivaatimukset.",
-      "questions": [
-        "Ketkä vastuuhenkilöt nimetään asiantuntijatenttiin varmistamaan täydet laatupisteet?",
-        "Miten Ise- ja Is-luokkien kalustoresurssit mitoitetaan kilpailuedun saamiseksi kalustovertailussa?",
-        "Mitä erityisosaamista tai aliurakointia sisältyvät vesitalousosaston tehtävät edellyttävät?"
-      ],
-      "road_km": 1285.0,
-      "gravel_road_km": 285.0,
-      "high_class_winter_km": 250.0,
-      "cycleway_km": 170.0,
-      "difficulty": "erittäin vaativa urakka",
-      "resource_notes": [
-        "Ise-luokkaa 80 km ja Is-luokkaa 170 km",
-        "MDSS-päätöksenteontukijärjestelmän käyttö ja laadunhallinnan kehittäminen",
-        "Sisältää vesitalousosaston tehtäviä",
-        "Vastuuhenkilöiden asiantuntijatentti osana vertailua"
-      ],
-      "price_share": 0.65,
-      "award_criteria": [
-        {
-          "name": "Vertailuhinta",
-          "kind": "price",
-          "share": 0.65
-        },
-        {
-          "name": "Laatulupaukset",
-          "kind": "quality",
-          "share": 0.18
-        },
-        {
-          "name": "Vastuuhenkilöiden asiantuntijatentti",
-          "kind": "quality",
-          "share": 0.1
-        },
-        {
-          "name": "Talvihoidon kalustoresurssi",
-          "kind": "quality",
-          "share": 0.07
-        }
-      ],
-      "win_chance": 0.312,
-      "scope_clarity": 4,
-      "contract_terms": 4,
-      "operational_demands": 2,
-      "past_winners": [
-        {
-          "company": "Destia Oy",
-          "wins": 3
-        },
-        {
-          "company": "Oulun Konetyö Oy",
-          "wins": 2
-        },
-        {
-          "company": "YIT Road Oy",
-          "wins": 2
-        }
-      ],
-      "url": "https://ted.europa.eu/fi/notice/-/detail/781451-2026"
-    },
-    {
       "id": "696691-2026",
       "title": "Maanteiden hoitourakka Siikalatva 2027-2032",
       "buyer": "ELY-keskukset / elinvoimakeskukset",
@@ -1484,7 +1404,7 @@
       "region": "Pohjois-Pohjanmaa",
       "region_from_llm": true,
       "deadline": "2027-03-16",
-      "days_left": 94,
+      "days_left": 86,
       "period": "2027–2032",
       "option_years": null,
       "estimated_value_eur": null,
@@ -1561,7 +1481,7 @@
       "region": "Keski-Suomi",
       "region_from_llm": true,
       "deadline": "2027-04-06",
-      "days_left": 115,
+      "days_left": 107,
       "period": "2027–2032",
       "option_years": null,
       "estimated_value_eur": null,
@@ -1640,7 +1560,7 @@
       "region": "Pohjois-Savo",
       "region_from_llm": true,
       "deadline": "2027-04-06",
-      "days_left": 115,
+      "days_left": 107,
       "period": "2027–2029",
       "option_years": null,
       "estimated_value_eur": null,
@@ -1718,7 +1638,7 @@
       "region": "Etelä-Karjala",
       "region_from_llm": true,
       "deadline": "2027-01-26",
-      "days_left": 45,
+      "days_left": 37,
       "period": "2027–2032",
       "option_years": 0.0,
       "estimated_value_eur": null,
@@ -1797,7 +1717,7 @@
       "region": "Lappi",
       "region_from_llm": true,
       "deadline": "2027-01-26",
-      "days_left": 45,
+      "days_left": 37,
       "period": "2027–2032",
       "option_years": null,
       "estimated_value_eur": null,
@@ -1873,7 +1793,7 @@
       "region": "Päijät-Häme",
       "region_from_llm": true,
       "deadline": "2027-03-16",
-      "days_left": 94,
+      "days_left": 86,
       "period": "2027–2030",
       "option_years": 0.0,
       "estimated_value_eur": null,
@@ -1950,7 +1870,7 @@
       "region": "Etelä-Pohjanmaa",
       "region_from_llm": true,
       "deadline": "2027-02-16",
-      "days_left": 66,
+      "days_left": 58,
       "period": "2027–2032",
       "option_years": null,
       "estimated_value_eur": null,
@@ -2029,7 +1949,7 @@
       "region": "Pohjois-Pohjanmaa",
       "region_from_llm": true,
       "deadline": "2027-04-06",
-      "days_left": 115,
+      "days_left": 107,
       "period": "2027–2032",
       "option_years": null,
       "estimated_value_eur": null,
@@ -2106,7 +2026,7 @@
       "region": "Pirkanmaa",
       "region_from_llm": true,
       "deadline": "2027-01-26",
-      "days_left": 45,
+      "days_left": 37,
       "period": "2027–2032",
       "option_years": null,
       "estimated_value_eur": null,
@@ -2182,7 +2102,7 @@
       "region": "Satakunta",
       "region_from_llm": true,
       "deadline": "2027-04-06",
-      "days_left": 115,
+      "days_left": 107,
       "period": "2027–2031",
       "option_years": null,
       "estimated_value_eur": null,
@@ -2252,7 +2172,7 @@
       "region": "Keski-Suomi",
       "region_from_llm": true,
       "deadline": "2027-03-16",
-      "days_left": 94,
+      "days_left": 86,
       "period": "2027–2031",
       "option_years": null,
       "estimated_value_eur": null,
@@ -2331,7 +2251,7 @@
       "region": "Pohjois-Savo",
       "region_from_llm": true,
       "deadline": "2027-02-16",
-      "days_left": 66,
+      "days_left": 58,
       "period": "2027–2032",
       "option_years": 0.0,
       "estimated_value_eur": null,
@@ -2403,68 +2323,6 @@
       "url": "https://ted.europa.eu/fi/notice/-/detail/700077-2026"
     },
     {
-      "id": "796229-2026",
-      "title": "Kiinteistöjen ulkoalueiden hoito: Alueurakat",
-      "buyer": "Oulun kaupunki",
-      "category": "Talvihoito",
-      "region": "Pohjois-Pohjanmaa",
-      "region_from_llm": true,
-      "deadline": "2026-12-14",
-      "days_left": 2,
-      "period": null,
-      "option_years": null,
-      "estimated_value_eur": null,
-      "recommendation": "Harkitse",
-      "score": 52,
-      "fit": 4,
-      "competition": 2,
-      "risk": 3,
-      "expected_bids": 4.6,
-      "summary": "Oulun kaupungin eri alueiden (keskusta, pohjoinen, etelä, Oulunsalo, Haukipudas) talvikunnossapidon ja ulkoalueiden hoidon alueurakat.",
-      "fit_reason": "Kiinteistöjen ja ulkoalueiden talvikunnossapito sopii hyvin tarjoajan vahvuuksiin. Pelkkä hinta 100 % korostaa alhaista yksikköhintaa.",
-      "risk_reason": "Urakan tarkat tiedot ja määrät ovat vain liitteissä, mikä heikentää laajuuden selkeyttä.",
-      "questions": [
-        "Mitkä ovat liitteissä määritellyt tarkemmat aluekohtaiset kalusto- ja vasteaikavaatimukset?"
-      ],
-      "road_km": null,
-      "gravel_road_km": null,
-      "high_class_winter_km": null,
-      "cycleway_km": null,
-      "difficulty": null,
-      "resource_notes": [
-        "Laajat alueurakat usealla eri osa-alueella",
-        "Viisi erillistä alue-osiota (Keskusta, Pohjoinen, Etelä, Oulunsalo, Haukipudas)",
-        "Aiemmin alueella voittaneet mm. Huumola Nature Oy ja Koneurakointi Seppälä Oy"
-      ],
-      "price_share": 1.0,
-      "award_criteria": [
-        {
-          "name": "hinta",
-          "kind": "price",
-          "share": 1.0
-        }
-      ],
-      "win_chance": 0.739,
-      "scope_clarity": 2,
-      "contract_terms": 3,
-      "operational_demands": 3,
-      "past_winners": [
-        {
-          "company": "Huumola Nature Oy",
-          "wins": 1
-        },
-        {
-          "company": "Iin Jätehuolto Paakkola Oy",
-          "wins": 1
-        },
-        {
-          "company": "Koneurakointi Seppälä Oy",
-          "wins": 1
-        }
-      ],
-      "url": "https://ted.europa.eu/fi/notice/-/detail/796229-2026"
-    },
-    {
       "id": "698165-2026",
       "title": "Maanteiden hoitourakka Pello 2027-2032",
       "buyer": "ELY-keskukset / elinvoimakeskukset",
@@ -2472,7 +2330,7 @@
       "region": "Lappi",
       "region_from_llm": true,
       "deadline": "2027-02-16",
-      "days_left": 66,
+      "days_left": 58,
       "period": "2027–2032",
       "option_years": 0.0,
       "estimated_value_eur": null,
@@ -2551,7 +2409,7 @@
       "region": "Päijät-Häme",
       "region_from_llm": true,
       "deadline": "2027-02-16",
-      "days_left": 66,
+      "days_left": 58,
       "period": "2027–2030",
       "option_years": null,
       "estimated_value_eur": null,
@@ -2623,29 +2481,30 @@
       "url": "https://ted.europa.eu/fi/notice/-/detail/700109-2026"
     },
     {
-      "id": "799662-2026",
-      "title": "Tiemerkintöjen palvelusopimus KAS TMPS 2027-2028 (optiot 2029-2030 ja 2031-2032)",
-      "buyer": "ELY-keskukset / elinvoimakeskukset",
-      "category": "Tiet ja kadut",
-      "region": "Kymenlaakso, Kainuu",
-      "region_from_llm": false,
-      "deadline": "2026-12-17",
-      "days_left": 5,
-      "period": "2027–2028",
-      "option_years": 4.0,
+      "id": "867917-2026",
+      "title": "Kiinteistöjen ulkoalueiden hoito: Alueurakat",
+      "buyer": "Oulun kaupunki",
+      "category": "Talvihoito",
+      "region": "Pohjois-Pohjanmaa",
+      "region_from_llm": true,
+      "deadline": "2027-01-04",
+      "days_left": 15,
+      "period": null,
+      "option_years": null,
       "estimated_value_eur": null,
       "recommendation": "Harkitse",
-      "score": 50,
-      "fit": 3,
-      "competition": 3,
-      "risk": 3,
-      "expected_bids": 2.7,
-      "summary": "Tiemerkintöjen ja täristävien merkintöjen jyrsintätyöt Etelä-Karjalassa, Kymenlaaksossa ja Päijät-Hämeessä vuosina 2027–2028 (optiot 2032 asti).",
-      "fit_reason": "Tiemerkinnät ja jyrsintä ovat erikoistyötä, jotka vaativat erikoiskalustoa. Pelkkä hinta -vertailu suosii erikoistuneita toimijoita.",
-      "risk_reason": "Pitkä sopimuskausi optioineen (yhteensä 6 vuotta) ilman indeksiehtoa lisää taloudellista riskiä.",
+      "score": 45,
+      "fit": 4,
+      "competition": 2,
+      "risk": 2,
+      "expected_bids": 4.6,
+      "summary": "Oulun kaupungin kiinteistöjen ulkoalueiden hoito ja lumenauraus jaettuna viiteen osa-alueeseen (keskusta, pohjoinen, etelä, Oulunsalo, Haukipudas).",
+      "fit_reason": "Talvihoito ja ulkoalueiden kunnossapito kuuluvat ydinosaamiseen. Pelkkä hintakilpailu (100 %) suosii paikallisia toimijoita ja vaatii tiukkaa kustannuslaskentaa.",
+      "risk_reason": "Urakan laajuutta, kohteita ja määriä ei kuvata ilmoituksessa lainkaan, vaan viitataan ainoastaan liitteisiin.",
       "questions": [
-        "Onko tiemerkintä- ja jyrsintäkalusto tarpeeksi kilpailukykyistä pelkässä hintakilpailussa?",
-        "Miten pitkän kiinteähintaisen jakson kustannuskehitys hallitaan?"
+        "Mitkä ovat tarkat kiinteistökohteet ja niiden pinta-alat liitteiden perusteella?",
+        "Mikä on sopimuksen pituus ja sisältääkö se indeksiehtoja?",
+        "Millaista kalustoa ja vasteaikoja kiinteistökohtainen talvihoito edellyttää?"
       ],
       "road_km": null,
       "gravel_road_km": null,
@@ -2653,23 +2512,36 @@
       "cycleway_km": null,
       "difficulty": null,
       "resource_notes": [
-        "Sisältää tiemerkinnät, kuntotietojen mittaukset sekä täristävien merkintöjen jyrsinnät",
-        "Toiminta-alue Etelä-Karjala, Kymenlaakso ja Päijät-Häme",
-        "Historian perusteella aiempi voittaja Katutekno Oy / Sundström Infra Ab Oy"
+        "Viisi erillistä alueurakkaa Oulun eri osissa",
+        "Vaatii soveltuvaa kiinteistöhoitokalustoa ja talvipäivystystä"
       ],
       "price_share": 1.0,
-      "award_criteria": [],
-      "win_chance": 0.44,
-      "scope_clarity": 4,
+      "award_criteria": [
+        {
+          "name": "hinta",
+          "kind": "price",
+          "share": 1.0
+        }
+      ],
+      "win_chance": 0.739,
+      "scope_clarity": 1,
       "contract_terms": 2,
       "operational_demands": 3,
       "past_winners": [
         {
-          "company": "Sundström Infra Ab Oy",
+          "company": "Huumola Nature Oy",
+          "wins": 1
+        },
+        {
+          "company": "Iin Jätehuolto Paakkola Oy",
+          "wins": 1
+        },
+        {
+          "company": "Koneurakointi Seppälä Oy",
           "wins": 1
         }
       ],
-      "url": "https://ted.europa.eu/fi/notice/-/detail/799662-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/867917-2026"
     }
   ],
   "price_spread": {
@@ -2679,20 +2551,20 @@
   "llm_eval": [
     {
       "metric": "region_coverage",
-      "value": 0.980836236933798,
-      "n": 574,
+      "value": 0.9810344827586207,
+      "n": 580,
       "label": "Maakunta pääteltiin"
     },
     {
       "metric": "region_precision",
-      "value": 0.9573712255772646,
-      "n": 563,
+      "value": 0.9578207381370826,
+      "n": 569,
       "label": "Annetuista maakunnista oikein"
     },
     {
       "metric": "region_accuracy",
-      "value": 0.9390243902439024,
-      "n": 574,
+      "value": 0.9396551724137931,
+      "n": 580,
       "label": "Maakunta oikein"
     },
     {
@@ -2723,37 +2595,37 @@
     },
     {
       "band": "Hinta alle 50 %",
-      "awards": 2,
-      "avg_bids": 1.0,
-      "share_low_competition": 1.0
+      "awards": 3,
+      "avg_bids": 3.0,
+      "share_low_competition": 0.6666666666666666
     }
   ],
   "eu_indicators": {
-    "n_bids": 232,
-    "single_bid_share": 0.11637931034482758,
-    "n_price": 254,
-    "price_only_share": 0.6811
+    "n_bids": 233,
+    "single_bid_share": 0.11587982832618025,
+    "n_price": 255,
+    "price_only_share": 0.67843
   },
   "bid_backtest": {
     "bids_mae_region_buyer_category": {
-      "value": 2.26,
-      "n": 222
+      "value": 2.25,
+      "n": 223
     },
     "win_chance_mae_inverse_bids": {
-      "value": 0.242,
-      "n": 205
+      "value": 0.241,
+      "n": 206
     },
     "random_bidder_win_rate": {
       "value": 0.32,
       "n": 72
     },
     "win_chance_actual_mean": {
-      "value": 0.465,
-      "n": 205
+      "value": 0.463,
+      "n": 206
     },
     "win_chance_mae_direct": {
-      "value": 0.201,
-      "n": 205
+      "value": 0.2,
+      "n": 206
     },
     "incumbent_rewin_rate": {
       "value": 0.23,
@@ -2761,11 +2633,11 @@
     },
     "bids_mae_category": {
       "value": 2.15,
-      "n": 222
+      "n": 223
     },
     "bids_mae_shrunk": {
       "value": 2.06,
-      "n": 222
+      "n": 223
     }
   },
   "retenders": [
