@@ -229,8 +229,14 @@ secret scope: `databricks secrets put-secret infra-intelligence gemini-api-key`.
 The last task, `site_export`, starts the GitHub Actions workflow `export-site-data`, which exports Gold to
 `site/data/site.json` and commits it if the data changed. The workflow can also be started by hand. The task reads a fine-grained GitHub token (this repo, Actions read/write) from the
 secret `infra-intelligence/github-token`. The workflow reads the repository variables `DATABRICKS_HOST` and `DATABRICKS_WAREHOUSE_ID`
-and the secret `DATABRICKS_TOKEN`. When the token expires the workflow fails; create a new token in Databricks
-(Settings → Developer → Access tokens) and replace the secret.
+and the secret `DATABRICKS_TOKEN`. When a token expires, the export stops working.
+
+Logins and tokens are renewed with a guided script. It asks before each step, tests every new credential and prints
+none of them (Git Bash, macOS or Linux; needs the Databricks and GitHub CLIs):
+
+```bash
+bash scripts/renew-access.sh
+```
 
 Export manually (needs a Databricks token and SQL warehouse ID):
 
