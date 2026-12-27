@@ -92,8 +92,9 @@ function chooseBids(candidates, size, capSteps, riskLimit) {
   return best;
 }
 
-// Bins from three past the capacity on are merged into one open bin. Capacities are whole bins, so a bin is over
-// capacity exactly when it starts past it.
+// Bins from three past the capacity on are merged into one open bin. Capacities are whole bins. A bin of
+// contracts is over when its count exceeds the capacity; a 500 km bin when it starts at the capacity, since all of it
+// but the first step lies past it.
 function sizeBins(dist, { step, binSteps }, capSteps) {
   const shares = Array.from({ length: Math.ceil(dist.length / binSteps) },
     (_, i) => sum(dist.slice(i * binSteps, (i + 1) * binSteps)));

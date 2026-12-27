@@ -253,16 +253,16 @@ function renderDeadlines(openTenders) {
 }
 
 // An empty "Tarjoa" list looks like a fault, so say why; the reason is given only when competition is the weakest factor
-function noBidNote(openTenders) {
+function noBidNote(openTenders, threshold) {
   if (!openTenders.length || openTenders.some((t) => t.recommendation === "Tarjoa")) return "";
   const best = openTenders.reduce((a, b) => (b.score > a.score ? b : a));
   const reason = best.expected_bids && best.competition < Math.min(best.fit, best.risk)
     ? ` Pisteitä laskee eniten kova kilpailu: siihenkin odotetaan ${bidsText(best)} tarjousta.` : "";
-  return `Yksikään avoin kilpailutus ei nyt yllä Tarjoa-suositukseen, joka vaatii 65 pistettä. Paras saa ${best.score}.${reason}`;
+  return `Yksikään avoin kilpailutus ei nyt yllä Tarjoa-suositukseen, joka vaatii ${threshold} pistettä. Paras saa ${best.score}.${reason}`;
 }
 
-function renderTenders(openTenders) {
-  document.getElementById("no-bid-note").textContent = noBidNote(openTenders);
+function renderTenders(openTenders, threshold) {
+  document.getElementById("no-bid-note").textContent = noBidNote(openTenders, threshold);
   const catSel = document.getElementById("tender-category");
   const recSel = document.getElementById("tender-rec");
   options(catSel, [...new Set(openTenders.map((t) => t.category))].sort());
@@ -438,7 +438,7 @@ async function main() {
   renderMeta(data, openTenders);
   renderPlanner(renderCapacity(openTenders));
   renderDeadlines(openTenders);
-  renderTenders(openTenders);
+  renderTenders(openTenders, data.bid_threshold);
   renderForecasts(data);
   renderRetenders(data);
   renderMarket(data);
