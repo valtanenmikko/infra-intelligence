@@ -4,7 +4,6 @@ from infra_intelligence.llm.bid_assessment import (
     build_prompt,
     computed_fields,
     competition_score,
-    expected_bids,
     overall_score,
     parse_assessment,
     parse_assessments,
@@ -43,21 +42,6 @@ LLM_OUTPUT = {
     "summary": "Kiinnostava hoitourakka.",
     "questions_for_bid_team": ["Kalustotilanne?", "", "Aliurakoitsijat?", "Päivystys?", "Liikaa"],
 }
-
-
-class ExpectedBidsTest(unittest.TestCase):
-    def test_shrinks_buyer_history_toward_category(self):
-        self.assertEqual(expected_bids(TENDER), 3.7)  # (3 * 3.5 + 3 * 3.9) / 6
-        self.assertEqual(expected_bids({**TENDER, "buyer_past_bid_awards": 30}), 3.5)
-
-    def test_regional_history_is_not_used(self):
-        self.assertEqual(expected_bids({**TENDER, "region_past_avg_bids": 1.0}), 3.7)
-
-    def test_falls_back_to_available_history(self):
-        self.assertEqual(expected_bids({**TENDER, "buyer_past_avg_bids": None}), 3.9)
-        self.assertEqual(expected_bids({**TENDER, "buyer_past_bid_awards": 0}), 3.9)
-        self.assertEqual(expected_bids({**TENDER, "category_avg_bids": None}), 3.5)
-        self.assertIsNone(expected_bids({"publication_number": "x"}))
 
 
 class ScoringTest(unittest.TestCase):

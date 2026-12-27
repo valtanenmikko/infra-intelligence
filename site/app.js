@@ -490,7 +490,8 @@ function renderEuIndicators(data) {
 
 function renderBacktest(data) {
   const b = data.bid_backtest || {};
-  const mae = b.bids_mae_shrunk, cat = b.bids_mae_category, rewin = b.incumbent_rewin_rate, rand = b.random_bidder_win_rate;
+  const test = data.forecast_test || {};
+  const mae = test.mean_error, cat = test.mean_error_category, rewin = b.incumbent_rewin_rate, rand = b.random_bidder_win_rate;
   const parts = [];
   if (mae && cat) {
     parts.push(`Takautuva testi: tarjousmäärän ennuste osui keskimäärin ${fmtDec.format(mae.value)} tarjouksen päähän toteutuneesta (${fmtInt.format(mae.n)} ratkaistua hankintaa, pelkällä luokan keskiarvolla ${fmtDec.format(cat.value)}).`);

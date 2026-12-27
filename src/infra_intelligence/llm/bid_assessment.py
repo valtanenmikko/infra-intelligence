@@ -11,6 +11,8 @@ Split of responsibilities, so the result is reproducible and auditable:
 from dataclasses import dataclass
 from typing import Any
 
+from infra_intelligence.forecast import expected_bids
+
 PROMPT_VERSION = "bid-v6"
 BATCH_SIZE = 5  # tenders per request
 
@@ -90,10 +92,6 @@ ASSESSMENT_SCHEMA: dict[str, Any] = {
 }
 
 WEIGHTS = {"fit": 0.4, "competition": 0.3, "risk": 0.3}
-# Weight of the category average when estimating bids from a buyer's history. Chosen by backtest
-# (gold.bid_factor_backtest): small buyer samples are noisy, and regional history alone was worse than the
-# category average, so it is not used for the estimate.
-SHRINKAGE_K = 3
 BID_THRESHOLD = 65
 CONSIDER_THRESHOLD = 45
 
@@ -120,17 +118,6 @@ class BidAssessment:
     scope_clarity: int | None = None
     contract_terms: int | None = None
     operational_demands: int | None = None
-
-
-def expected_bids(tender: dict[str, Any]) -> float | None:
-    """Buyer's average bid count shrunk toward the category average: (n * buyer + k * category) / (n + k)."""
-    category, buyer = tender.get("category_avg_bids"), tender.get("buyer_past_avg_bids")
-    n = tender.get("buyer_past_bid_awards") or 0
-    if category is None:
-        return float(buyer) if buyer is not None else None
-    if buyer is None or n == 0:
-        return round(float(category), 1)
-    return round((n * float(buyer) + SHRINKAGE_K * float(category)) / (n + SHRINKAGE_K), 1)
 
 
 def competition_score(bids: float | None) -> int:

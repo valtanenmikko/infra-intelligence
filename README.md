@@ -95,7 +95,8 @@ historical bid counts. A fixed weighted formula (fit 40 %, competition 30 %, ris
 the recommendation, so results are reproducible and the model does no arithmetic.
 
 **The history factors are backtested, and the data overruled two intuitions.**
-Each past award is predicted using only awards published before it (`gold.bid_factor_backtest`, rebuilt on every run):
+Each past award is predicted using only awards published before it (`gold.bid_forecast_test` and `gold.bid_factor_backtest`,
+rebuilt on every run). The forecast is defined once, in `forecast.py`, so the test always measures the formula in use:
 
 | Bid-count estimate | Mean absolute error (bids) | n |
 |---|---|---|

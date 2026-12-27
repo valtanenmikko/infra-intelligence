@@ -1,7 +1,7 @@
 import unittest
 from datetime import date, timedelta
 
-from infra_intelligence.forecast import PastForecast, backtest, bid_range, mean_error, range_coverage
+from infra_intelligence.forecast import PastForecast, backtest, bid_range, expected_bids, mean_error, range_coverage
 
 START = date(2025, 1, 1)
 
@@ -12,6 +12,23 @@ def award(day, bids, buyer="A", category="Rautatiet"):
 
 def past(actuals, forecast=4.0, category="Rautatiet"):
     return [PastForecast(category, START + timedelta(days=i), a, forecast, 5.0) for i, a in enumerate(actuals)]
+
+
+class ExpectedBidsTest(unittest.TestCase):
+    TENDER = {"category_avg_bids": 3.9, "buyer_past_avg_bids": 3.5, "buyer_past_bid_awards": 3}
+
+    def test_shrinks_buyer_history_toward_category(self):
+        self.assertEqual(expected_bids(self.TENDER), 3.7)  # (3 * 3.5 + 3 * 3.9) / 6
+        self.assertEqual(expected_bids({**self.TENDER, "buyer_past_bid_awards": 30}), 3.5)
+
+    def test_regional_history_is_not_used(self):
+        self.assertEqual(expected_bids({**self.TENDER, "region_past_avg_bids": 1.0}), 3.7)
+
+    def test_falls_back_to_available_history(self):
+        self.assertEqual(expected_bids({**self.TENDER, "buyer_past_avg_bids": None}), 3.9)
+        self.assertEqual(expected_bids({**self.TENDER, "buyer_past_bid_awards": 0}), 3.9)
+        self.assertEqual(expected_bids({**self.TENDER, "category_avg_bids": None}), 3.5)
+        self.assertIsNone(expected_bids({"publication_number": "x"}))
 
 
 class BacktestTest(unittest.TestCase):

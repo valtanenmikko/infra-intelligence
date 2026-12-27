@@ -20,8 +20,7 @@ sys.path.append(os.path.abspath("../src"))
 
 # COMMAND ----------
 
-from infra_intelligence.forecast import METHOD, backtest, bid_range, mean_error, range_coverage
-from infra_intelligence.llm.bid_assessment import expected_bids
+from infra_intelligence.forecast import METHOD, backtest, bid_range, expected_bids, mean_error, range_coverage
 
 TABLE = "workspace.gold.bid_forecasts"
 SCHEMA = """tender_key STRING, publication_number STRING, method STRING, expected_bids DOUBLE, category_avg_bids DOUBLE,

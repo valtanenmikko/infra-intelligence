@@ -1,7 +1,8 @@
 """Bid-count forecasts that can be checked against outcomes.
 
-The point forecast is the one the go/no-go score uses (`expected_bids`). This module adds a range around it, sized so
-that about 80 % of past outcomes would have landed inside, and a backtest that uses earlier awards only.
+The only place where the number of bids is forecast: the go/no-go score, the locked forecasts and the accuracy figures
+on the site all use `expected_bids`. The range around it is sized so that about 80 % of past outcomes would have landed
+inside, and the backtest forecasts each award from earlier ones only.
 """
 
 from collections import defaultdict
@@ -9,14 +10,26 @@ from dataclasses import dataclass
 from datetime import date
 from typing import Any
 
-from infra_intelligence.llm.bid_assessment import expected_bids
-
 # Name of the forecasting method. Change it whenever expected_bids or the range changes: locked forecasts keep the
 # method they were made with and are never recomputed.
 METHOD = "v2"
+# Weight of the category average against a buyer's own history. Chosen by backtest: small buyer samples are noisy, and
+# regional history was worse than the category average (gold.bid_factor_backtest), so it is not used.
+SHRINKAGE_K = 3
 RANGE_QUANTILES = (0.1, 0.9)
 # A category gets a range from its own history only with this many past forecasts; otherwise all categories are pooled
 MIN_CATEGORY_HISTORY = 30
+
+
+def expected_bids(tender: dict[str, Any]) -> float | None:
+    """Buyer's average bid count shrunk toward the category average: (n * buyer + k * category) / (n + k)."""
+    category, buyer = tender.get("category_avg_bids"), tender.get("buyer_past_avg_bids")
+    n = tender.get("buyer_past_bid_awards") or 0
+    if category is None:
+        return float(buyer) if buyer is not None else None
+    if buyer is None or n == 0:
+        return round(float(category), 1)
+    return round((n * float(buyer) + SHRINKAGE_K * float(category)) / (n + SHRINKAGE_K), 1)
 
 
 @dataclass(frozen=True)

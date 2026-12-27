@@ -92,7 +92,7 @@ class FakeSql:
              "result_date": "2027-05-20", "url": "https://ted.europa.eu/fi/notice/-/detail/2"},
         ],
         "forecast_test": [{"metric": "range_coverage", "value": "0.76", "n": "164"}],
-        "bid_backtest": [{"metric": "bids_mae_shrunk", "value": "2.0", "n": "212"}],
+        "bid_backtest": [{"metric": "incumbent_rewin_rate", "value": "0.22", "n": "78"}],
         "eu_indicators": [{"n_bids": "222", "single_bid_share": "0.113", "n_price": "243", "price_only_share": "0.683"}],
         "criteria": [{"band": "Pelkkä hinta", "awards": "40", "avg_bids": "5.1", "share_low_competition": "0.2"}],
         "retenders": [
@@ -147,7 +147,7 @@ class BuildSiteDataTest(unittest.TestCase):
         self.assertEqual(self.data["forecast_test"], {"range_coverage": {"value": 0.76, "n": 164}})
 
     def test_bid_backtest_is_keyed_by_metric(self):
-        self.assertEqual(self.data["bid_backtest"], {"bids_mae_shrunk": {"value": 2.0, "n": 212}})
+        self.assertEqual(self.data["bid_backtest"], {"incumbent_rewin_rate": {"value": 0.22, "n": 78}})
 
     def test_open_tender_title_is_cleaned(self):
         self.assertEqual(self.data["open_tenders"][0]["title"], "Maanteiden hoitourakka Oulu 2027-2032")

@@ -318,13 +318,14 @@ LEFT JOIN category_chance cc ON cc.infra_category = o.infra_category;
 
 -- COMMAND ----------
 
--- Backtest of the go/no-go history factors: each past award is predicted from awards published before it only.
--- bids_mae_*: mean absolute error of the expected bid count. "shrunk" is the method used for open tenders
--- (buyer average pulled toward the category average with weight k = 3, bid_assessment.SHRINKAGE_K).
+-- Backtest of the other history factors: each past award is predicted from awards published before it only.
+-- The bid-count forecast itself is tested where it is defined, in forecast.py (notebook 08, gold.bid_forecast_test).
+-- bids_mae_region_buyer_category: error of the rejected alternative that puts regional history first.
+-- win_chance_*: the win chance used by the bid portfolio planner, same formula as in open_tenders above.
 -- incumbent_rewin_rate: how often a winner of the previous comparable award (same buyer, category and region)
 -- wins again, vs the win rate of a random bidder (1 / bids).
 CREATE OR REPLACE TABLE workspace.gold.bid_factor_backtest
-COMMENT 'Out-of-time accuracy of the bid-count forecast and the incumbent re-win rate'
+COMMENT 'Out-of-time tests of the win chance, the incumbent re-win rate and regional bid history'
 AS WITH a AS (SELECT * FROM workspace.gold.award_facts WHERE bids_received IS NOT NULL),
 pred AS (
   SELECT t.bids_received AS actual, t.win_chance AS actual_chance,
@@ -356,12 +357,7 @@ incumbent AS (
        AND arrays_overlap(h.regions, t.regions)) AS previous_winners
   FROM awards t
 )
-SELECT 'bids_mae_shrunk' AS metric, round(avg(abs((coalesce(buy * buy_n, 0) + 3 * cat) / (buy_n + 3) - actual)), 2) AS value,
-       count(*) AS n FROM pred WHERE cat IS NOT NULL
-UNION ALL
-SELECT 'bids_mae_category', round(avg(abs(cat - actual)), 2), count(*) FROM pred WHERE cat IS NOT NULL
-UNION ALL
-SELECT 'bids_mae_region_buyer_category', round(avg(abs(coalesce(reg, buy, cat) - actual)), 2), count(*)
+SELECT 'bids_mae_region_buyer_category' AS metric, round(avg(abs(coalesce(reg, buy, cat) - actual)), 2) AS value, count(*) AS n
 FROM pred WHERE cat IS NOT NULL
 UNION ALL
 SELECT 'incumbent_rewin_rate', round(avg(CASE WHEN arrays_overlap(winners, previous_winners) THEN 1.0 ELSE 0 END), 2),
@@ -370,13 +366,9 @@ UNION ALL
 SELECT 'random_bidder_win_rate', round(avg(1.0 / greatest(bids_received, 1)), 2), count(*)
 FROM incumbent WHERE previous_winners IS NOT NULL AND bids_received IS NOT NULL
 UNION ALL
--- Win chance used by the bid portfolio planner: direct estimate vs 1 / expected bids
 SELECT 'win_chance_actual_mean', round(avg(actual_chance), 3), count(*) FROM pred WHERE cat IS NOT NULL AND actual_chance IS NOT NULL
 UNION ALL
 SELECT 'win_chance_mae_direct', round(avg(abs((coalesce(buy_chance * buy_n, 0) + 3 * cat_chance) / (buy_n + 3) - actual_chance)), 3), count(*)
-FROM pred WHERE cat IS NOT NULL AND actual_chance IS NOT NULL
-UNION ALL
-SELECT 'win_chance_mae_inverse_bids', round(avg(abs(1 / ((coalesce(buy * buy_n, 0) + 3 * cat) / (buy_n + 3)) - actual_chance)), 3), count(*)
 FROM pred WHERE cat IS NOT NULL AND actual_chance IS NOT NULL;
 
 -- COMMAND ----------
