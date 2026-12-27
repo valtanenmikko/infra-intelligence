@@ -3011,10 +3011,6 @@
       "value": 1.95,
       "n": 194
     },
-    "win_chance_mae_inverse_bids": {
-      "value": 0.238,
-      "n": 194
-    },
     "random_bidder_win_rate": {
       "value": 0.33,
       "n": 73
@@ -3030,14 +3026,6 @@
     "incumbent_rewin_rate": {
       "value": 0.22,
       "n": 78
-    },
-    "bids_mae_category": {
-      "value": 1.92,
-      "n": 194
-    },
-    "bids_mae_shrunk": {
-      "value": 1.83,
-      "n": 194
     }
   },
   "retenders": [
