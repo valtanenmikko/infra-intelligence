@@ -20,7 +20,7 @@ assessment for every open tender.
 | Who buys, and is there an incumbent? | Buyer profiles with the most frequent winners and their share |
 | Which open tenders fit us? | Each open competition with history (same buyer, same region) and a go/no-go score |
 | How far apart are bids? | Lowest vs highest bid where both are reported |
-| Which road maintenance contracts come to competition next? | Every state maintenance area with its current contractor, period and the status of the next competition, or its expected notice month |
+| Which road maintenance contracts come to competition next? | State maintenance contracts ending within two years, with the current contractor, period and the status of the next competition, or its expected notice month |
 | Which tenders should we bid, given limited equipment and staff? | A bid portfolio that maximises expected value while keeping the chance of winning more contracts than capacity below a set limit |
 
 First findings from 814 notices (1/2024–10/2026):
@@ -127,12 +127,13 @@ this matched brute-force optima at 1 000–2 000 km and was within 1 % at 3 000 
 TED only goes back to 2024, but every state road maintenance area has a known contractor and a fixed period
 (1 October to 30 September) in Väylävirasto's open data. `gold.maintenance_retenders` joins each area to its TED
 notices by the standard title (*Maanteiden hoitourakka &lt;area&gt; &lt;start&gt;–&lt;end&gt;*) and shows, for contracts ending
-within two years, whether the next competition is open, awaiting a decision, cancelled or decided. Where no notice
+within two years, whether the next competition is open, awaiting a decision, cancelled, closed without a winner or decided. Where no notice
 exists yet, the expected month is the period start minus the median lead time measured from past competitions
 (about 12 months), so contractors can plan for a tender before it is published.
 
 **Privacy by default.** Sole traders often trade under a personal name. A winner's name is published only if PRH
-open data knows the ID as a company that is not a sole trader; others are grouped as *Muut toimijat*. A Gold
+open data knows the ID as a company that is not a sole trader; others are grouped as *Muut toimijat*. Väylävirasto
+gives current road maintenance contractors by name only, so those names are matched to the same register. A Gold
 assertion fails the run if a hidden name leaks, and tender descriptions are not exported to the site.
 
 **Zero cost.** Databricks Free Edition, Gemini free tier, public APIs and GitHub. The pipeline is built for those
@@ -201,7 +202,7 @@ tests/         unit tests (stdlib unittest, mocks for all external APIs)
 
 ```bash
 python -m unittest discover -s tests -t .      # 129 unit tests, no network
-python -m unittest tests.test_site             # 11 browser tests (Playwright + Chromium; skipped without them)
+python -m unittest tests.test_site             # 13 browser tests (Playwright + Chromium; skipped without them)
 ```
 
 The browser tests serve `site/` locally and check that the page loads without errors, filters and the portfolio
