@@ -8,6 +8,9 @@ import json
 from datetime import date
 from typing import Any, Protocol
 
+from infra_intelligence.forecast import METHOD
+from infra_intelligence.llm.bid_assessment import BID_THRESHOLD
+
 
 class SqlRunner(Protocol):
     def query(self, statement: str) -> list[dict[str, Any]]: ...
@@ -65,7 +68,7 @@ QUERIES: dict[str, str] = {
                a.scope_clarity, a.contract_terms, a.operational_demands,
                to_json(coalesce(o.region_past_top_winners, o.buyer_past_top_winners)) AS past_winners, o.ted_url AS url
         FROM workspace.gold.open_tenders o JOIN a USING (publication_number)
-        LEFT JOIN workspace.gold.bid_forecasts f USING (publication_number)
+        LEFT JOIN workspace.gold.open_tender_forecasts f USING (publication_number)
         ORDER BY a.score DESC
     """,
     "price_spread": "SELECT count(*) AS n, median(spread_ratio) AS median_spread FROM workspace.gold.price_spread",
@@ -75,7 +78,7 @@ QUERIES: dict[str, str] = {
     """,
     "forecasts": """
         SELECT title, method, expected_bids, category_avg_bids, range_low, range_high, forecast_date,
-               tender_deadline AS deadline, status, actual_bids, result_date,
+               lock_deadline, tender_deadline AS deadline, status, actual_bids, result_date,
                concat('https://ted.europa.eu/fi/notice/-/detail/', coalesce(result_number, publication_number)) AS url
         FROM workspace.gold.bid_forecast_outcomes
         ORDER BY tender_deadline, title
@@ -154,6 +157,7 @@ def build_site_data(sql: SqlRunner, today: date) -> dict[str, Any]:
         t["period"] = t["period"] or None
     for f in data["forecasts"]:
         f["title"] = clean_title(f["title"])
+        f["current_method"] = f["method"] == METHOD
     return {
         "meta": {
             "sample": False,
@@ -167,6 +171,7 @@ def build_site_data(sql: SqlRunner, today: date) -> dict[str, Any]:
         "regions": data["regions"],
         "buyers": data["buyers"],
         "open_tenders": data["open_tenders"],
+        "bid_threshold": BID_THRESHOLD,
         "price_spread": data["price_spread"][0],
         "llm_eval": [
             {**m, "label": EVAL_LABELS[m["metric"]]} for m in data["llm_eval"] if m["metric"] in EVAL_LABELS

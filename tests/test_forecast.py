@@ -1,7 +1,17 @@
 import unittest
 from datetime import date, timedelta
 
-from infra_intelligence.forecast import PastForecast, backtest, bid_range, expected_bids, mean_error, range_coverage
+from infra_intelligence.forecast import (
+    METHOD,
+    PastForecast,
+    backtest,
+    bid_range,
+    expected_bids,
+    may_update,
+    mean_error,
+    outcome,
+    range_coverage,
+)
 
 START = date(2025, 1, 1)
 
@@ -67,6 +77,53 @@ class RangeTest(unittest.TestCase):
         # 30 calm outcomes give the range 4-4; of the two that follow, one hits
         self.assertEqual(range_coverage(past([4] * 31 + [9])), (0.5, 2))
         self.assertIsNone(range_coverage(past([4] * 10)))
+
+
+class LockTest(unittest.TestCase):
+    KEPT = {"method": METHOD, "tender_deadline": date(2027, 1, 26)}
+
+    def test_open_until_the_deadline(self):
+        self.assertTrue(may_update(self.KEPT, date(2026, 10, 9)))
+
+    def test_deadline_moved_in_time_keeps_it_open(self):
+        self.assertTrue(may_update(self.KEPT, date(2027, 1, 26)))
+
+    def test_notice_after_the_deadline_does_not_reopen_it(self):
+        self.assertFalse(may_update(self.KEPT, date(2027, 1, 27)))
+
+    def test_earlier_method_never_changes(self):
+        self.assertFalse(may_update({**self.KEPT, "method": "v1"}, date(2026, 10, 9)))
+
+
+class OutcomeTest(unittest.TestCase):
+    @staticmethod
+    def result(day, bids=None, is_award=True):
+        return {"publication_date": START + timedelta(days=day), "is_award": is_award, "bids": bids}
+
+    def status(self, results, latest=0):
+        status, deciding = outcome(results, START, START + timedelta(days=latest))
+        return status, deciding and deciding["bids"]
+
+    def test_pending_without_results(self):
+        self.assertEqual(self.status([]), ("pending", None))
+
+    def test_award_with_and_without_bid_count(self):
+        self.assertEqual(self.status([self.result(90, 4)]), ("resolved", 4))
+        self.assertEqual(self.status([self.result(90)]), ("no_bid_count", None))
+
+    def test_most_contested_award_counts(self):
+        self.assertEqual(self.status([self.result(90, 8), self.result(120, 2), self.result(130)]), ("resolved", 8))
+
+    def test_award_counts_before_a_cancelled_lot(self):
+        self.assertEqual(self.status([self.result(90, 3), self.result(120, is_award=False)]), ("resolved", 3))
+
+    def test_cancellation_is_undone_by_a_new_competition_notice(self):
+        cancelled = [self.result(30, is_award=False)]
+        self.assertEqual(self.status(cancelled), ("cancelled", None))
+        self.assertEqual(self.status(cancelled, latest=40), ("pending", None))
+
+    def test_results_older_than_the_forecast_notice_are_ignored(self):
+        self.assertEqual(self.status([self.result(-5, 3), self.result(-5, is_award=False)]), ("pending", None))
 
 
 if __name__ == "__main__":

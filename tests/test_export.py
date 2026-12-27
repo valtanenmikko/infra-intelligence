@@ -4,6 +4,8 @@ from unittest.mock import MagicMock
 
 from infra_intelligence.export.databricks_sql import DatabricksSql, SqlError
 from infra_intelligence.export.site_data import QUERIES, build_site_data, clean_title
+from infra_intelligence.forecast import METHOD
+from infra_intelligence.llm.bid_assessment import BID_THRESHOLD
 
 
 class CleanTitleTest(unittest.TestCase):
@@ -86,10 +88,11 @@ class FakeSql:
         "price_spread": [{"n": "17", "median_spread": "0.35"}],
         "llm_eval": [{"metric": "region_accuracy", "value": "0.9", "n": "400"}, {"metric": "value_without_ted_value", "value": "0.1", "n": "5"}],
         "forecasts": [
-            {"title": "Suomi – Teiden korjaus – Maanteiden hoitourakka Pello 2027-2032", "method": "v2",
+            {"title": "Suomi – Teiden korjaus – Maanteiden hoitourakka Pello 2027-2032", "method": METHOD,
              "expected_bids": "3.9", "category_avg_bids": "4.3", "range_low": "3", "range_high": "6",
              "forecast_date": "2027-02-10", "deadline": "2027-02-16", "status": "resolved", "actual_bids": "5",
              "result_date": "2027-05-20", "url": "https://ted.europa.eu/fi/notice/-/detail/2"},
+            {"title": "Alueurakat", "method": "v1", "expected_bids": "4.6", "status": "pending"},
         ],
         "forecast_test": [{"metric": "range_coverage", "value": "0.76", "n": "164"}],
         "bid_backtest": [{"metric": "incumbent_rewin_rate", "value": "0.22", "n": "78"}],
@@ -130,6 +133,9 @@ class BuildSiteDataTest(unittest.TestCase):
         self.assertIsNone(self.data["market_share"][0]["won_value_eur"])
         self.assertEqual(self.data["price_spread"], {"n": 17, "median_spread": 0.35})
 
+    def test_bid_threshold_comes_from_the_scoring_code(self):
+        self.assertEqual(self.data["bid_threshold"], BID_THRESHOLD)
+
     def test_eval_keeps_labelled_metrics_only(self):
         self.assertEqual(self.data["llm_eval"], [{"metric": "region_accuracy", "value": 0.9, "n": 400, "label": "Maakunta oikein"}])
 
@@ -144,6 +150,7 @@ class BuildSiteDataTest(unittest.TestCase):
         f = self.data["forecasts"][0]
         self.assertEqual(f["title"], "Maanteiden hoitourakka Pello 2027-2032")
         self.assertEqual((f["expected_bids"], f["range_low"], f["range_high"], f["actual_bids"]), (3.9, 3, 6, 5))
+        self.assertEqual([f["current_method"] for f in self.data["forecasts"]], [True, False])
         self.assertEqual(self.data["forecast_test"], {"range_coverage": {"value": 0.76, "n": 164}})
 
     def test_bid_backtest_is_keyed_by_metric(self):

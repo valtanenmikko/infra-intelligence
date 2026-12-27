@@ -5,7 +5,8 @@
 # MAGIC
 # MAGIC | Table | Contents |
 # MAGIC |---|---|
-# MAGIC | `bid_forecasts` | One locked forecast per tender. Updated while the tender is open, never after its deadline |
+# MAGIC | `open_tender_forecasts` | Today's forecast and range for each open tender, rebuilt on every run |
+# MAGIC | `bid_forecasts` | One forecast per tender. Updated until the deadline, then locked |
 # MAGIC | `bid_forecast_outcomes` | Each forecast with its result, rebuilt on every run |
 # MAGIC | `bid_forecast_test` | Accuracy on past awards, forecast from earlier awards only |
 # MAGIC
@@ -20,7 +21,7 @@ sys.path.append(os.path.abspath("../src"))
 
 # COMMAND ----------
 
-from infra_intelligence.forecast import METHOD, backtest, bid_range, expected_bids, mean_error, range_coverage
+from infra_intelligence.forecast import METHOD, backtest, bid_range, expected_bids, may_update, mean_error, outcome, range_coverage
 
 TABLE = "workspace.gold.bid_forecasts"
 SCHEMA = """tender_key STRING, publication_number STRING, method STRING, expected_bids DOUBLE, category_avg_bids DOUBLE,
@@ -66,9 +67,12 @@ awards = [
 ]
 history = backtest(awards)
 
-rows = []
+today = spark.sql("SELECT current_date() AS d").first().d
+kept = {r.tender_key: r.asDict() for r in spark.table(TABLE).collect()}
+rows, updates = [], []
 for r in spark.sql(f"""
-    SELECT {KEY} AS tender_key, o.* FROM workspace.gold.open_tenders o JOIN workspace.silver.notices n USING (publication_number)
+    SELECT {KEY} AS tender_key, n.publication_date AS notice_date, o.*
+    FROM workspace.gold.open_tenders o JOIN workspace.silver.notices n USING (publication_number)
 """).collect():
     t = r.asDict(recursive=True)
     bids = expected_bids(t)
@@ -76,48 +80,66 @@ for r in spark.sql(f"""
         continue
     low, high = bid_range(bids, t["infra_category"], history) or (None, None)
     average = t["category_avg_bids"]
-    rows.append((t["tender_key"], t["publication_number"], METHOD, bids, float(average) if average is not None else None,
-                 low, high, None, t["tender_deadline"]))
-print(f"Open tenders with a forecast: {len(rows)}")
+    row = (t["tender_key"], t["publication_number"], METHOD, bids, float(average) if average is not None else None,
+           low, high, today, t["tender_deadline"])
+    rows.append(row)
+    earlier = kept.get(t["tender_key"])
+    if earlier is None or may_update(earlier, t["notice_date"]):
+        updates.append(row)
+print(f"Open tenders with a forecast: {len(rows)} | new or updated: {len(updates)} | locked: {len(rows) - len(updates)}")
 
-if rows:
-    spark.createDataFrame(rows, SCHEMA).createOrReplaceTempView("forecast_batch")
-    # A forecast made with an earlier method stays as it is, even while its tender is open
+(
+    spark.createDataFrame(rows, SCHEMA)
+    .write.mode("overwrite").option("overwriteSchema", "true").saveAsTable("workspace.gold.open_tender_forecasts")
+)
+if updates:
+    spark.createDataFrame(updates, SCHEMA).createOrReplaceTempView("forecast_batch")
     spark.sql(f"""
-        MERGE INTO {TABLE} t
-        USING (SELECT * EXCEPT (forecast_date), current_date() AS forecast_date FROM forecast_batch) s
-        ON t.tender_key = s.tender_key
-        WHEN MATCHED AND t.method = s.method AND s.tender_deadline >= current_date() THEN UPDATE SET *
+        MERGE INTO {TABLE} t USING forecast_batch s ON t.tender_key = s.tender_key
+        WHEN MATCHED THEN UPDATE SET *
         WHEN NOT MATCHED THEN INSERT *
     """)
 
 # COMMAND ----------
 
 # MAGIC %md ## Outcomes
+# MAGIC Deadline, title and link come from the tender's latest competition notice; `lock_deadline` is the deadline the
+# MAGIC forecast was made for. They differ when a deadline was moved after the forecast was locked.
 
 # COMMAND ----------
 
-spark.sql(f"""
-    CREATE OR REPLACE TABLE workspace.gold.bid_forecast_outcomes
-    COMMENT 'Locked forecasts with the result of each tender'
-    AS WITH results AS (
-      SELECT procedure_id, publication_number AS result_number, publication_date AS result_date, is_award,
-             nullif(tenders_received_max, 0) AS actual_bids
-      FROM workspace.gold.notices_enriched
-      WHERE notice_category = 'award' AND procedure_id IS NOT NULL
+results = {}
+for r in spark.sql(f"""
+    SELECT {KEY} AS tender_key, n.publication_number, n.publication_date, n.is_award, nullif(n.tenders_received_max, 0) AS bids
+    FROM workspace.gold.notices_enriched n
+    WHERE n.notice_category = 'award' AND {KEY} IN (SELECT tender_key FROM {TABLE})
+""").collect():
+    results.setdefault(r.tender_key, []).append(r.asDict())
+
+rows = []
+for r in spark.sql(f"""
+    WITH latest AS (
+      SELECT {KEY} AS tender_key, n.publication_number AS latest_number, n.publication_date AS latest_date,
+             n.tender_deadline AS latest_deadline, n.title, n.infra_category
+      FROM workspace.gold.notices_enriched n WHERE n.notice_category = 'competition'
+      QUALIFY row_number() OVER (PARTITION BY {KEY} ORDER BY n.publication_date DESC, n.publication_number DESC) = 1
     )
-    SELECT f.*, n.title, n.infra_category, r.result_date, r.result_number,
-           CASE WHEN r.is_award THEN r.actual_bids END AS actual_bids,
-           CASE WHEN r.is_award AND r.actual_bids IS NOT NULL THEN 'resolved'
-                WHEN r.is_award THEN 'no_bid_count'
-                WHEN r.result_number IS NOT NULL THEN 'cancelled'
-                ELSE 'pending' END AS status
-    FROM {TABLE} f
-    JOIN workspace.silver.notices n USING (publication_number)
-    LEFT JOIN results r ON r.procedure_id = n.procedure_id AND r.result_date >= n.publication_date
-    -- A tender can get a cancellation for one lot and an award for another; the award counts
-    QUALIFY row_number() OVER (PARTITION BY f.tender_key ORDER BY r.is_award DESC NULLS LAST, r.result_date DESC) = 1
-""")
+    SELECT f.*, l.* EXCEPT (tender_key), n.publication_date AS forecast_notice_date
+    FROM {TABLE} f JOIN latest l USING (tender_key) JOIN workspace.silver.notices n USING (publication_number)
+""").collect():
+    status, result = outcome(results.get(r.tender_key, []), r.forecast_notice_date, r.latest_date)
+    rows.append((
+        r.tender_key, r.latest_number, r.title, r.infra_category, r.method, r.expected_bids, r.category_avg_bids,
+        r.range_low, r.range_high, r.forecast_date, r.tender_deadline, r.latest_deadline or r.tender_deadline, status,
+        result["bids"] if status == "resolved" else None,
+        result["publication_date"] if result else None, result["publication_number"] if result else None,
+    ))
+(
+    spark.createDataFrame(rows, """tender_key STRING, publication_number STRING, title STRING, infra_category STRING,
+        method STRING, expected_bids DOUBLE, category_avg_bids DOUBLE, range_low INT, range_high INT, forecast_date DATE,
+        lock_deadline DATE, tender_deadline DATE, status STRING, actual_bids INT, result_date DATE, result_number STRING""")
+    .write.mode("overwrite").option("overwriteSchema", "true").saveAsTable("workspace.gold.bid_forecast_outcomes")
+)
 
 # COMMAND ----------
 

@@ -94,3 +94,29 @@ def range_coverage(history: list[PastForecast]) -> tuple[float, int] | None:
 
 def mean_error(history: list[PastForecast], attribute: str = "forecast") -> float:
     return sum(abs(getattr(h, attribute) - h.actual) for h in history) / len(history)
+
+
+def may_update(kept: dict[str, Any], notice_date: date) -> bool:
+    """Whether a kept forecast may still be replaced by today's, for a tender that is open.
+
+    A deadline moved in time keeps the forecast open until the new deadline. A notice published after the kept deadline
+    comes too late: the forecast is already locked. Forecasts made with an earlier method never change.
+    """
+    return kept["method"] == METHOD and notice_date <= kept["tender_deadline"]
+
+
+def outcome(results: list[dict[str, Any]], forecast_notice: date, latest_notice: date) -> tuple[str, dict[str, Any] | None]:
+    """Status of a tender and the result notice that decides it.
+
+    results: publication_date, is_award and bids of the tender's result notices. Lots can be concluded in several
+    notices: an award counts before a cancellation, and the most contested one before the others. A cancellation older
+    than the latest competition notice is ignored, because the tender was opened again after it.
+    """
+    awards = [r for r in results if r["is_award"] and r["publication_date"] >= forecast_notice]
+    if awards:
+        best = max(awards, key=lambda r: (r["bids"] or 0, r["publication_date"]))
+        return ("resolved" if best["bids"] else "no_bid_count"), best
+    closed = [r for r in results if not r["is_award"] and r["publication_date"] >= latest_notice]
+    if closed:
+        return "cancelled", max(closed, key=lambda r: r["publication_date"])
+    return "pending", None
