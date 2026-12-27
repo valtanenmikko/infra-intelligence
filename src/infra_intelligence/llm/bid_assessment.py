@@ -240,15 +240,24 @@ def parse_assessments(data: Any, tenders: list[dict[str, Any]]) -> list[BidAsses
     return [results[t["publication_number"]] for t in tenders if t["publication_number"] in results]
 
 
+def computed_fields(fit: int, risk: int, tender: dict[str, Any]) -> dict[str, Any]:
+    """The part of an assessment that code derives from the LLM ratings and the tender's bid history.
+
+    History changes with every run while ratings are kept, so stored assessments are recomputed with this too.
+    """
+    bids = expected_bids(tender)
+    competition = competition_score(bids)
+    score = overall_score(fit, competition, risk)
+    return {"competition": competition, "expected_bids": bids, "score": score,
+            "recommendation": recommendation(score, fit)}
+
+
 def parse_assessment(data: Any, tender: dict[str, Any]) -> BidAssessment:
     if not isinstance(data, dict):
         raise ValueError("Assessment is not an object")
     fit = _rating(data.get("fit"))
     factors = {k: _rating(data.get(k)) for k in RISK_FACTORS}
     risk = risk_from_factors(*factors.values())
-    bids = expected_bids(tender)
-    competition = competition_score(bids)
-    score = overall_score(fit, competition, risk)
     questions = [str(q).strip() for q in data.get("questions_for_bid_team") or [] if str(q).strip()][:3]
     resources = parse_resources(data.get("resources"))
     return BidAssessment(
@@ -257,12 +266,9 @@ def parse_assessment(data: Any, tender: dict[str, Any]) -> BidAssessment:
         fit_reason=str(data.get("fit_reason") or "").strip(),
         risk=risk,
         risk_reason=str(data.get("risk_reason") or "").strip(),
-        competition=competition,
-        expected_bids=bids,
-        score=score,
-        recommendation=recommendation(score, fit),
         summary=str(data.get("summary") or "").strip(),
         questions_for_bid_team=questions,
+        **computed_fields(fit, risk, tender),
         **resources,
         **factors,
     )

@@ -31,6 +31,7 @@ from infra_intelligence.llm.bid_assessment import (
     PROMPT_VERSION,
     SYSTEM_PROMPT,
     build_prompt,
+    computed_fields,
     parse_assessments,
 )
 from infra_intelligence.llm.gemini_client import GeminiClient, LlmError
@@ -117,6 +118,37 @@ if rows:
         WHEN MATCHED THEN UPDATE SET *
         WHEN NOT MATCHED THEN INSERT *
     """)
+
+# COMMAND ----------
+
+# Bid history moves on between runs, so the computed part of stored assessments is refreshed; no LLM calls
+stored = [
+    r.asDict(recursive=True)
+    for r in spark.sql(f"""
+        SELECT o.*, a.fit, a.risk, a.competition, a.expected_bids, a.score, a.recommendation
+        FROM workspace.gold.open_tenders o JOIN {TABLE} a USING (publication_number)
+        WHERE a.prompt_version = '{PROMPT_VERSION}'
+    """).collect()
+]
+refreshed = []
+for t in stored:
+    new = computed_fields(t["fit"], t["risk"], t)
+    if any(new[k] != t[k] for k in new):
+        refreshed.append({"publication_number": t["publication_number"], **new})
+        print(f"{t['publication_number']}: {t['recommendation']} ({t['score']}) -> {new['recommendation']} ({new['score']})")
+print(f"Refreshed scores: {len(refreshed)} of {len(stored)}")
+if refreshed:
+    spark.createDataFrame(
+        refreshed, "publication_number STRING, competition INT, expected_bids DOUBLE, score INT, recommendation STRING"
+    ).createOrReplaceTempView("refreshed_scores")
+    spark.sql(f"""
+        MERGE INTO {TABLE} t USING refreshed_scores s
+        ON t.publication_number = s.publication_number AND t.prompt_version = '{PROMPT_VERSION}'
+        WHEN MATCHED THEN UPDATE SET competition = s.competition, expected_bids = s.expected_bids,
+                                     score = s.score, recommendation = s.recommendation
+    """)
+
+# COMMAND ----------
 
 display(spark.sql(f"""
     SELECT o.title, o.tender_deadline, a.recommendation, a.score, a.fit, a.competition, a.risk, a.summary

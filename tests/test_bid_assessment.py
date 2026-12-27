@@ -2,6 +2,7 @@ import unittest
 
 from infra_intelligence.llm.bid_assessment import (
     build_prompt,
+    computed_fields,
     competition_score,
     expected_bids,
     overall_score,
@@ -167,6 +168,13 @@ class ParseAssessmentTest(unittest.TestCase):
         self.assertEqual(a.recommendation, "Tarjoa")
         self.assertEqual(a.fit_reason, "Ydinliiketoimintaa.")
         self.assertEqual(a.questions_for_bid_team, ["Kalustotilanne?", "Aliurakoitsijat?", "Päivystys?"])
+
+    def test_new_history_changes_only_the_computed_part(self):
+        crowded = {**TENDER, "buyer_past_avg_bids": 9.0, "category_avg_bids": 9.0}
+        self.assertEqual(computed_fields(5, 4, {**TENDER, "buyer_past_avg_bids": 1.0, "category_avg_bids": 1.0}),
+                         {"competition": 5, "expected_bids": 1.0, "score": 92, "recommendation": "Tarjoa"})
+        self.assertEqual(computed_fields(5, 4, crowded),
+                         {"competition": 1, "expected_bids": 9.0, "score": 62, "recommendation": "Harkitse"})
 
     def test_risk_is_mean_of_factors(self):
         a = parse_assessment(LLM_OUTPUT, {**TENDER, "buyer_past_bid_awards": 30})
