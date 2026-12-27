@@ -17,10 +17,10 @@ assessment for every open tender.
 |---|---|
 | Who wins? | Wins and single-winner contract value per company, by year and category |
 | Where is competition thin? | Share of awards with ≤ 2 bids, per category and region |
-| Who buys, and is there an incumbent? | Buyer profiles with the most frequent winners and their share |
-| Which open tenders fit us? | Each open competition with history (same buyer, same region) and a go/no-go score |
+| Who buys, and who usually wins? | Buyer profiles with the most frequent winners and their share |
+| Which open tenders fit us? | Each open tender with history (same buyer, same region) and a go/no-go score |
 | How far apart are bids? | Lowest vs highest bid where both are reported |
-| Which road maintenance contracts come to competition next? | State maintenance contracts ending within two years, with the current contractor, period and the status of the next competition, or its expected notice month |
+| Which road maintenance contracts are tendered next? | State maintenance contracts ending within two years, with the current contractor, period and the status of the next tender, or its expected notice month |
 | Do the forecasts hold? | The expected number of bids is locked at each deadline and compared with the published result, misses included |
 | Which tenders should we bid, given limited equipment and staff? | A bid portfolio that maximises expected value while keeping the chance of winning more contracts than capacity below a set limit |
 
@@ -61,7 +61,7 @@ package from `src/`, so business logic is unit tested locally and the notebooks 
 |---|---|---|
 | Bronze (raw) | `ted_notices`, `prh_companies`, `maintenance_areas` | Raw JSON, incremental and idempotent `MERGE`; PRH lookups cached and refreshed every 90 days; maintenance areas replaced on every run |
 | Silver (cleaned, conformed) | `notices`, `notice_winners`, `companies`, `buyers`, `llm_extractions` | Typed records, infra scope by main CPV, entity resolution by business ID |
-| Gold (business-ready) | `market_share`, `competition`, `competition_by_region`, `competition_by_criteria`, `buyer_profiles`, `open_tenders`, `maintenance_retenders`, `price_spread`, `bid_assessments`, `bid_factor_backtest`, `bid_forecasts`, `bid_forecast_outcomes`, `llm_eval_metrics` | SQL with `GROUPING SETS` rollups and in-notebook quality assertions |
+| Gold (business-ready) | `market_share`, `competition`, `competition_by_region`, `competition_by_criteria`, `buyer_profiles`, `open_tenders`, `maintenance_retenders`, `price_spread`, `bid_assessments`, `bid_factor_backtest`, `open_tender_forecasts`, `bid_forecasts`, `bid_forecast_outcomes`, `bid_forecast_test`, `llm_eval_metrics` | SQL with `GROUPING SETS` rollups and in-notebook quality assertions |
 
 ## Design decisions
 
@@ -107,7 +107,7 @@ rebuilt on every run). The forecast is defined once, in `forecast.py`, so the te
 Regional history looked most relevant but did not beat the plain category average: a region rarely has more than a handful of comparable
 awards. The score now uses the shrunk estimate. Nesting regional history inside the buyer did not help either,
 so similar state maintenance contracts honestly end up with equal scores; the site breaks ties by
-deadline instead of inventing precision. An incumbent bonus was also considered, but the winner of the previous
+deadline instead of inventing precision. A bonus for the previous winner was also considered, but the winner of the previous
 comparable award (same buyer, category and region) won the next one in only 22 % of cases (n = 78), below the 33 %
 expected for a random bidder. Past winners are shown to the bid team as context, not scored.
 
@@ -115,7 +115,8 @@ expected for a random bidder. Past winners are shown to the bid team as context,
 A backtest can be tuned until it looks good, so the site also keeps a record of real forecasts. Each open tender gets a
 range that about 80 % of past outcomes would have fallen within, based on how far they landed from their forecasts
 (tested on past awards with earlier data only: 76 %, n = 164). The last forecast before the deadline is locked in
-`gold.bid_forecasts` and later compared with the result and with the plain category average. The git history of
+`gold.bid_forecasts` and later compared with the result and with the plain category average. A notice published after the
+deadline does not reopen it. The git history of
 `site.json` shows that nothing was changed afterwards. Limits: results take about three months, and maintenance
 contracts from the same buyer share one forecast, so they test the level rather than the ranking.
 
@@ -126,8 +127,8 @@ Tenders are added by expected value (score × win chance) as long as the chance 
 capacity stays below the chosen limit. With capacity for two, it suggests four bids: 1.1 expected wins and a 7 %
 chance of overcommitting. The win chance is the historical share of winners per bidder for the buyer and category
 (shrunk like the bid estimate). A first version used 1 / expected bids, which the backtest showed to be biased:
-by Jensen's inequality the average of 1 / bids is larger than 1 / average bids (mean error 0.24 vs 0.19; actual
-mean 0.46). Real win rates depend on price competitiveness, which public data does not show, and tenders are
+by Jensen's inequality the average of 1 / bids is larger than 1 / average bids (mean error 0.24 when it was replaced,
+vs 0.19 now; actual mean 0.46). Real win rates depend on price competitiveness, which public data does not show, and tenders are
 assumed independent although the competitors overlap. The math was checked against brute-force enumeration.
 
 Capacity can be set as a number of contracts or as road kilometres, since road length drives equipment and staff
@@ -136,12 +137,12 @@ order fails: by value it reached 69.9 of an optimal 83.3 at 2 000 km when first 
 order and value-per-km order and improves it by dropping and refilling one tender at a time; on the published data
 this matched brute-force optima at 1 000–2 000 km and was within 1 % at 3 000 km.
 
-**The next competitions are predicted from the contract calendar.**
+**The next tenders are predicted from the contract calendar.**
 TED only goes back to 2024, but every state road maintenance area has a known contractor and a fixed period
 (1 October to 30 September) in Väylävirasto's open data. `gold.maintenance_retenders` joins each area to its TED
 notices by the standard title (*Maanteiden hoitourakka &lt;area&gt; &lt;start&gt;–&lt;end&gt;*) and shows, for contracts ending
-within two years, whether the next competition is open, awaiting a decision, cancelled, closed without a winner or decided. Where no notice
-exists yet, the expected month is the period start minus the median lead time measured from past competitions
+within two years, whether the next tender is open, awaiting a decision, cancelled, closed without a winner or decided. Where no notice
+exists yet, the expected month is the period start minus the median lead time measured from past tenders
 (about 12 months), so contractors can plan for a tender before it is published.
 
 **Privacy by default.** Sole traders often trade under a personal name. A winner's name is published only if PRH
@@ -163,7 +164,7 @@ The scoring and indicators follow established work rather than ad-hoc rules:
 | Win chance 1/k in a k-bidder contest, averaged over the bidder-count distribution | Equal-probability model and the Friedman/Gates bidding models; the number of bidders is itself random ([Friedman's model: errors and corrections](https://ascelibrary.com/doi/10.1061/%28ASCE%29CO.1943-7862.0001695); [Ballesteros-Pérez et al. 2015](https://centaur.reading.ac.uk/51067)) |
 | Bid portfolio under limited capacity | Simultaneous multi-contract bidding as 0–1 selection with win probabilities ([Operations Research 1971](https://pubsonline.informs.org/doi/10.1287/opre.19.2.469)); sequential vs simultaneous bidding ([JORS 1978](https://informahealthcare.com/doi/abs/10.1057/jors.1978.208)) |
 | Single-bidder share and price-only share | EU [Single Market Scoreboard](https://single-market-scoreboard.ec.europa.eu/) indicators; single bidding as a standard competition and integrity risk measure ([Public Organization Review 2023](https://link.springer.com/article/10.1007/s11115-023-00742-0)) |
-| No incumbent bonus | Incumbent advantage is linked to concentration and low transparency, and falls with more bidders and open procedures ([Albalate et al.](https://digibug.ugr.es/rdf/handle/10481/85881); [Iossa & Waterson](https://ceistorvergata.it/ceis-research-papers/36-635/maintaining-competition-in-recurrent-procurement-contracts-a-case-study-on-the-london-bus-market)); consistent with the open, 3–4-bidder road maintenance market here |
+| No bonus for previous winners | The advantage of an incumbent supplier is linked to concentration and low transparency, and falls with more bidders and open procedures ([Albalate et al.](https://digibug.ugr.es/rdf/handle/10481/85881); [Iossa & Waterson](https://ceistorvergata.it/ceis-research-papers/36-635/maintaining-competition-in-recurrent-procurement-contracts-a-case-study-on-the-london-bus-market)); consistent with the open, 3–4-bidder road maintenance market here |
 
 **EU comparison.** Of the infrastructure awards here, 3 % had a single bid (Finland all sectors 15 %, EU 28 % in the
 2024 Scoreboard; the Scoreboard rates ≤ 10 % as good) and 66 % were awarded on price alone (EU 54 %, threshold 80 %).
@@ -182,7 +183,7 @@ The single-bid share counts an award only when no lot got more than one bid, so 
 | Multi-lot tenders made "single-bid" rates look inflated | Count a tender as low-competition only if no lot got more bids |
 | About one result notice in seven has no winner (cancelled or no bids); counted as awards they made road maintenance look three times as thin (17 % vs 6 % low competition) | An award must name a winner; a Gold assertion enforces it |
 | Highest bid 500× the lowest | Exclude spreads above 5× as unit or lot mix-ups |
-| The same competition republished as a new notice; a cancelled competition relaunched under a new procedure | Open tenders keep the latest notice per procedure and drop procedures that already have a result notice |
+| The same tender republished as a new notice; a cancelled tender relaunched under a new procedure | Open tenders keep the latest notice per procedure and drop procedures that already have a result notice |
 
 ## Limitations
 
@@ -206,8 +207,9 @@ src/infra_intelligence/
   transform/   Silver parsing, name cleaning, company records
   llm/         Gemini client, extraction, evaluation, go/no-go
   export/      Databricks SQL client, site.json builder
+  forecast.py  bid-count forecast, range, backtest, lock and outcome rules
 notebooks/     01 Bronze · 01b PRH · 01c maintenance areas · 02 Silver · 03 Gold (SQL) · 04 extraction · 05 evaluation · 06 go/no-go · 07 export trigger · 08 forecasts
-scripts/       export_site_data.py
+scripts/       export_site_data.py · renew-access.sh (guided renewal of logins and tokens)
 site/          static demo (HTML/CSS/JS, no build step)
 tests/         unit tests (stdlib unittest, mocks for all external APIs)
 ```
@@ -215,7 +217,7 @@ tests/         unit tests (stdlib unittest, mocks for all external APIs)
 ## Running
 
 ```bash
-python -m unittest discover -s tests -t .      # 141 unit tests, no network
+python -m unittest discover -s tests -t .      # 152 unit tests, no network
 python -m unittest tests.test_site             # 17 browser tests (Playwright + Chromium; skipped without them)
 ```
 
@@ -244,7 +246,7 @@ secret `infra-intelligence/github-token`. The workflow reads the repository vari
 and the secret `DATABRICKS_TOKEN`. When a token expires, the export stops working.
 
 Logins and tokens are renewed with a guided script. It asks before each step, tests every new credential and prints
-none of them (Git Bash, macOS or Linux; needs the Databricks and GitHub CLIs):
+none of them (Git Bash, macOS or Linux; needs the Databricks and GitHub CLIs, Python and curl):
 
 ```bash
 bash scripts/renew-access.sh

@@ -98,11 +98,12 @@ The number of bids a tender is expected to draw, given as a range that about fou
 _Avoid_: Prediction, estimate (used for the expected notice month and for contract values)
 
 **Locked forecast** (lukittu ennuste):
-The last forecast made before a tender's deadline. It never changes afterwards.
+The last forecast made before a tender's deadline. It never changes afterwards,
+even if the deadline is later moved.
 _Avoid_: Final forecast
 
 **Outcome** (tulos):
-The number of bids a tender actually drew. A cancelled tender has none.
+The number of bids a tender actually drew; with several lots, on the most contested one. A cancelled tender has none.
 _Avoid_: Result (which is a notice)
 
 ### Bid decision

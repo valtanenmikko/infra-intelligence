@@ -1,4 +1,4 @@
-# History factors must pass a backtest, so there is no incumbent bonus
+# History factors must pass a backtest, so previous winners get no bonus
 
 Each history factor in the score is tested by predicting past awards from earlier ones only. Two intuitive ideas
 failed: regional history predicted bid counts no better than the plain category average, and the previous winner won the

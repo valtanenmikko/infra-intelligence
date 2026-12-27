@@ -325,7 +325,7 @@ LEFT JOIN category_chance cc ON cc.infra_category = o.infra_category;
 -- incumbent_rewin_rate: how often a winner of the previous comparable award (same buyer, category and region)
 -- wins again, vs the win rate of a random bidder (1 / bids).
 CREATE OR REPLACE TABLE workspace.gold.bid_factor_backtest
-COMMENT 'Out-of-time tests of the win chance, the incumbent re-win rate and regional bid history'
+COMMENT 'Out-of-time tests of the win chance, the re-win rate of previous winners and regional bid history'
 AS WITH a AS (SELECT * FROM workspace.gold.award_facts WHERE bids_received IS NOT NULL),
 pred AS (
   SELECT t.bids_received AS actual, t.win_chance AS actual_chance,
