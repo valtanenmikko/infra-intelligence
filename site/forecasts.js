@@ -60,8 +60,8 @@ function renderForecasts(data) {
   table(document.getElementById("forecast-table"), "Tarjousmäärän ennusteet ja tulokset", [
     { title: "Kilpailutus", get: (f) => el("a", { href: f.url, text: f.title }) },
     { title: "Ennuste", get: (f) => (f.method === CURRENT_METHOD ? bidsText(f) : `${bidsText(f)} (vanha laskutapa)`) },
+    { title: "Tulos", get: forecastResult },
     { title: "Lukittu", cls: "num hide-sm", get: (f) => (f.status === "pending" && daysLeft(f.deadline) >= 0 ? "takarajana" : fmtDate.format(new Date(f.forecast_date))) },
     { title: "Takaraja", cls: "num hide-sm", get: (f) => fmtDate.format(new Date(f.deadline)) },
-    { title: "Tulos", get: forecastResult },
   ], rows);
 }

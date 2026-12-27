@@ -203,6 +203,9 @@ select, .segmented button {
   .hbar-row { grid-template-columns: 1fr; gap: 2px; }
   .hbar-label { white-space: normal; }
   .data-table .hide-sm { display: none; }
+  #forecast-table .data-table { table-layout: fixed; font-size: 0.85rem; }
+  #forecast-table th, #forecast-table td { padding: 10px 8px 10px 0; hyphens: auto; overflow-wrap: break-word; }
+  #forecast-table th:first-child { width: 42%; }
   .data-table .show-sm { display: block; color: var(--text-muted); font-size: 0.8rem; }
   .hero .tiles { grid-template-columns: 1fr 1fr; }
   .masthead-inner { padding: 36px 0 28px; }

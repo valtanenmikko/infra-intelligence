@@ -183,6 +183,14 @@ class SiteTest(unittest.TestCase):
             self.skipTest("no maintenance areas in the data")
         self.assertRegex(page.locator("#retender-table tbody tr").first.inner_text(), r"\d{4}–\d{4}")
 
+    def test_forecast_results_are_visible_on_a_phone(self):
+        page, _ = self.open(width=375)
+        if not page.locator("#forecast-card").is_visible():
+            self.skipTest("no forecasts in the data")
+        page.locator("#forecast-card summary").click()
+        self.assertEqual(page.locator("#forecast-table th").all_inner_texts()[2].lower(), "tulos")
+        self.assertTrue(page.evaluate("(t => t.scrollWidth <= t.clientWidth)(document.querySelector('#forecast-table'))"))
+
     def test_table_views_open(self):
         page, _ = self.open()
         for details in page.locator("details.table-view").all():
