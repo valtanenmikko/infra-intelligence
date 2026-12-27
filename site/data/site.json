@@ -2474,8 +2474,8 @@
       "competition": 1,
       "risk": 2,
       "expected_bids": 5.3,
-      "range_low": null,
-      "range_high": null,
+      "range_low": 3,
+      "range_high": 15,
       "summary": "Oulun kaupungin kiinteistöjen ulkoalueiden hoito ja lumenauraus jaettuna viiteen osa-alueeseen (keskusta, pohjoinen, etelä, Oulunsalo, Haukipudas).",
       "fit_reason": "Talvihoito ja ulkoalueiden kunnossapito kuuluvat ydinosaamiseen. Pelkkä hintakilpailu (100 %) suosii paikallisia toimijoita ja vaatii tiukkaa kustannuslaskentaa.",
       "risk_reason": "Urakan laajuutta, kohteita ja määriä ei kuvata ilmoituksessa lainkaan, vaan viitataan ainoastaan liitteisiin.",
@@ -2522,6 +2522,7 @@
       "url": "https://ted.europa.eu/fi/notice/-/detail/867917-2026"
     }
   ],
+  "bid_threshold": 65,
   "price_spread": {
     "n": 18,
     "median_spread": 0.27999999999999997
@@ -2593,11 +2594,13 @@
       "range_low": null,
       "range_high": null,
       "forecast_date": "2026-10-29",
+      "lock_deadline": "2026-10-30",
       "deadline": "2026-10-30",
       "status": "pending",
       "actual_bids": null,
       "result_date": null,
-      "url": "https://ted.europa.eu/fi/notice/-/detail/674652-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/674652-2026",
+      "current_method": false
     },
     {
       "title": "Kuiturakentaminen ja verkon ylläpitotyöt 2027 - 2030",
@@ -2607,11 +2610,13 @@
       "range_low": null,
       "range_high": null,
       "forecast_date": "2026-10-29",
+      "lock_deadline": "2026-11-18",
       "deadline": "2026-11-18",
       "status": "pending",
       "actual_bids": null,
       "result_date": null,
-      "url": "https://ted.europa.eu/fi/notice/-/detail/714255-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/714255-2026",
+      "current_method": false
     },
     {
       "title": "Katuvalaistuksen palvelusopimus 2027-2028, Raisio",
@@ -2621,11 +2626,13 @@
       "range_low": null,
       "range_high": null,
       "forecast_date": "2026-10-29",
+      "lock_deadline": "2026-11-27",
       "deadline": "2026-11-27",
       "status": "pending",
       "actual_bids": null,
       "result_date": null,
-      "url": "https://ted.europa.eu/fi/notice/-/detail/734981-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/734981-2026",
+      "current_method": false
     },
     {
       "title": "Maanteiden hoitourakka Kristiinankaupunki 2027-2032",
@@ -2635,11 +2642,13 @@
       "range_low": null,
       "range_high": null,
       "forecast_date": "2026-10-29",
+      "lock_deadline": "2026-12-01",
       "deadline": "2026-12-01",
       "status": "pending",
       "actual_bids": null,
       "result_date": null,
-      "url": "https://ted.europa.eu/fi/notice/-/detail/698057-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/698057-2026",
+      "current_method": false
     },
     {
       "title": "Maanteiden hoitourakka Oulu 2027-2032",
@@ -2649,11 +2658,13 @@
       "range_low": null,
       "range_high": null,
       "forecast_date": "2026-10-29",
+      "lock_deadline": "2026-12-01",
       "deadline": "2026-12-01",
       "status": "cancelled",
       "actual_bids": null,
       "result_date": "2026-11-09",
-      "url": "https://ted.europa.eu/fi/notice/-/detail/776170-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/776170-2026",
+      "current_method": false
     },
     {
       "title": "Maanteiden hoitourakka Oulu 2027-2032",
@@ -2663,11 +2674,13 @@
       "range_low": null,
       "range_high": null,
       "forecast_date": "2026-10-29",
+      "lock_deadline": "2026-12-01",
       "deadline": "2026-12-01",
       "status": "cancelled",
       "actual_bids": null,
       "result_date": "2026-10-23",
-      "url": "https://ted.europa.eu/fi/notice/-/detail/734456-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/734456-2026",
+      "current_method": false
     },
     {
       "title": "Maanteiden hoitourakka Sastamala 2027-2032",
@@ -2677,11 +2690,13 @@
       "range_low": null,
       "range_high": null,
       "forecast_date": "2026-10-29",
+      "lock_deadline": "2026-12-01",
       "deadline": "2026-12-01",
       "status": "pending",
       "actual_bids": null,
       "result_date": null,
-      "url": "https://ted.europa.eu/fi/notice/-/detail/698430-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/698430-2026",
+      "current_method": false
     },
     {
       "title": "Maanteiden hoitourakka Viinijärvi 2027-2032",
@@ -2691,11 +2706,13 @@
       "range_low": null,
       "range_high": null,
       "forecast_date": "2026-10-29",
+      "lock_deadline": "2026-12-01",
       "deadline": "2026-12-01",
       "status": "pending",
       "actual_bids": null,
       "result_date": null,
-      "url": "https://ted.europa.eu/fi/notice/-/detail/697861-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/697861-2026",
+      "current_method": false
     },
     {
       "title": "Valaistusverkon huolto- ja kunnossapitotyöt 2027-2028 (2030)",
@@ -2705,25 +2722,13 @@
       "range_low": null,
       "range_high": null,
       "forecast_date": "2026-12-03",
+      "lock_deadline": "2026-12-07",
       "deadline": "2026-12-07",
       "status": "pending",
       "actual_bids": null,
       "result_date": null,
-      "url": "https://ted.europa.eu/fi/notice/-/detail/796925-2026"
-    },
-    {
-      "title": "Kiinteistöjen ulkoalueiden hoito: Alueurakat",
-      "method": "v1",
-      "expected_bids": 4.6,
-      "category_avg_bids": null,
-      "range_low": null,
-      "range_high": null,
-      "forecast_date": "2026-12-03",
-      "deadline": "2026-12-14",
-      "status": "pending",
-      "actual_bids": null,
-      "result_date": null,
-      "url": "https://ted.europa.eu/fi/notice/-/detail/796229-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/796925-2026",
+      "current_method": false
     },
     {
       "title": "Maanteiden hoitourakka Oulu 2027-2032",
@@ -2733,11 +2738,13 @@
       "range_low": null,
       "range_high": null,
       "forecast_date": "2026-11-11",
+      "lock_deadline": "2026-12-14",
       "deadline": "2026-12-14",
       "status": "pending",
       "actual_bids": null,
       "result_date": null,
-      "url": "https://ted.europa.eu/fi/notice/-/detail/781451-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/781451-2026",
+      "current_method": false
     },
     {
       "title": "Tiemerkintöjen palvelusopimus KAS TMPS 2027-2028 (optiot 2029-2030 ja 2031-2032)",
@@ -2747,11 +2754,13 @@
       "range_low": null,
       "range_high": null,
       "forecast_date": "2026-12-03",
+      "lock_deadline": "2026-12-17",
       "deadline": "2026-12-17",
       "status": "pending",
       "actual_bids": null,
       "result_date": null,
-      "url": "https://ted.europa.eu/fi/notice/-/detail/799662-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/799662-2026",
+      "current_method": false
     },
     {
       "title": "Infran ylläpidon talvikunnossapitotyöt täydennyskilpailutus",
@@ -2761,11 +2770,29 @@
       "range_low": null,
       "range_high": null,
       "forecast_date": "2026-12-03",
+      "lock_deadline": "2026-12-22",
       "deadline": "2026-12-22",
       "status": "pending",
       "actual_bids": null,
       "result_date": null,
-      "url": "https://ted.europa.eu/fi/notice/-/detail/807602-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/807602-2026",
+      "current_method": false
+    },
+    {
+      "title": "Kiinteistöjen ulkoalueiden hoito: Alueurakat",
+      "method": "v1",
+      "expected_bids": 4.6,
+      "category_avg_bids": null,
+      "range_low": null,
+      "range_high": null,
+      "forecast_date": "2026-12-03",
+      "lock_deadline": "2026-12-14",
+      "deadline": "2027-01-04",
+      "status": "pending",
+      "actual_bids": null,
+      "result_date": null,
+      "url": "https://ted.europa.eu/fi/notice/-/detail/867917-2026",
+      "current_method": false
     },
     {
       "title": "Maanteiden hoitourakka Imatra 2027-2032",
@@ -2775,11 +2802,13 @@
       "range_low": 3,
       "range_high": 6,
       "forecast_date": "2026-12-27",
+      "lock_deadline": "2027-01-26",
       "deadline": "2027-01-26",
       "status": "pending",
       "actual_bids": null,
       "result_date": null,
-      "url": "https://ted.europa.eu/fi/notice/-/detail/697187-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/697187-2026",
+      "current_method": true
     },
     {
       "title": "Maanteiden hoitourakka Rovaniemi 2027-2032",
@@ -2789,11 +2818,13 @@
       "range_low": 3,
       "range_high": 6,
       "forecast_date": "2026-12-27",
+      "lock_deadline": "2027-01-26",
       "deadline": "2027-01-26",
       "status": "pending",
       "actual_bids": null,
       "result_date": null,
-      "url": "https://ted.europa.eu/fi/notice/-/detail/697571-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/697571-2026",
+      "current_method": true
     },
     {
       "title": "Maanteiden hoitourakka Savonlinna 2027-2032",
@@ -2803,11 +2834,13 @@
       "range_low": 3,
       "range_high": 6,
       "forecast_date": "2026-12-27",
+      "lock_deadline": "2027-01-26",
       "deadline": "2027-01-26",
       "status": "pending",
       "actual_bids": null,
       "result_date": null,
-      "url": "https://ted.europa.eu/fi/notice/-/detail/698225-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/698225-2026",
+      "current_method": true
     },
     {
       "title": "Maanteiden hoitourakka Tampere 2027-2032",
@@ -2817,11 +2850,13 @@
       "range_low": 3,
       "range_high": 6,
       "forecast_date": "2026-12-27",
+      "lock_deadline": "2027-01-26",
       "deadline": "2027-01-26",
       "status": "pending",
       "actual_bids": null,
       "result_date": null,
-      "url": "https://ted.europa.eu/fi/notice/-/detail/699348-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/699348-2026",
+      "current_method": true
     },
     {
       "title": "Maanteiden hoitourakka Alavus 2027-2032",
@@ -2831,11 +2866,13 @@
       "range_low": 3,
       "range_high": 6,
       "forecast_date": "2026-12-27",
+      "lock_deadline": "2027-02-16",
       "deadline": "2027-02-16",
       "status": "pending",
       "actual_bids": null,
       "result_date": null,
-      "url": "https://ted.europa.eu/fi/notice/-/detail/698166-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/698166-2026",
+      "current_method": true
     },
     {
       "title": "Maanteiden hoitourakka Lahti 2027-2030",
@@ -2845,11 +2882,13 @@
       "range_low": 3,
       "range_high": 6,
       "forecast_date": "2026-12-27",
+      "lock_deadline": "2027-02-16",
       "deadline": "2027-02-16",
       "status": "pending",
       "actual_bids": null,
       "result_date": null,
-      "url": "https://ted.europa.eu/fi/notice/-/detail/700109-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/700109-2026",
+      "current_method": true
     },
     {
       "title": "Maanteiden hoitourakka Pello 2027-2032",
@@ -2859,11 +2898,13 @@
       "range_low": 3,
       "range_high": 6,
       "forecast_date": "2026-12-27",
+      "lock_deadline": "2027-02-16",
       "deadline": "2027-02-16",
       "status": "pending",
       "actual_bids": null,
       "result_date": null,
-      "url": "https://ted.europa.eu/fi/notice/-/detail/698165-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/698165-2026",
+      "current_method": true
     },
     {
       "title": "Maanteiden hoitourakka Pielavesi 2027-2032",
@@ -2873,11 +2914,13 @@
       "range_low": 3,
       "range_high": 6,
       "forecast_date": "2026-12-27",
+      "lock_deadline": "2027-02-16",
       "deadline": "2027-02-16",
       "status": "pending",
       "actual_bids": null,
       "result_date": null,
-      "url": "https://ted.europa.eu/fi/notice/-/detail/700077-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/700077-2026",
+      "current_method": true
     },
     {
       "title": "Maanteiden hoitourakka Heinola 2027-2030",
@@ -2887,11 +2930,13 @@
       "range_low": 3,
       "range_high": 6,
       "forecast_date": "2026-12-27",
+      "lock_deadline": "2027-03-16",
       "deadline": "2027-03-16",
       "status": "pending",
       "actual_bids": null,
       "result_date": null,
-      "url": "https://ted.europa.eu/fi/notice/-/detail/697627-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/697627-2026",
+      "current_method": true
     },
     {
       "title": "Maanteiden hoitourakka Jyväskylä 2027-2031",
@@ -2901,11 +2946,13 @@
       "range_low": 3,
       "range_high": 6,
       "forecast_date": "2026-12-27",
+      "lock_deadline": "2027-03-16",
       "deadline": "2027-03-16",
       "status": "pending",
       "actual_bids": null,
       "result_date": null,
-      "url": "https://ted.europa.eu/fi/notice/-/detail/700025-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/700025-2026",
+      "current_method": true
     },
     {
       "title": "Maanteiden hoitourakka Loimaa 2027-2030",
@@ -2915,11 +2962,13 @@
       "range_low": 3,
       "range_high": 6,
       "forecast_date": "2026-12-27",
+      "lock_deadline": "2027-03-16",
       "deadline": "2027-03-16",
       "status": "pending",
       "actual_bids": null,
       "result_date": null,
-      "url": "https://ted.europa.eu/fi/notice/-/detail/697236-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/697236-2026",
+      "current_method": true
     },
     {
       "title": "Maanteiden hoitourakka Siikalatva 2027-2032",
@@ -2929,11 +2978,13 @@
       "range_low": 3,
       "range_high": 6,
       "forecast_date": "2026-12-27",
+      "lock_deadline": "2027-03-16",
       "deadline": "2027-03-16",
       "status": "pending",
       "actual_bids": null,
       "result_date": null,
-      "url": "https://ted.europa.eu/fi/notice/-/detail/696691-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/696691-2026",
+      "current_method": true
     },
     {
       "title": "Maanteiden hoitourakka Keuruu 2027-2032",
@@ -2943,11 +2994,13 @@
       "range_low": 3,
       "range_high": 6,
       "forecast_date": "2026-12-27",
+      "lock_deadline": "2027-04-06",
       "deadline": "2027-04-06",
       "status": "pending",
       "actual_bids": null,
       "result_date": null,
-      "url": "https://ted.europa.eu/fi/notice/-/detail/696737-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/696737-2026",
+      "current_method": true
     },
     {
       "title": "Maanteiden hoitourakka Kiuruvesi 2027-2029",
@@ -2957,11 +3010,13 @@
       "range_low": 3,
       "range_high": 6,
       "forecast_date": "2026-12-27",
+      "lock_deadline": "2027-04-06",
       "deadline": "2027-04-06",
       "status": "pending",
       "actual_bids": null,
       "result_date": null,
-      "url": "https://ted.europa.eu/fi/notice/-/detail/697105-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/697105-2026",
+      "current_method": true
     },
     {
       "title": "Maanteiden hoitourakka Merikarvia 2027-2031",
@@ -2971,11 +3026,13 @@
       "range_low": 3,
       "range_high": 6,
       "forecast_date": "2026-12-27",
+      "lock_deadline": "2027-04-06",
       "deadline": "2027-04-06",
       "status": "pending",
       "actual_bids": null,
       "result_date": null,
-      "url": "https://ted.europa.eu/fi/notice/-/detail/699504-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/699504-2026",
+      "current_method": true
     },
     {
       "title": "Maanteiden hoitourakka Pyhäjärvi 2027-2032",
@@ -2985,11 +3042,13 @@
       "range_low": 3,
       "range_high": 6,
       "forecast_date": "2026-12-27",
+      "lock_deadline": "2027-04-06",
       "deadline": "2027-04-06",
       "status": "pending",
       "actual_bids": null,
       "result_date": null,
-      "url": "https://ted.europa.eu/fi/notice/-/detail/698926-2026"
+      "url": "https://ted.europa.eu/fi/notice/-/detail/698926-2026",
+      "current_method": true
     }
   ],
   "forecast_test": {
