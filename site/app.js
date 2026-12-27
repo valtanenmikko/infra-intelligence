@@ -133,7 +133,7 @@ function tenderCard(t) {
     el("div", { class: "factors" },
       factor("Soveltuvuus", t.fit, "tekoälyn arvio"),
       factor("Kilpailu (5 = vähäinen)", t.competition,
-        t.expected_bids != null ? `odotettu ${fmtDec.format(t.expected_bids)} tarjousta` : "ei historiaa"),
+        t.expected_bids != null ? `odotettu ${bidsText(t)} tarjousta` : "ei historiaa"),
       factor("Riski (5 = matala)", t.risk, t.scope_clarity != null
         ? `laajuus ${t.scope_clarity} · ehdot ${t.contract_terms} · vaatimukset ${t.operational_demands}`
         : "tekoälyn arvio")),
@@ -334,7 +334,7 @@ function noBidNote(openTenders) {
   if (!openTenders.length || openTenders.some((t) => t.recommendation === "Tarjoa")) return "";
   const best = openTenders.reduce((a, b) => (b.score > a.score ? b : a));
   const reason = best.expected_bids && best.competition < Math.min(best.fit, best.risk)
-    ? ` Pisteitä laskee eniten kova kilpailu: siihenkin odotetaan ${fmtDec.format(best.expected_bids)} tarjousta.` : "";
+    ? ` Pisteitä laskee eniten kova kilpailu: siihenkin odotetaan ${bidsText(best)} tarjousta.` : "";
   return `Yksikään avoin kilpailutus ei nyt yllä Tarjoa-suositukseen, joka vaatii 65 pistettä. Paras saa ${best.score}.${reason}`;
 }
 
@@ -515,6 +515,7 @@ async function main() {
   renderPlanner(renderCapacity(openTenders));
   renderDeadlines(openTenders);
   renderTenders(openTenders);
+  renderForecasts(data);
   renderRetenders(data);
   renderMarket(data);
   renderCompetition(data);

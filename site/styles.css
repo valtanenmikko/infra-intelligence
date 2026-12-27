@@ -147,6 +147,9 @@ select, .segmented button {
 
 /* Charts */
 .chart-card { margin: 0; background: var(--surface-1); border: 1px solid var(--grid); border-radius: var(--radius); padding: 18px 20px; }
+.forecast-card { margin-top: 28px; }
+.forecast-card h3 { margin: 0; }
+.forecast-card p:not([class]) { margin: 12px 0 0; }
 .chart-card figcaption { font-weight: 600; margin-bottom: 14px; }
 .chart-note { color: var(--text-muted); font-size: 0.82rem; margin: 12px 0 0; }
 .chart-note:empty, .no-bid-note:empty { display: none; }

@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=15">
+  <link rel="stylesheet" href="styles.css?v=16">
 </head>
 <body>
   <a class="skip-link" href="#main">Siirry sisältöön</a>
@@ -87,6 +87,14 @@
       </div>
       <p class="section-note no-bid-note" id="no-bid-note"></p>
       <ol id="tender-list" class="tender-list"></ol>
+      <div class="chart-card forecast-card" id="forecast-card" hidden>
+        <h3>Pitävätkö ennusteet paikkansa?</h3>
+        <p class="section-note">Odotettu tarjousmäärä lukitaan takarajana ja verrataan julkaistuun tulokseen. Myös pieleen menneet jäävät näkyviin.</p>
+        <p id="forecast-summary"></p>
+        <p class="chart-note" id="forecast-test"></p>
+        <p class="chart-note">Saman tilaajan hoitourakat saavat saman ennusteen, joten niiden tulokset kertovat, osuuko yleinen taso oikeaan, eivät sitä, mikä urakoista kiinnostaa eniten.</p>
+        <details class="table-view"><summary>Näytä kaikki ennusteet</summary><div class="table-scroll" id="forecast-table" tabindex="0" role="region" aria-label="Ennusteet taulukkona"></div></details>
+      </div>
     </section>
 
     <section id="portfolio" aria-labelledby="portfolio-title">
@@ -254,7 +262,8 @@
   </footer>
 
   <div id="tooltip" class="tooltip" aria-hidden="true" hidden></div>
+  <script src="forecasts.js?v=1" defer></script>
   <script src="retenders.js?v=4" defer></script>
-  <script src="app.js?v=21" defer></script>
+  <script src="app.js?v=22" defer></script>
 </body>
 </html>

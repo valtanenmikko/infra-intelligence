@@ -123,6 +123,31 @@ class SiteTest(unittest.TestCase):
             self.assertLessEqual(over, limit, unit)
             self.assertEqual(page.locator("#plan-list li").count(), int(tiles[0]), unit)
 
+    def test_forecast_results_and_summary(self):
+        page, _ = self.open()
+        base = {"method": "v2", "expected_bids": 3.9, "category_avg_bids": 5.0, "range_low": 3, "range_high": 6,
+                "deadline": "2020-02-16"}
+        hit = {**base, "status": "resolved", "actual_bids": 4}
+        miss = {**base, "status": "resolved", "actual_bids": 9}
+        old = {**base, "method": "v1", "range_low": None, "range_high": None, "status": "resolved", "actual_bids": 2}
+        waiting = {**base, "status": "pending"}
+        cancelled = {**base, "status": "cancelled"}
+        for row, text in [(hit, "4 tarjousta, osui väliin"), (miss, "9 tarjousta, meni ohi"), (old, "2 tarjousta"),
+                          (waiting, "Odottaa tulosta"), ({**waiting, "deadline": "2099-02-16"}, "Auki"),
+                          (cancelled, "Päättyi ilman voittajaa")]:
+            self.assertEqual(page.evaluate("(f) => forecastResult(f)", row), text)
+
+        def summary(rows):
+            return page.evaluate("(rows) => forecastSummary(rows)", rows).replace("\xa0", " ")
+
+        self.assertIn("ei ole vielä julkaistu", summary([waiting, cancelled]))
+        text = summary([hit, miss, old, waiting, cancelled])
+        self.assertIn("5 ennustetta, joista 1 odottaa", text)
+        self.assertIn("Väliin osui 1/2.", text)
+        self.assertIn("keskimäärin 2,6 tarjousta, pelkkä luokan keskiarvo 2,5", text)
+        self.assertIn("Vanhalla laskutavalla tehdyt ennusteet (1) erehtyivät keskimäärin 1,9", text)
+        self.assertIn("Väliin osui 90 % (9/10).", summary([hit] * 9 + [miss]))
+
     def test_retender_region_filter(self):
         page, _ = self.open()
         if page.locator("#retenders").is_hidden():
@@ -161,6 +186,8 @@ class SiteTest(unittest.TestCase):
     def test_table_views_open(self):
         page, _ = self.open()
         for details in page.locator("details.table-view").all():
+            if not details.is_visible():
+                continue  # its section has no data yet
             details.locator("summary").click()
             self.assertGreater(details.locator("table tr").count(), 1)
 
