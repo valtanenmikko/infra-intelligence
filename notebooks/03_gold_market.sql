@@ -421,7 +421,8 @@ ted AS (
   SELECT publication_number, publication_date, notice_category, title, tender_deadline,
          tenders_received_max AS bids, lower(regexp_replace(title, ' *[-–] *', '-')) AS title_key
   FROM workspace.gold.notices_enriched
-  WHERE title ILIKE '%hoitourakka%'
+  -- Contract modifications say nothing about the next competition
+  WHERE title ILIKE '%hoitourakka%' AND notice_category IN ('competition', 'award')
 ),
 lead AS (
   SELECT median(months_between(make_date(a.start_year, 10, 1), first_notice)) AS lead_months
@@ -441,14 +442,22 @@ latest AS (
 winners AS (
   SELECT publication_number, array_join(array_sort(collect_set(company)), ', ') AS winners
   FROM workspace.gold.award_winners GROUP BY publication_number
+),
+-- Väylävirasto gives contractors by name only; publish a name only if PRH knows it as a company (see award_winners)
+registered AS (
+  SELECT DISTINCT lower(trim(name)) AS company_key
+  FROM workspace.silver.companies WHERE NOT is_sole_trader
 )
 SELECT
   a.name                                   AS area,
   a.region,
-  a.contractor,
+  CASE WHEN r.company_key IS NOT NULL THEN trim(a.contractor)
+       WHEN a.contractor IS NOT NULL THEN 'Muut toimijat' END AS contractor,
   a.start_year,
   a.end_year,
-  CASE WHEN l.notice_category = 'award' AND l.title ILIKE '%keskeyt%' THEN 'cancelled'
+  -- A result notice without a winner is a cancellation if it says so or got no bids
+  CASE WHEN l.notice_category = 'award' AND (l.title ILIKE '%keskeyt%' OR (w.winners IS NULL AND l.bids = 0)) THEN 'cancelled'
+       WHEN l.notice_category = 'award' AND w.winners IS NULL THEN 'no_winner'
        ELSE l.notice_category END           AS notice_kind,
   l.publication_date                       AS notice_date,
   l.tender_deadline                        AS deadline,
@@ -463,7 +472,8 @@ FROM areas a
 CROSS JOIN lead ld
 LEFT JOIN latest l USING (name)
 LEFT JOIN winners w USING (publication_number)
-WHERE a.end_year <= year(current_date()) + 2;
+LEFT JOIN registered r ON r.company_key = lower(trim(a.contractor))
+WHERE make_date(a.end_year, 9, 30) BETWEEN current_date() AND add_months(current_date(), 24);
 
 -- COMMAND ----------
 
@@ -489,7 +499,10 @@ FROM workspace.gold.award_facts;
 -- COMMAND ----------
 
 SELECT assert_true(count(*) = count(DISTINCT area), 'duplicate maintenance areas') AS unique_areas,
-       assert_true(count(*) = 0 OR max(lead_months) IS NOT NULL, 'no lead time measured from TED') AS lead_measured
+       assert_true(count(*) = 0 OR max(lead_months) IS NOT NULL, 'no lead time measured from TED') AS lead_measured,
+       assert_true(count_if(contractor <> 'Muut toimijat' AND lower(contractor) NOT IN (
+                     SELECT lower(trim(name)) FROM workspace.silver.companies WHERE NOT is_sole_trader AND name IS NOT NULL)) = 0,
+                   'name of a non-registered contractor leaked into Gold') AS no_contractor_leak
 FROM workspace.gold.maintenance_retenders;
 
 -- COMMAND ----------
