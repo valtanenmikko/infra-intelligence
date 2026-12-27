@@ -2,7 +2,7 @@ import unittest
 from datetime import date
 from unittest.mock import MagicMock
 
-from infra_intelligence.ingest.ted_client import TED_SEARCH_URL, TedApiError, TedClient, build_query
+from infra_intelligence.ingest.ted_client import TED_SEARCH_URL, TedClient, build_query
 
 
 def _resp(status: int, payload: dict | None = None) -> MagicMock:
@@ -69,18 +69,6 @@ class TedClientSearchTest(unittest.TestCase):
         self.assertEqual(list(self.client.search("q", [])), [])
         self.assertEqual(self.session.post.call_count, 2)
         self.sleep.assert_called_with(2.0)
-
-    def test_raises_after_max_retries(self):
-        self.session.post.return_value = _resp(503)
-        with self.assertRaises(TedApiError):
-            list(self.client.search("q", []))
-        self.assertEqual(self.session.post.call_count, 3)
-
-    def test_does_not_retry_client_errors(self):
-        self.session.post.return_value = _resp(400)
-        with self.assertRaises(TedApiError):
-            list(self.client.search("q", []))
-        self.session.post.assert_called_once()
 
     def test_rejects_invalid_page_size(self):
         with self.assertRaises(ValueError):

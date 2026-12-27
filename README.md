@@ -214,7 +214,7 @@ tests/         unit tests (stdlib unittest, mocks for all external APIs)
 ## Running
 
 ```bash
-python -m unittest discover -s tests -t .      # 138 unit tests, no network
+python -m unittest discover -s tests -t .      # 141 unit tests, no network
 python -m unittest tests.test_site             # 16 browser tests (Playwright + Chromium; skipped without them)
 ```
 

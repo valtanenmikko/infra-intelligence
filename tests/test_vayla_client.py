@@ -5,7 +5,6 @@ from infra_intelligence.ingest.vayla_client import (
     MAINTENANCE_AREAS_LAYER,
     VAYLA_WFS_URL,
     MaintenanceArea,
-    VaylaApiError,
     VaylaClient,
     parse_areas,
     parse_period,
@@ -71,17 +70,6 @@ class VaylaClientTest(unittest.TestCase):
         self.session.get.side_effect = [_resp(503), _resp(200, PAYLOAD)]
         self.assertEqual(len(self.client.get_maintenance_areas()), 2)
         self.sleep.assert_called_once()
-
-    def test_raises_on_client_error(self):
-        self.session.get.return_value = _resp(400)
-        with self.assertRaises(VaylaApiError):
-            self.client.get_maintenance_areas()
-
-    def test_gives_up_after_retries(self):
-        self.session.get.return_value = _resp(503)
-        with self.assertRaises(VaylaApiError):
-            self.client.get_maintenance_areas()
-        self.assertEqual(self.session.get.call_count, 3)
 
 
 if __name__ == "__main__":

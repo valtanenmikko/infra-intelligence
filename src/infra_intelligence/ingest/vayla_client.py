@@ -9,17 +9,13 @@ import time
 from dataclasses import dataclass
 from typing import Any
 
-from infra_intelligence.ingest.ted_client import RETRYABLE_STATUS
+from infra_intelligence.ingest.fetch import fetch_json
 
 VAYLA_WFS_URL = "https://avoinapi.vaylapilvi.fi/vaylatiedot/ows"
 MAINTENANCE_AREAS_LAYER = "tiestotiedot:tie_hoitourakat"
 MAINTENANCE_AREA_FIELDS = ["urakka_nimi", "kesto", "urakoitsija", "urakkakoodi", "elinvoimakeskus"]
 
 _PERIOD_RE = re.compile(r"^\s*(\d{4})\s*[-–]\s*(\d{4})\s*$")
-
-
-class VaylaApiError(RuntimeError):
-    pass
 
 
 @dataclass(frozen=True)
@@ -65,11 +61,8 @@ def parse_areas(payload: dict[str, Any]) -> list[MaintenanceArea]:
 
 
 class VaylaClient:
-    def __init__(self, session: Any, max_retries: int = 3, backoff_s: float = 2.0, timeout_s: float = 60,
-                 sleep=time.sleep) -> None:
+    def __init__(self, session: Any, timeout_s: float = 60, sleep=time.sleep) -> None:
         self._session = session
-        self._max_retries = max_retries
-        self._backoff_s = backoff_s
         self._timeout_s = timeout_s
         self._sleep = sleep
 
@@ -78,11 +71,5 @@ class VaylaClient:
             "service": "WFS", "version": "2.0.0", "request": "GetFeature", "typeNames": MAINTENANCE_AREAS_LAYER,
             "outputFormat": "application/json", "propertyName": ",".join(MAINTENANCE_AREA_FIELDS),
         }
-        for attempt in range(1, self._max_retries + 1):
-            resp = self._session.get(VAYLA_WFS_URL, params=params, timeout=self._timeout_s)
-            if resp.status_code == 200:
-                return parse_areas(resp.json())
-            if resp.status_code not in RETRYABLE_STATUS or attempt == self._max_retries:
-                raise VaylaApiError(f"Väylävirasto WFS returned {resp.status_code}: {resp.text[:500]}")
-            self._sleep(self._backoff_s * 2 ** (attempt - 1))
-        raise AssertionError("unreachable")
+        return parse_areas(fetch_json(
+            "Väylävirasto WFS", lambda: self._session.get(VAYLA_WFS_URL, params=params, timeout=self._timeout_s), self._sleep))

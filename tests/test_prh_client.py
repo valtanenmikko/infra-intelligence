@@ -1,9 +1,9 @@
 import unittest
 from unittest.mock import MagicMock
 
+from infra_intelligence.ingest.fetch import ApiError
 from infra_intelligence.ingest.prh_client import (
     PRH_COMPANIES_URL,
-    PrhApiError,
     PrhClient,
     is_business_id,
     normalize_business_id,
@@ -52,11 +52,14 @@ class PrhClientTest(unittest.TestCase):
         self.session.get.return_value = _resp(404)
         self.assertIsNone(self.client.get_company("3461459-6"))
 
-    def test_retries_then_raises(self):
-        self.session.get.return_value = _resp(503)
-        with self.assertRaises(PrhApiError):
+    def test_retries_dropped_connection(self):
+        self.session.get.side_effect = [ConnectionResetError("reset"), _resp(200, {"companies": [{"a": 1}]})]
+        self.assertEqual(self.client.get_company("1007822-3"), {"a": 1})
+
+    def test_other_errors_are_not_taken_for_a_missing_company(self):
+        self.session.get.return_value = _resp(400)
+        with self.assertRaises(ApiError):
             self.client.get_company("1007822-3")
-        self.assertEqual(self.session.get.call_count, 3)
 
     def test_rejects_invalid_id_without_calling_api(self):
         with self.assertRaises(ValueError):
