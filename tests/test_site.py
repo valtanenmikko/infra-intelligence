@@ -21,17 +21,17 @@ AXE_URL = "https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.9.1/axe.min.js"
 
 # Every subset of `cands` checked against the risk limit; returns the best total expected value.
 BRUTE_FORCE_JS = """
-([cands, modeName, capUnits, riskLimit]) => {
-  const mode = PLAN_MODES[modeName];
+([cands, unitName, capacity, riskLimit]) => {
+  const unit = PLAN_UNITS[unitName];
   const value = (t) => t.score * winChance(t);
-  const fits = (set) => overRisk(sizeDistribution(set.map((c) => ({ p: winChance(c), size: mode.size(c) }))), capUnits) <= riskLimit;
+  const fits = (set) => overRisk(sizeDistribution(set, unit.size), capacity / unit.step) <= riskLimit;
   let best = 0;
   for (let mask = 0; mask < 1 << cands.length; mask++) {
     const set = cands.filter((_, i) => mask & (1 << i));
     const total = set.reduce((s, t) => s + value(t), 0);
     if (total > best && fits(set)) best = total;
   }
-  const chosen = planPortfolio(cands, mode, capUnits, riskLimit);
+  const { chosen } = planPortfolio(cands, unitName, capacity, riskLimit);
   return { best, planned: chosen.reduce((s, t) => s + value(t), 0), plannedFits: fits(chosen) };
 }
 """
@@ -217,8 +217,8 @@ class SiteTest(unittest.TestCase):
     def test_size_distribution_matches_enumeration(self):
         page, _ = self.open()
         diff = page.evaluate("""() => {
-          const bids = [{p: 0.3, size: 2}, {p: 0.55, size: 1}, {p: 0.1, size: 3}, {p: 0.8, size: 2}];
-          const dist = sizeDistribution(bids);
+          const bids = [{p: 0.3, size: 2}, {p: 0.55, size: 1}, {p: 0.1, size: 3}, {p: 0.8, size: 2}].map((b) => ({ ...b, win_chance: b.p }));
+          const dist = sizeDistribution(bids, (b) => b.size);
           const brute = new Array(dist.length).fill(0);
           for (let mask = 0; mask < 1 << bids.length; mask++) {
             let prob = 1, size = 0;
@@ -228,6 +228,18 @@ class SiteTest(unittest.TestCase):
           return Math.max(...dist.map((v, i) => Math.abs(v - brute[i])), Math.abs(dist.reduce((a, b) => a + b) - 1));
         }""")
         self.assertLess(diff, 1e-12)
+
+    def test_portfolio_describes_the_chosen_bids(self):
+        page, _ = self.open()
+        even = [{"score": 60, "win_chance": 0.5, "road_km": km, "days_left": 1} for km in (600, 600, None)]
+        plan = page.evaluate("(t) => planPortfolio(t, 'count', 3, 0.1)", even)
+        self.assertEqual((len(plan["chosen"]), plan["expectedWon"], plan["atLeastOne"], plan["overCapacity"]), (3, 1.5, 0.875, 0))
+        self.assertEqual([b["share"] for b in plan["bins"]], [0.125, 0.375, 0.375, 0.125])
+        # The tender without a road length is left out; winning both (1 200 km) would exceed 1 000 km
+        plan = page.evaluate("(t) => planPortfolio(t, 'km', 1000, 0.3)", even)
+        self.assertEqual((len(plan["candidates"]), len(plan["chosen"]), plan["expectedWon"], plan["overCapacity"]), (2, 2, 600, 0.25))
+        self.assertEqual([(b["from"], b["share"], b["over"]) for b in plan["bins"]], [(0, 0.25, False), (500, 0.5, False), (1000, 0.25, True)])
+        self.assertEqual(len(page.evaluate("(t) => planPortfolio(t, 'km', 1000, 0.1)", even)["chosen"]), 1)
 
     def test_portfolio_is_optimal_for_contract_counts(self):
         page, _ = self.open()
@@ -240,7 +252,7 @@ class SiteTest(unittest.TestCase):
     def test_portfolio_is_near_optimal_for_road_km(self):
         page, _ = self.open()
         for cap_km in (1000, 2000, 3000):
-            r = page.evaluate(BRUTE_FORCE_JS, [CANDIDATES, "km", cap_km / 10, 0.1])
+            r = page.evaluate(BRUTE_FORCE_JS, [CANDIDATES, "km", cap_km, 0.1])
             self.assertTrue(r["plannedFits"])
             # Knapsack-type: the heuristic is checked to stay within 2 % of the optimum
             self.assertGreaterEqual(r["planned"], 0.98 * r["best"], f"{cap_km} km")

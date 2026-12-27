@@ -216,7 +216,7 @@ tests/         unit tests (stdlib unittest, mocks for all external APIs)
 
 ```bash
 python -m unittest discover -s tests -t .      # 141 unit tests, no network
-python -m unittest tests.test_site             # 16 browser tests (Playwright + Chromium; skipped without them)
+python -m unittest tests.test_site             # 17 browser tests (Playwright + Chromium; skipped without them)
 ```
 
 The browser tests serve `site/` locally and check that the page loads without errors, filters and the portfolio
