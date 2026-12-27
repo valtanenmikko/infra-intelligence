@@ -90,6 +90,16 @@ class SiteTest(unittest.TestCase):
             badges = page.eval_on_selector_all("#tender-list .badge", "bs => bs.map(b => b.dataset.rec)")
             self.assertTrue(set(badges) <= {rec}, rec)
 
+    def test_note_explains_missing_bid_recommendations(self):
+        page, _ = self.open()
+        note = "(t) => noBidNote(t)"
+        weak = {"recommendation": "Harkitse", "score": 62, "expected_bids": 3.9, "competition": 2, "fit": 5, "risk": 3}
+        text = page.evaluate(note, [weak])
+        self.assertIn("Paras saa 62.", text)
+        self.assertIn("odotetaan 3,9 tarjousta", text)
+        self.assertNotIn("kova kilpailu", page.evaluate(note, [{**weak, "competition": 4}]))
+        self.assertEqual(page.evaluate(note, [weak, {**weak, "recommendation": "Tarjoa"}]), "")
+
     def test_show_all_lists_every_card(self):
         page, _ = self.open()
         more = page.locator(".show-more")

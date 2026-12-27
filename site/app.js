@@ -329,7 +329,17 @@ function renderDeadlines(openTenders) {
     `Takarajoja ${weeks.length} viikon aikana, eniten (${max}) viikolla ${fmtShortDate.format(busiest)} alkaen`);
 }
 
+// An empty "Tarjoa" list looks like a fault, so say why; the reason is given only when competition is the weakest factor
+function noBidNote(openTenders) {
+  if (!openTenders.length || openTenders.some((t) => t.recommendation === "Tarjoa")) return "";
+  const best = openTenders.reduce((a, b) => (b.score > a.score ? b : a));
+  const reason = best.expected_bids && best.competition < Math.min(best.fit, best.risk)
+    ? ` Pisteitä laskee eniten kova kilpailu: siihenkin odotetaan ${fmtDec.format(best.expected_bids)} tarjousta.` : "";
+  return `Yksikään avoin kilpailutus ei nyt yllä Tarjoa-suositukseen, joka vaatii 65 pistettä. Paras saa ${best.score}.${reason}`;
+}
+
 function renderTenders(openTenders) {
+  document.getElementById("no-bid-note").textContent = noBidNote(openTenders);
   const catSel = document.getElementById("tender-category");
   const recSel = document.getElementById("tender-rec");
   options(catSel, [...new Set(openTenders.map((t) => t.category))].sort());

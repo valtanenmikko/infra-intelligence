@@ -149,7 +149,8 @@ select, .segmented button {
 .chart-card { margin: 0; background: var(--surface-1); border: 1px solid var(--grid); border-radius: var(--radius); padding: 18px 20px; }
 .chart-card figcaption { font-weight: 600; margin-bottom: 14px; }
 .chart-note { color: var(--text-muted); font-size: 0.82rem; margin: 12px 0 0; }
-.chart-note:empty { display: none; }
+.chart-note:empty, .no-bid-note:empty { display: none; }
+.no-bid-note { margin: 0 0 16px; }
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .hbar { display: grid; gap: 6px; }
 .hbar-row { display: grid; grid-template-columns: minmax(110px, 34%) 1fr; gap: 12px; align-items: center; cursor: default; }
