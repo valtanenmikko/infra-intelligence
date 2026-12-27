@@ -169,6 +169,7 @@ select, .segmented button {
 .data-table th, .data-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--grid); }
 .data-table th { color: var(--text-muted); font-weight: 500; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
 .data-table td.num, .data-table th.num { text-align: right; }
+.data-table .show-sm { display: none; }
 .data-table .sticky { position: sticky; left: 0; background: var(--surface-1); }
 
 /* Method */
@@ -198,6 +199,7 @@ select, .segmented button {
   .hbar-row { grid-template-columns: 1fr; gap: 2px; }
   .hbar-label { white-space: normal; }
   .data-table .hide-sm { display: none; }
+  .data-table .show-sm { display: block; color: var(--text-muted); font-size: 0.8rem; }
   .hero .tiles { grid-template-columns: 1fr 1fr; }
   .masthead-inner { padding: 36px 0 28px; }
   .tender { grid-template-columns: 1fr; }

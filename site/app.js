@@ -70,7 +70,7 @@ function table(container, caption, columns, rows) {
   container.replaceChildren(el("table", { class: "data-table" },
     el("caption", { class: "visually-hidden", text: caption }),
     el("thead", {}, el("tr", {}, columns.map((c) => el("th", { class: c.cls, scope: "col", text: c.title })))),
-    el("tbody", {}, rows.map((r) => el("tr", {}, columns.map((c) => el("td", { class: c.cls, text: c.get(r) })))))));
+    el("tbody", {}, rows.map((r) => el("tr", {}, columns.map((c) => el("td", { class: c.cls }, c.get(r))))))));
 }
 
 function options(select, values, allLabel = "Kaikki") {

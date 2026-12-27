@@ -127,6 +127,27 @@ class SiteTest(unittest.TestCase):
         page.select_option("#retender-region", "")
         self.assertEqual(rows.count(), total)
 
+    def test_retender_status_texts(self):
+        page, _ = self.open()
+        cases = [
+            ({"notice_kind": "competition", "deadline": "2099-02-16"}, "Auki 16.2.2099 asti"),
+            ({"notice_kind": "competition", "deadline": "2020-02-16"}, "Odottaa päätöstä"),
+            ({"notice_kind": "competition", "deadline": None}, "Odottaa päätöstä"),
+            ({"notice_kind": "award", "winners": "A Oy", "bids": 3}, "Ratkaistu: A Oy (3 tarjousta)"),
+            ({"notice_kind": "cancelled", "notice_date": "2026-10-23"}, "Keskeytetty 23.10.2026"),
+            ({"notice_kind": "no_winner"}, "Päättynyt, voittajaa ei ilmoitettu"),
+            ({"notice_kind": None, "expected_notice": "2099-10-01"}, "Ilmoitus noin 10/2099"),
+            ({"notice_kind": None, "expected_notice": "2020-10-01"}, "Ei ilmoitusta, arvio oli 10/2020"),
+        ]
+        for row, text in cases:
+            self.assertEqual(page.evaluate("(r) => retenderStatus(r)", row), text)
+
+    def test_retender_period_is_visible_on_phone(self):
+        page, _ = self.open(width=375, height=800)
+        if page.locator("#retenders").is_hidden():
+            self.skipTest("no maintenance areas in the data")
+        self.assertRegex(page.locator("#retender-table tbody tr").first.inner_text(), r"\d{4}–\d{4}")
+
     def test_table_views_open(self):
         page, _ = self.open()
         for details in page.locator("details.table-view").all():
