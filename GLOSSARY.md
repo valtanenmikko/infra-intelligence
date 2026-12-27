@@ -93,6 +93,18 @@ The share of bidders that win in comparable past awards, as if all bidders were 
 particular bidder's prices.
 _Avoid_: Win probability, hit rate
 
+**Forecast** (ennuste):
+The number of bids a tender is expected to draw, given as a range that about four in five results should fall within.
+_Avoid_: Prediction, estimate (used for the expected notice month and for contract values)
+
+**Locked forecast** (lukittu ennuste):
+The last forecast made before a tender's deadline. It never changes afterwards.
+_Avoid_: Final forecast
+
+**Outcome** (tulos):
+The number of bids a tender actually drew. A cancelled tender has none.
+_Avoid_: Result (which is a notice)
+
 ### Bid decision
 
 **Bidder profile** (esimerkkiprofiili):

@@ -21,6 +21,7 @@ assessment for every open tender.
 | Which open tenders fit us? | Each open competition with history (same buyer, same region) and a go/no-go score |
 | How far apart are bids? | Lowest vs highest bid where both are reported |
 | Which road maintenance contracts come to competition next? | State maintenance contracts ending within two years, with the current contractor, period and the status of the next competition, or its expected notice month |
+| Do the forecasts hold? | The expected number of bids is locked at each deadline and compared with the published result, misses included |
 | Which tenders should we bid, given limited equipment and staff? | A bid portfolio that maximises expected value while keeping the chance of winning more contracts than capacity below a set limit |
 
 Findings from 854 notices and 257 awards (1/2024–12/2026):
@@ -60,7 +61,7 @@ package from `src/`, so business logic is unit tested locally and the notebooks 
 |---|---|---|
 | Bronze (raw) | `ted_notices`, `prh_companies`, `maintenance_areas` | Raw JSON, incremental and idempotent `MERGE`; PRH lookups cached and refreshed every 90 days; maintenance areas replaced on every run |
 | Silver (cleaned, conformed) | `notices`, `notice_winners`, `companies`, `buyers`, `llm_extractions` | Typed records, infra scope by main CPV, entity resolution by business ID |
-| Gold (business-ready) | `market_share`, `competition`, `competition_by_region`, `competition_by_criteria`, `buyer_profiles`, `open_tenders`, `maintenance_retenders`, `price_spread`, `bid_assessments`, `bid_factor_backtest`, `llm_eval_metrics` | SQL with `GROUPING SETS` rollups and in-notebook quality assertions |
+| Gold (business-ready) | `market_share`, `competition`, `competition_by_region`, `competition_by_criteria`, `buyer_profiles`, `open_tenders`, `maintenance_retenders`, `price_spread`, `bid_assessments`, `bid_factor_backtest`, `bid_forecasts`, `bid_forecast_outcomes`, `llm_eval_metrics` | SQL with `GROUPING SETS` rollups and in-notebook quality assertions |
 
 ## Design decisions
 
@@ -108,6 +109,14 @@ so similar state maintenance contracts honestly end up with equal scores; the si
 deadline instead of inventing precision. An incumbent bonus was also considered, but the winner of the previous
 comparable award (same buyer, category and region) won the next one in only 22 % of cases (n = 78), below the 33 %
 expected for a random bidder. Past winners are shown to the bid team as context, not scored.
+
+**Forecasts are followed in public.**
+A backtest can be tuned until it looks good, so the site also keeps a record of real forecasts. Each open tender gets a
+range that about 80 % of past outcomes would have fallen within, based on how far they landed from their forecasts
+(tested on past awards with earlier data only: 76 %, n = 164). The last forecast before the deadline is locked in
+`gold.bid_forecasts` and later compared with the result and with the plain category average. The git history of
+`site.json` shows that nothing was changed afterwards. Limits: results take about three months, and maintenance
+contracts from the same buyer share one forecast, so they test the level rather than the ranking.
 
 **Recommendations are per tender; capacity is shared.**
 Most bids are lost, so a contractor with capacity for two contracts should bid on more than two. The site's bid
@@ -196,7 +205,7 @@ src/infra_intelligence/
   transform/   Silver parsing, name cleaning, company records
   llm/         Gemini client, extraction, evaluation, go/no-go
   export/      Databricks SQL client, site.json builder
-notebooks/     01 Bronze · 01b PRH · 01c maintenance areas · 02 Silver · 03 Gold (SQL) · 04 extraction · 05 evaluation · 06 go/no-go
+notebooks/     01 Bronze · 01b PRH · 01c maintenance areas · 02 Silver · 03 Gold (SQL) · 04 extraction · 05 evaluation · 06 go/no-go · 07 export trigger · 08 forecasts
 scripts/       export_site_data.py
 site/          static demo (HTML/CSS/JS, no build step)
 tests/         unit tests (stdlib unittest, mocks for all external APIs)
@@ -205,8 +214,8 @@ tests/         unit tests (stdlib unittest, mocks for all external APIs)
 ## Running
 
 ```bash
-python -m unittest discover -s tests -t .      # 130 unit tests, no network
-python -m unittest tests.test_site             # 14 browser tests (Playwright + Chromium; skipped without them)
+python -m unittest discover -s tests -t .      # 138 unit tests, no network
+python -m unittest tests.test_site             # 15 browser tests (Playwright + Chromium; skipped without them)
 ```
 
 The browser tests serve `site/` locally and check that the page loads without errors, filters and the portfolio
@@ -222,6 +231,8 @@ paused). It checks the notebooks out from this repo on every run:
 bronze_ted → bronze_prh → silver → llm_extract ─┬→ gold → llm_eval ───────┐
 bronze_vayla ───────────────────────────────────┘       └→ bid_assessment ┴→ site_export
 ```
+
+`bid_forecasts` also runs after `gold` and before `site_export`; it needs no LLM.
 
 Gold runs even if the LLM step fails (e.g. quota), so market tables stay fresh. The Gemini key is read from a
 secret scope: `databricks secrets put-secret infra-intelligence gemini-api-key`.
