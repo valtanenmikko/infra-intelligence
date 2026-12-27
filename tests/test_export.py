@@ -85,6 +85,13 @@ class FakeSql:
                           "questions": '["Q?"]', "past_winners": None, "option_years": "2.0"}],
         "price_spread": [{"n": "17", "median_spread": "0.35"}],
         "llm_eval": [{"metric": "region_accuracy", "value": "0.9", "n": "400"}, {"metric": "value_without_ted_value", "value": "0.1", "n": "5"}],
+        "forecasts": [
+            {"title": "Suomi – Teiden korjaus – Maanteiden hoitourakka Pello 2027-2032", "method": "v2",
+             "expected_bids": "3.9", "category_avg_bids": "4.3", "range_low": "3", "range_high": "6",
+             "forecast_date": "2027-02-10", "deadline": "2027-02-16", "status": "resolved", "actual_bids": "5",
+             "result_date": "2027-05-20", "url": "https://ted.europa.eu/fi/notice/-/detail/2"},
+        ],
+        "forecast_test": [{"metric": "range_coverage", "value": "0.76", "n": "164"}],
         "bid_backtest": [{"metric": "bids_mae_shrunk", "value": "2.0", "n": "212"}],
         "eu_indicators": [{"n_bids": "222", "single_bid_share": "0.113", "n_price": "243", "price_only_share": "0.683"}],
         "criteria": [{"band": "Pelkkä hinta", "awards": "40", "avg_bids": "5.1", "share_low_competition": "0.2"}],
@@ -132,6 +139,12 @@ class BuildSiteDataTest(unittest.TestCase):
 
     def test_criteria_bands_are_cast(self):
         self.assertEqual(self.data["criteria"], [{"band": "Pelkkä hinta", "awards": 40, "avg_bids": 5.1, "share_low_competition": 0.2}])
+
+    def test_forecasts_are_cast_and_titled(self):
+        f = self.data["forecasts"][0]
+        self.assertEqual(f["title"], "Maanteiden hoitourakka Pello 2027-2032")
+        self.assertEqual((f["expected_bids"], f["range_low"], f["range_high"], f["actual_bids"]), (3.9, 3, 6, 5))
+        self.assertEqual(self.data["forecast_test"], {"range_coverage": {"value": 0.76, "n": 164}})
 
     def test_bid_backtest_is_keyed_by_metric(self):
         self.assertEqual(self.data["bid_backtest"], {"bids_mae_shrunk": {"value": 2.0, "n": 212}})
