@@ -23,13 +23,13 @@ assessment for every open tender.
 | Which road maintenance contracts come to competition next? | State maintenance contracts ending within two years, with the current contractor, period and the status of the next competition, or its expected notice month |
 | Which tenders should we bid, given limited equipment and staff? | A bid portfolio that maximises expected value while keeping the chance of winning more contracts than capacity below a set limit |
 
-First findings from 814 notices (1/2024–10/2026):
+Findings from 854 notices and 257 awards (1/2024–12/2026):
 
-- **Competition is uneven.** In water construction 88 % and in rail 64 % of awards drew at most two bids, versus
-  16 % in road maintenance.
-- **State road maintenance is concentrated.** One contractor won 40 % of the ELY centres' awards.
-- **Bids spread widely.** Where both are reported, the highest bid is typically ~35 % above the lowest.
-- **Price-only tenders are thinner.** 34 % of lowest-price awards drew at most two bids, versus 6 % where price
+- **Competition is uneven.** In rail 60 % and in road and street construction 46 % of awards drew at most two bids,
+  versus 6 % in road maintenance.
+- **State road maintenance is concentrated.** One contractor won 45 % of the ELY centres' awards.
+- **Bids spread widely.** Where both are reported, the highest bid is typically ~28 % above the lowest.
+- **Price-only tenders are thinner.** 24 % of lowest-price awards drew at most two bids, versus 3 % where price
   weighs 50–69 % (mostly state road maintenance, so category is a confounder).
 
 ## Architecture
@@ -64,6 +64,9 @@ package from `src/`, so business logic is unit tested locally and the notebooks 
 
 ## Design decisions
 
+The terms used here are defined in [GLOSSARY.md](GLOSSARY.md); the decisions that shaped the project are recorded in
+[docs/adr](docs/adr).
+
 **The LLM is used where text is the only source, and nowhere else.**
 Company names are resolved by business ID (Y-tunnus) through the PRH register, not by a model. The LLM reads tender
 descriptions to extract what has no structured field: location, contract period, work types, requirements, risks and
@@ -95,31 +98,31 @@ Each past award is predicted using only awards published before it (`gold.bid_fa
 
 | Bid-count estimate | Mean absolute error (bids) | n |
 |---|---|---|
-| Most specific history first (region → buyer → category) | 2.2 | 212 |
-| Category average | 2.08 | 212 |
-| Buyer average shrunk toward the category average, *(n·buyer + 3·category) / (n + 3)* | **2.0** | 212 |
+| Most specific history first (region → buyer → category) | 1.95 | 194 |
+| Category average | 1.92 | 194 |
+| Buyer average shrunk toward the category average, *(n·buyer + 3·category) / (n + 3)* | **1.83** | 194 |
 
-Regional history looked most relevant but was the noisiest: a region rarely has more than a handful of comparable
-awards. The score now uses the shrunk estimate. Nesting regional history inside the buyer did not help either
-(2.003 → 1.999), so similar state maintenance contracts honestly end up with equal scores; the site breaks ties by
+Regional history looked most relevant but did not beat the plain category average: a region rarely has more than a handful of comparable
+awards. The score now uses the shrunk estimate. Nesting regional history inside the buyer did not help either,
+so similar state maintenance contracts honestly end up with equal scores; the site breaks ties by
 deadline instead of inventing precision. An incumbent bonus was also considered, but the winner of the previous
-comparable award (same buyer, category and region) won the next one in only 23 % of cases (n = 75), below the 33 %
+comparable award (same buyer, category and region) won the next one in only 22 % of cases (n = 78), below the 33 %
 expected for a random bidder. Past winners are shown to the bid team as context, not scored.
 
 **Recommendations are per tender; capacity is shared.**
 Most bids are lost, so a contractor with capacity for two contracts should bid on more than two. The site's bid
 portfolio planner treats each bid as an independent win and computes the distribution of wins (Poisson binomial).
 Tenders are added by expected value (score × win chance) as long as the chance of winning more contracts than
-capacity stays below the chosen limit. With capacity for two, it suggests four bids: 1.2 expected wins and a 9 %
+capacity stays below the chosen limit. With capacity for two, it suggests four bids: 1.1 expected wins and a 7 %
 chance of overcommitting. The win chance is the historical share of winners per bidder for the buyer and category
 (shrunk like the bid estimate). A first version used 1 / expected bids, which the backtest showed to be biased:
-by Jensen's inequality the average of 1 / bids is larger than 1 / average bids (mean error 0.24 vs 0.20; actual
-mean 0.47). Real win rates depend on price competitiveness, which public data does not show, and tenders are
+by Jensen's inequality the average of 1 / bids is larger than 1 / average bids (mean error 0.24 vs 0.19; actual
+mean 0.46). Real win rates depend on price competitiveness, which public data does not show, and tenders are
 assumed independent although the competitors overlap. The math was checked against brute-force enumeration.
 
 Capacity can be set as a number of contracts or as road kilometres, since road length drives equipment and staff
 in maintenance contracts (510–1 285 km here). With sizes the choice becomes a knapsack-type problem where the greedy
-order fails: by value it reached 69.9 of an optimal 83.3 at 2 000 km. The planner starts from the better of value
+order fails: by value it reached 69.9 of an optimal 83.3 at 2 000 km when first tested. The planner starts from the better of value
 order and value-per-km order and improves it by dropping and refilling one tender at a time; on the published data
 this matched brute-force optima at 1 000–2 000 km and was within 1 % at 3 000 km.
 
@@ -152,8 +155,8 @@ The scoring and indicators follow established work rather than ad-hoc rules:
 | Single-bidder share and price-only share | EU [Single Market Scoreboard](https://single-market-scoreboard.ec.europa.eu/) indicators; single bidding as a standard competition and integrity risk measure ([Public Organization Review 2023](https://link.springer.com/article/10.1007/s11115-023-00742-0)) |
 | No incumbent bonus | Incumbent advantage is linked to concentration and low transparency, and falls with more bidders and open procedures ([Albalate et al.](https://digibug.ugr.es/rdf/handle/10481/85881); [Iossa & Waterson](https://ceistorvergata.it/ceis-research-papers/36-635/maintaining-competition-in-recurrent-procurement-contracts-a-case-study-on-the-london-bus-market)); consistent with the open, 3–4-bidder road maintenance market here |
 
-**EU comparison.** Of the infrastructure awards here, 11 % had a single bid (Finland all sectors 15 %, EU 28 % in the
-2024 Scoreboard; the Scoreboard rates ≤ 10 % as good) and 68 % were awarded on price alone (EU 54 %, threshold 80 %).
+**EU comparison.** Of the infrastructure awards here, 3 % had a single bid (Finland all sectors 15 %, EU 28 % in the
+2024 Scoreboard; the Scoreboard rates ≤ 10 % as good) and 66 % were awarded on price alone (EU 54 %, threshold 80 %).
 The single-bid share counts an award only when no lot got more than one bid, so it is a conservative estimate.
 
 ## Data quality issues found and handled
@@ -166,7 +169,8 @@ The single-bid share counts an award only when no lot got more than one bid, so 
 | ELY centres renamed to Elinvoimakeskus in 2026, all under one buyer ID | Resolve buyers by ID with one display name |
 | TED mixes NUTS 2021 and 2024 region codes (several regions renumbered) | Union code list; verified that no code changes meaning |
 | Bid counts reported as several statistics per lot | Use total tenders, falling back to e-submissions (mandatory above EU thresholds) |
-| Multi-lot tenders made "single-bid" rates look inflated (talvihoito 48 %) | Count a tender as low-competition only if no lot got more bids (34 %) |
+| Multi-lot tenders made "single-bid" rates look inflated | Count a tender as low-competition only if no lot got more bids |
+| About one result notice in seven has no winner (cancelled or no bids); counted as awards they made road maintenance look three times as thin (17 % vs 6 % low competition) | An award must name a winner; a Gold assertion enforces it |
 | Highest bid 500× the lowest | Exclude spreads above 5× as unit or lot mix-ups |
 | The same competition republished as a new notice; a cancelled competition relaunched under a new procedure | Open tenders keep the latest notice per procedure and drop procedures that already have a result notice |
 
@@ -201,7 +205,7 @@ tests/         unit tests (stdlib unittest, mocks for all external APIs)
 ## Running
 
 ```bash
-python -m unittest discover -s tests -t .      # 129 unit tests, no network
+python -m unittest discover -s tests -t .      # 130 unit tests, no network
 python -m unittest tests.test_site             # 13 browser tests (Playwright + Chromium; skipped without them)
 ```
 
