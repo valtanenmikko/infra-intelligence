@@ -18,6 +18,8 @@
 -- MAGIC **Rules**
 -- MAGIC - Contract values are attributed to a company only for single-winner awards; framework values cannot be split.
 -- MAGIC - Winners that are not registered companies (likely private persons) are grouped as *Muut toimijat*.
+-- MAGIC - An award names at least one winner (`is_award`). About one result notice in seven ends without a winner
+-- MAGIC   (cancelled, no bids); counting those as awards would make competition look thinner than it is.
 -- MAGIC - Bid counts: `bids_received` = most contested lot. Single-bid / low-competition flags use it, so a
 -- MAGIC   multi-lot tender only counts as low competition when no lot got more bids (lot-level counts are not
 -- MAGIC   reliably linked to lots in the source).
@@ -38,6 +40,7 @@ AS WITH llm AS (
 )
 SELECT
   n.*,
+  n.notice_category = 'award' AND size(n.winner_ids) > 0 AS is_award,
   CASE WHEN size(n.regions) > 0 THEN n.regions
        WHEN l.region IS NOT NULL THEN array(l.region)
        ELSE n.regions END                              AS effective_regions,
@@ -58,7 +61,7 @@ LEFT JOIN llm l USING (publication_number);
 -- COMMAND ----------
 
 CREATE OR REPLACE TABLE workspace.gold.award_facts
-COMMENT 'One row per infrastructure contract award notice'
+COMMENT 'One row per infrastructure contract award (result notice with at least one winner)'
 AS SELECT
   n.publication_number,
   n.publication_date,
@@ -71,18 +74,18 @@ AS SELECT
   n.is_framework,
   size(n.winner_ids)              AS winner_count,
   n.total_value_eur               AS contract_value_eur,
-  n.tenders_received_max          AS bids_received,
+  nullif(n.tenders_received_max, 0) AS bids_received,  -- a winner with zero bids is a reporting error
   -- Contracts a bidder wins per bid in an even contest: winners / bids (1 / bids for a single winner).
   -- Averaging this per award is not the same as 1 / average bids, which underestimates it.
   least(greatest(size(n.winner_ids), 1), n.tenders_received_max) / nullif(n.tenders_received_max, 0) AS win_chance,
   n.price_share,
-  n.tenders_received_max <= 1     AS is_single_bid,
-  n.tenders_received_max <= 2     AS is_low_competition,
+  nullif(n.tenders_received_max, 0) <= 1 AS is_single_bid,
+  nullif(n.tenders_received_max, 0) <= 2 AS is_low_competition,
   n.lowest_tender_eur,
   n.highest_tender_eur
 FROM workspace.gold.notices_enriched n
 LEFT JOIN workspace.silver.buyers b USING (buyer_id)
-WHERE n.notice_category = 'award';
+WHERE n.is_award;
 
 -- COMMAND ----------
 
@@ -192,17 +195,17 @@ CREATE OR REPLACE TABLE workspace.gold.buyer_profiles
 COMMENT 'Per buyer: procurement volume, main category, competition and the most frequent winners'
 AS WITH notices AS (
   SELECT b.buyer_name, n.*
-  FROM workspace.silver.notices n JOIN workspace.silver.buyers b USING (buyer_id)
+  FROM workspace.gold.notices_enriched n JOIN workspace.silver.buyers b USING (buyer_id)
 ),
 stats AS (
   SELECT
     buyer_name,
     count(*)                                            AS notices,
     count_if(notice_category = 'competition')           AS competitions,
-    count_if(notice_category = 'award')                 AS awards,
-    sum(CASE WHEN notice_category = 'award' THEN total_value_eur END) AS awarded_value_eur,
+    count_if(is_award)                                  AS awards,
+    sum(CASE WHEN is_award THEN total_value_eur END) AS awarded_value_eur,
     mode(infra_category)                                AS main_category,
-    round(avg(CASE WHEN notice_category = 'award' THEN tenders_received_max END), 1) AS avg_bids
+    round(avg(CASE WHEN is_award THEN nullif(tenders_received_max, 0) END), 1) AS avg_bids
   FROM notices GROUP BY buyer_name
 ),
 winner_counts AS (
@@ -399,9 +402,9 @@ AS SELECT
   date_trunc('month', publication_date)                AS month,
   infra_category,
   count_if(notice_category = 'competition')            AS competitions,
-  count_if(notice_category = 'award')                  AS awards,
-  sum(CASE WHEN notice_category = 'award' THEN total_value_eur END) AS awarded_value_eur
-FROM workspace.silver.notices
+  count_if(is_award)                                   AS awards,
+  sum(CASE WHEN is_award THEN total_value_eur END)     AS awarded_value_eur
+FROM workspace.gold.notices_enriched
 GROUP BY ALL;
 
 -- COMMAND ----------
@@ -493,7 +496,8 @@ FROM (SELECT sum(share_of_wins) AS total FROM workspace.gold.market_share GROUP 
 
 -- COMMAND ----------
 
-SELECT assert_true(count(*) = count(DISTINCT publication_number), 'duplicate awards') AS unique_awards
+SELECT assert_true(count(*) = count(DISTINCT publication_number), 'duplicate awards') AS unique_awards,
+       assert_true(count_if(winner_count = 0 OR bids_received = 0) = 0, 'award without a winner or bids') AS real_awards
 FROM workspace.gold.award_facts;
 
 -- COMMAND ----------
